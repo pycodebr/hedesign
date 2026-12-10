@@ -2577,7 +2577,7 @@
     opts = Object.assign({ item: "[data-he-drag]", zone: "[data-he-drop]", handle: null, axis: null, delay: 240, threshold: 6, keyboard: true, moveMenu: false }, opts || {});
     var s = null, suppressClick = false;
     /* Mover para: um botão em cada item abre o menu das zonas (e Subir e Descer). Alternativa de ponteiro ao arrasto. */
-    var useMenu = !!opts.moveMenu || root.hasAttribute("data-he-move-menu"), moveObserver = null;
+    var useMenu = !!opts.moveMenu || root.hasAttribute("data-he-move-menu"), moveObserver = null, moveRaf = 0, destroyed = false;
     function itemsOf(zone) {
       return Array.prototype.filter.call(zone.querySelectorAll(opts.item), function (n) {
         return n.closest(opts.zone) === zone && !n.classList.contains("he-drag-ghost");
@@ -2894,10 +2894,9 @@
       root.addEventListener("click", onMoveClick);
       addMoveButtons();
       if (window.MutationObserver) {
-        var moveRaf = 0;
         moveObserver = new MutationObserver(function () {
-          if (moveRaf) return;
-          moveRaf = requestAnimationFrame(function () { moveRaf = 0; if (!s) addMoveButtons(); });
+          if (moveRaf || destroyed) return;
+          moveRaf = requestAnimationFrame(function () { moveRaf = 0; if (!s && !destroyed) addMoveButtons(); });
         });
         moveObserver.observe(root, { childList: true, subtree: true });
       }
@@ -2915,8 +2914,10 @@
       /* Liga o botão Mover para nos itens que entraram depois. */
       refresh: addMoveButtons,
       destroy: function () {
+        destroyed = true;
         cleanup();
         if (moveObserver) moveObserver.disconnect();
+        if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; }
         root.removeEventListener("click", onMoveClick);
         $$("[data-he-move]", root).forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
         root.removeEventListener("pointerdown", onDown);

@@ -52,6 +52,11 @@ Versão menor: só acrescenta. Classes, atributos e APIs da 1.0 continuam com o 
   segundo plano em `ia-presente.md`.
 - O arquivo único `docs/hedesign.html` passou a levar o CSS compacto, para caber no limite de tamanho do repositório.
 
+### Corrigido
+
+- `HE.dnd(...).destroy()` cancela a recolocação dos botões Mover para que estava agendada para o próximo quadro. Antes,
+  um item movido logo antes do `destroy` podia trazer os botões de volta depois de a área ser desligada.
+
 ### Testes
 
 - `tests/js/test_js.py` confere atividade, estados de região e conexão, itens novos, central de avisos, seletor de
