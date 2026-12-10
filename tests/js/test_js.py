@@ -964,6 +964,8 @@ def t_sidebar_collapsed(page, mobile):
     eq(ev(page, SIDE_TIP, "#t-side-foot")[0], '"Expandir menu"', "dica do botão")
     page.click("#t-side-foot")
     eq(ev(page, "[document.documentElement.classList.contains('he-nav-collapsed'), document.querySelector('#t-side-foot').getAttribute('aria-expanded')]"), [False, "true"], "expande de volta")
+    # a largura do menu tem transição de 0,2 s: espera o nome voltar em vez de medir no meio dela
+    wait(page, "document.querySelector('#t-side-first .he-side__text').getBoundingClientRect().width > 20")
     eq(ev(page, SIDE_BOX, "#t-side-first .he-side__text")["w"] > 20, True, "nome de volta")
 
 

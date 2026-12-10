@@ -61,7 +61,8 @@ Versão menor: só acrescenta. Classes, atributos e APIs da 1.0 continuam com o 
   principal), campos de 16 px, nada cortado, tabela em cartões, conversa em tela inteira com o campo no rodapé, barra de
   ação ao alcance do polegar, central de avisos como folha que sobe de baixo e `env(safe-area-inset-*)` no CSS.
 - O teste `menu_recolhido` mede a rolagem a partir da posição em que a lista ficou depois de o ponteiro chegar ao item.
-  No CI, o item começava fora da vista, a lista já rolava antes da medida e o teste falhava desde a 1.0.2.
+  No CI, o item começava fora da vista, a lista já rolava antes da medida e o teste falhava desde a 1.0.2. Ao expandir de
+  volta, o teste espera a transição de largura do menu antes de medir o nome.
 
 ## 1.0.2 (2026-11-27)
 
