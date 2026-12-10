@@ -2525,10 +2525,15 @@
     var r = item.getBoundingClientRect();
     item.style.setProperty("--he-tip-y", Math.round(r.top + r.height / 2) + "px");
   }
+  /* Último item que recebeu o ponteiro: durante a rolagem o navegador pode suspender o :hover,
+     e a dica precisa acompanhar o item mesmo assim. */
+  var navTipLast = null;
   function navTip(e) {
     if (!navState().collapsed || !e.target.closest) return;
     var item = e.target.closest(".he-sidebar .he-side__item[data-he-tip], .he-sidebar .he-org__btn[data-he-tip]");
-    if (item) navTipPlace(item);
+    if (!item) return;
+    if (e.type === "pointerover") navTipLast = item;
+    navTipPlace(item);
   }
   doc.addEventListener("pointerover", navTip);
   doc.addEventListener("focusin", navTip);
@@ -2536,7 +2541,7 @@
     var list = e.target;
     if (!navState().collapsed || !list.classList || !list.classList.contains("he-side")) return;
     $$(".he-side__item[data-he-tip]", list).forEach(function (item) {
-      if (item.matches(":hover") || item === doc.activeElement) navTipPlace(item);
+      if (item === navTipLast || item.matches(":hover") || item === doc.activeElement) navTipPlace(item);
     });
   }, true);
 
