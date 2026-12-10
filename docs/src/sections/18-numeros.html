@@ -39,3 +39,25 @@
   </tbody>
 </table></div>
 <!--/demo-->
+<h3>Colunas e cartões no celular</h3>
+<p>Um botão com <code>data-he-columns="#tabela"</code> abre o seletor de colunas: caixas de seleção para mostrar e esconder cada coluna, e Mostrar todas as colunas. A primeira coluna, que nomeia a linha, não sai. A escolha fica guardada por tabela, pelo valor de <code>data-he-table</code> (ou pelo <code>id</code>). Com <code>he-table--cards</code>, até 760 px cada linha vira um cartão com rótulo e valor, a partir de <code>data-label</code> ou do texto do cabeçalho. O cabeçalho fixo e a ordenação continuam como estão.</p>
+<!--demo-->
+<div class="he-stack">
+  <div class="he-row he-row--between"><span class="he-small he-muted">Estreite a janela para ver os cartões.</span><button type="button" class="he-btn he-btn--sm" data-he-columns="#doc-tabela" aria-haspopup="true" aria-expanded="false">{i:columns}Colunas</button></div>
+  <div class="he-tablewrap"><table class="he-table he-table--cards" id="doc-tabela" data-he-table="documentacao">
+    <thead><tr><th>Item</th><th data-col="etapa">Etapa</th><th data-col="formato">Formato</th><th data-col="alcance" class="is-num">Alcance</th></tr></thead>
+    <tbody>
+      <tr><th>5 erros no seu primeiro agente</th><td><span class="he-badge he-badge--sm" data-tone="green">Publicado</span></td><td>Carrossel</td><td class="is-num">12.480</td></tr>
+      <tr><th>Checklist de publicação</th><td><span class="he-badge he-badge--sm" data-tone="teal">Agendado</span></td><td>Carrossel</td><td class="is-num">0</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<!--/demo-->
+<!--code-->
+var tabela = HE.table("#itens");        // ligada sozinha com data-he-table ou he-table--cards
+tabela.hide("etapa");                   // data-col do cabeçalho ou o índice da coluna
+tabela.show("etapa"); tabela.reset();
+tabela.refresh();                       // depois de acrescentar linhas
+tabela.openColumns(botao);              // no celular abre como folha
+document.getElementById("itens").addEventListener("he:columns", function (e) { /* {hidden, el} */ });
+<!--/code-->

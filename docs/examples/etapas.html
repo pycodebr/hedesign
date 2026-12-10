@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" class="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Configurar o estúdio · exemplo do hedesign</title>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="stylesheet" href="../../dist/hedesign-fonts.css">
+<link rel="stylesheet" href="../../dist/hedesign.css">
+<link rel="stylesheet" href="assets/example.css">
+<script src="../../dist/hedesign-theme.js"></script>
+</head>
+<body class="he-tips">
+<aside class="he-sidebar" id="he-sidebar">
+  <div class="he-sidebar__head">
+    <div class="he-org" data-he-org>
+      <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__chev"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-chevron_down"/></svg></span></button>
+      <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+        <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização" autocomplete="off">
+        <ul class="he-org__list">
+          <li><button type="button" class="he-org__item" data-value="org-0" aria-current="true"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-1"><span class="he-brand__mark">A</span><span class="he-brand__text"><span class="he-brand__name">Ateliê Sul</span><span class="he-brand__sub">Design e marca</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-2"><span class="he-brand__mark">E</span><span class="he-brand__text"><span class="he-brand__name">Escola Leste</span><span class="he-brand__sub">Cursos livres</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-3"><span class="he-brand__mark">L</span><span class="he-brand__text"><span class="he-brand__name">Loja Oeste</span><span class="he-brand__sub">Vendas e catálogo</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-4"><span class="he-brand__mark">R</span><span class="he-brand__text"><span class="he-brand__name">Rádio Centro</span><span class="he-brand__sub">Áudio e podcast</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-5"><span class="he-brand__mark">O</span><span class="he-brand__text"><span class="he-brand__name">Oficina Alta</span><span class="he-brand__sub">Vídeo e edição</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-6"><span class="he-brand__mark">B</span><span class="he-brand__text"><span class="he-brand__name">Editora Baixa</span><span class="he-brand__sub">Livros e revistas</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+        </ul>
+        <div class="he-org__foot"><a class="he-org__item" href="ajustes.html"><span class="he-brand__mark" aria-hidden="true"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-gear"/></svg></span><span class="he-brand__text"><span class="he-brand__name">Gerenciar organizações</span></span></a></div>
+      </div>
+    </div>
+  </div>
+  <nav class="he-side" aria-label="Seções do sistema">
+<div class="he-side__section">
+<a class="he-side__item" href="painel.html" data-he-tip="Painel"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-compass"/></svg></span><span class="he-side__text">Painel</span></a>
+<a class="he-side__item" href="conversa.html" data-he-tip="Conversa com a IA"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-comment"/></svg></span><span class="he-side__text">Conversa com a IA</span></a>
+</div>
+<div class="he-side__section"><div class="he-side__label">Conteúdo</div>
+<a class="he-side__item" href="planejamento.html" data-he-tip="Planejamento"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-board"/></svg></span><span class="he-side__text">Planejamento</span></a>
+<a class="he-side__item" href="fila.html" data-he-tip="Fila de revisão"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-inbox"/></svg></span><span class="he-side__text">Fila de revisão</span><span class="he-count" data-he-count="fila" data-he-count-hide="fila">3</span></a>
+<a class="he-side__item" href="tabela.html" data-he-tip="Todos os itens"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-columns"/></svg></span><span class="he-side__text">Todos os itens</span></a>
+<a class="he-side__item" href="referencias.html" data-he-tip="Referências"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-bulb"/></svg></span><span class="he-side__text">Referências</span></a>
+<a class="he-side__item" href="resultados.html" data-he-tip="Resultados"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-chart"/></svg></span><span class="he-side__text">Resultados</span></a>
+</div>
+<div class="he-side__section"><div class="he-side__label">Relacionamento</div>
+<a class="he-side__item" href="conversas.html" data-he-tip="Mensagens"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-send"/></svg></span><span class="he-side__text">Mensagens</span></a>
+</div>
+<div class="he-side__section"><div class="he-side__label">Sistema</div>
+<a class="he-side__item is-active" aria-current="page" href="etapas.html" data-he-tip="Configurar o estúdio"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span><span class="he-side__text">Configurar o estúdio</span></a>
+<a class="he-side__item" href="ajustes.html" data-he-tip="Ajustes"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-gear"/></svg></span><span class="he-side__text">Ajustes</span></a>
+</div>
+<div class="he-side__section"><div class="he-side__label">Fora do aplicativo</div>
+<a class="he-side__item" href="entrar.html" data-he-tip="Entrar"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-lock"/></svg></span><span class="he-side__text">Entrar</span></a>
+<a class="he-side__item" href="pagina.html" data-he-tip="Página de apresentação"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-star"/></svg></span><span class="he-side__text">Página de apresentação</span></a>
+<a class="he-side__item" href="leitura.html" data-he-tip="Leitura"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-file"/></svg></span><span class="he-side__text">Leitura</span></a>
+</div>
+  </nav>
+  <div class="he-sidebar__foot">
+    <button type="button" class="he-side__item" data-he-sidebar-toggle data-he-tip="Expandir menu"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-list"/></svg></span><span class="he-side__text">Recolher menu</span></button>
+    <div class="he-sidebar__note"><a href="../index.html">Documentação do hedesign</a></div>
+  </div>
+</aside>
+<header class="he-topbar">
+  <button type="button" class="he-topbar__menu" data-he-sidebar-toggle aria-label="Abrir menu" aria-controls="he-sidebar"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-list"/></svg></button>
+  <nav class="he-crumbs" aria-label="Você está em"><a href="index.html">Exemplos</a><span class="he-crumbs__sep">/</span><span class="he-crumbs__current">Configurar o estúdio</span></nav>
+  <div class="he-topbar__actions">
+    <button type="button" class="he-iconbtn" data-he-palette-open aria-label="Buscar (Ctrl K)"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-search"/></svg></button>
+    <button type="button" class="he-iconbtn" data-he-theme-toggle aria-pressed="false" aria-label="Usar tema escuro"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-moon"/></svg></button>
+    <button type="button" class="he-iconbtn he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-bell"/></svg><span class="he-count" data-he-count="avisos" hidden></span></button>
+    <button type="button" class="he-topbar__btn" aria-label="Conta de Ana"><span class="he-avatar">A</span><span class="he-wide">ana</span></button>
+  </div>
+</header>
+<div class="he-scrim-nav" aria-hidden="true"></div>
+<main class="he-main" id="conteudo">
+  <div class="he-page he-page--narrow">
+<style>
+/* Uma etapa por vez, em uma coluna. O resto vem dos componentes do sistema. */
+.ex-step h2 { margin: 0 0 4px; font: var(--he-text-h3); letter-spacing: -.3px; color: var(--he-ink); }
+.ex-step h2:focus { outline: none; }
+.ex-step > .he-stack { margin-top: 18px; }
+</style>
+<header class="he-head">
+  <div class="he-head__main"><h1>Configurar o estúdio</h1><p class="he-head__sub">Cinco etapas curtas. Cada uma fica salva quando você continua, e as duas últimas podem ficar para depois.</p></div>
+</header>
+
+<ol class="he-steps" id="ex-steps" data-he-steps="0" aria-label="Etapas da configuração">
+  <li class="he-steps__step" data-tone="blue"><span>Estúdio</span></li>
+  <li class="he-steps__step" data-tone="violet"><span>Público</span></li>
+  <li class="he-steps__step" data-tone="pink"><span>Tom de voz</span></li>
+  <li class="he-steps__step" data-tone="teal"><span>Contas</span></li>
+  <li class="he-steps__step" data-tone="green"><span>Equipe</span></li>
+</ol>
+<p class="he-small he-faint" id="ex-step-count" aria-live="polite" style="margin:10px 0 18px">Etapa 1 de 5</p>
+
+<form id="ex-etapas" novalidate>
+  <section class="he-panel ex-step" data-step="0" aria-labelledby="ex-s0">
+    <h2 id="ex-s0" tabindex="-1">Como se chama o estúdio?</h2>
+    <p class="he-help">O nome aparece no menu e nos avisos para a equipe.</p>
+    <div class="he-stack">
+      <div class="he-field"><label for="ex-nome">Nome do estúdio</label><input class="he-input" id="ex-nome" name="nome" autocomplete="organization" value="Estúdio Norte" required><p class="he-field__error" id="ex-nome-erro" hidden>Escreva um nome com pelo menos duas letras. Por exemplo, Estúdio Norte.</p></div>
+      <div class="he-field"><label for="ex-endereco">Endereço da página</label><div class="he-suffix"><input class="he-input" id="ex-endereco" name="endereco" value="estudio-norte" autocapitalize="off" spellcheck="false"><span>.exemplo.com</span></div><p class="he-help">Só letras sem acento, números e hífen.</p></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="1" aria-labelledby="ex-s1" hidden>
+    <h2 id="ex-s1" tabindex="-1">Para quem você produz?</h2>
+    <p class="he-help">A IA usa isso para escolher exemplos e o nível de detalhe.</p>
+    <div class="he-stack">
+      <div class="he-chips" data-he-chips="multi" data-name="publico" aria-label="Público">
+        <button type="button" class="he-chip" aria-pressed="true" data-value="iniciantes">Quem está começando</button>
+        <button type="button" class="he-chip" aria-pressed="false" data-value="profissionais">Profissionais da área</button>
+        <button type="button" class="he-chip" aria-pressed="false" data-value="empresas">Empresas</button>
+      </div>
+      <div class="he-field"><label for="ex-publico">Em uma frase, quem é essa pessoa</label><input class="he-input" id="ex-publico" value="Quem quer usar IA no trabalho e ainda não sabe por onde começar."></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="2" aria-labelledby="ex-s2" hidden>
+    <h2 id="ex-s2" tabindex="-1">Qual é o tom de voz?</h2>
+    <p class="he-help">Escreva como você fala com o público. A IA pode melhorar o texto, e você decide se fica.</p>
+    <div class="he-stack">
+      <div class="he-field" id="ex-tom-campo"><label for="ex-tom">Tom de voz</label><textarea class="he-textarea" id="ex-tom" rows="5">a gente fala simples, sem enrolar, com exemplo de verdade e um pouco de humor.</textarea></div>
+      <div><button type="button" class="he-btn he-btn--ai he-btn--sm" id="ex-tom-ia"><span class="he-orb he-orb--sm" aria-hidden="true"></span>Melhorar o texto com a IA</button></div>
+      <div class="he-panel" data-tone="ai" id="ex-tom-sugestao" role="region" aria-labelledby="ex-tom-sugestao-t" hidden>
+        <h3 class="he-panel__title" id="ex-tom-sugestao-t">Sugestão da IA</h3>
+        <p class="he-panel__text" id="ex-tom-texto">Falamos de um jeito simples e direto, sem enrolação. Cada ideia vem com um exemplo de verdade e, quando cabe, um pouco de humor.</p>
+        <div class="he-row" style="margin-top:12px"><button type="button" class="he-btn he-btn--sm" id="ex-tom-usar">Usar esta versão</button><button type="button" class="he-btn he-btn--ghost he-btn--sm" id="ex-tom-manter">Manter o meu</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="3" data-optional aria-labelledby="ex-s3" hidden>
+    <h2 id="ex-s3" tabindex="-1">Conectar as contas de publicação</h2>
+    <p class="he-help">Opcional. Sem elas, a IA prepara tudo e você publica à mão.</p>
+    <div class="he-stack" style="margin-top:12px">
+      <div class="he-toggle"><div class="he-toggle__text"><b>Rede de fotos e vídeos</b><small>Carrossel, vídeo curto e story.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Conectar a rede de fotos e vídeos"><span class="he-switch__knob"></span></button></div>
+      <div class="he-toggle"><div class="he-toggle__text"><b>Plataforma de vídeos longos</b><small>Aulas e entrevistas.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Conectar a plataforma de vídeos longos"><span class="he-switch__knob"></span></button></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="4" data-optional aria-labelledby="ex-s4" hidden>
+    <h2 id="ex-s4" tabindex="-1">Convidar a equipe</h2>
+    <p class="he-help">Opcional. Quem você convidar recebe um e-mail com o link de entrada.</p>
+    <div class="he-stack">
+      <div class="he-field"><label for="ex-convite">E-mail de quem vai entrar</label><input class="he-input" id="ex-convite" type="email" inputmode="email" autocomplete="off" placeholder="nome@exemplo.com"></div>
+    </div>
+  </section>
+
+  <div class="he-empty he-empty--boxed" id="ex-pronto" hidden>
+    <svg class="he-empty__art" viewBox="0 0 132 96" aria-hidden="true" focusable="false"><circle class="a" cx="66" cy="48" r="36"/><circle class="c6" cx="66" cy="48" r="26" opacity=".18"/><path class="l l6" stroke-width="5" d="m52 49 10 10 19-21"/></svg>
+    <div class="he-empty__title" tabindex="-1" id="ex-pronto-t">Estúdio pronto</div>
+    <div class="he-empty__text">O que ficou para depois aparece em Primeiros passos, no painel.</div>
+    <div class="he-empty__actions"><a class="he-btn he-btn--primary" href="painel.html">Ir para o painel</a></div>
+  </div>
+
+  <div class="he-actionbar" id="ex-barra">
+    <span class="he-actionbar__note" id="ex-salvo" role="status">Nada salvo ainda.</span>
+    <button type="button" class="he-btn he-btn--ghost" id="ex-voltar" hidden><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-arrow_left"/></svg>Voltar</button>
+    <button type="button" class="he-btn" id="ex-depois" hidden>Fazer depois</button>
+    <button type="submit" class="he-btn he-btn--primary" id="ex-continuar">Salvar e continuar</button>
+  </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = HE.util.$, $$ = HE.util.$$;
+  var form = $("#ex-etapas"), steps = HE.steps("#ex-steps"), etapas = $$(".ex-step", form), atual = 0;
+  var voltar = $("#ex-voltar"), depois = $("#ex-depois"), continuar = $("#ex-continuar"), salvo = $("#ex-salvo");
+
+  function mostrar(i, quieto) {
+    atual = i;
+    etapas.forEach(function (s, n) { s.hidden = n !== i; });
+    var fim = i >= etapas.length;
+    $("#ex-pronto").hidden = !fim;
+    $("#ex-barra").hidden = fim;
+    steps.set(i);
+    $("#ex-step-count").textContent = fim ? "Configuração concluída" : "Etapa " + (i + 1) + " de " + etapas.length;
+    if (fim) { $("#ex-pronto-t").focus(); return; }
+    voltar.hidden = i === 0;
+    depois.hidden = !etapas[i].hasAttribute("data-optional");
+    continuar.textContent = i === etapas.length - 1 ? "Salvar e concluir" : "Salvar e continuar";
+    if (quieto) return;
+    var h = $("h2", etapas[i]);
+    if (h) h.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: HE.util.reduced() ? "auto" : "smooth" });
+  }
+
+  /* Cada etapa é salva ao continuar; o nome é a única coisa obrigatória */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (atual === 0) {
+      var nome = $("#ex-nome"), ok = nome.value.trim().length >= 2;
+      nome.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) nome.setAttribute("aria-describedby", "ex-nome-erro"); else nome.removeAttribute("aria-describedby");
+      $("#ex-nome-erro").hidden = ok;
+      if (!ok) { nome.focus(); return; }
+    }
+    continuar.setAttribute("aria-busy", "true");
+    window.setTimeout(function () {
+      continuar.removeAttribute("aria-busy");
+      salvo.textContent = "Etapa " + (atual + 1) + " salva agora.";
+      mostrar(atual + 1);
+    }, 350);
+  });
+  depois.addEventListener("click", function () {
+    salvo.textContent = "A etapa " + (atual + 1) + " ficou para depois.";
+    mostrar(atual + 1);
+  });
+  voltar.addEventListener("click", function () { mostrar(Math.max(0, atual - 1)); });
+
+  /* A IA melhora o texto do campo longo; a pessoa decide se fica, e pode desfazer */
+  var tom = $("#ex-tom"), sugestao = $("#ex-tom-sugestao"), pedir = $("#ex-tom-ia");
+  pedir.addEventListener("click", function () {
+    pedir.setAttribute("aria-busy", "true");
+    HE.glow("#ex-tom-campo", true, "IA melhorando o texto");
+    window.setTimeout(function () {
+      HE.glow("#ex-tom-campo", false);
+      pedir.removeAttribute("aria-busy");
+      sugestao.hidden = false;
+      $("#ex-tom-usar").focus();
+    }, 1400);
+  });
+  $("#ex-tom-usar").addEventListener("click", function () {
+    var antes = tom.value;
+    tom.value = $("#ex-tom-texto").textContent;
+    sugestao.hidden = true;
+    tom.focus();
+    HE.toast({ kind: "ai", text: "Texto da IA no campo.", onUndo: function () { tom.value = antes; } });
+  });
+  $("#ex-tom-manter").addEventListener("click", function () { sugestao.hidden = true; pedir.focus(); });
+
+  HE.shortcuts.add("Configuração", ["Enter"], "Salvar e continuar, com o foco num campo");
+  mostrar(0, true);
+});
+</script>
+
+  </div>
+</main>
+<script src="../../dist/hedesign.js"></script>
+<script src="assets/example.js"></script>
+</body>
+</html>

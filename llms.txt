@@ -4,7 +4,7 @@
 > estado, uma cor só da IA, tema claro e escuro. Sem dependências e sem build. MIT. Feito pela PycodeBR.
 
 Instalar: `curl -fsSL https://raw.githubusercontent.com/pycodebr/hedesign/main/install.sh | bash`
-CDN: `https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/` (`hedesign-fonts.css`, `hedesign.min.css`,
+CDN: `https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/` (`hedesign-fonts.css`, `hedesign.min.css`,
 `hedesign-theme.js` no head; `hedesign.min.js` antes de `</body>`).
 
 Regras centrais: só tokens `--he-*` e classes `he-*`; nenhuma cor fixa; cor de estado por `data-tone` no contêiner; um
@@ -22,12 +22,12 @@ vazio, esqueleto e erro; tema em `html[data-he-theme]`.
 - [componentes.md](skills/hedesign/references/componentes.md): todas as classes com marcação mínima
 - [tokens.md](skills/hedesign/references/tokens.md): mapa de tokens e adaptação de marca
 - [stacks.md](skills/hedesign/references/stacks.md): HTML, Django, Rails, Laravel, React, Next, Vue, Svelte, Tailwind
-- [docs/api-js.md](docs/api-js.md): API de `window.HE` (tema, avisos, camadas, paleta, campo de pedido, arrasto)
+- [docs/api-js.md](docs/api-js.md): API de `window.HE` (tema, movimento, avisos, central de avisos, camadas, paleta, campo de pedido, arrasto e Mover para, estados de região, conexão, tabela, organização)
 
 ## Desenhar telas
 
 - [skills/hedesign-telas/SKILL.md](skills/hedesign-telas/SKILL.md): procedimento e regras de experiência
-- [receitas-de-tela.md](skills/hedesign-telas/references/receitas-de-tela.md): painel, quadro, fila, detalhe, mural, resultados, ajustes, conversa, entrar, página, leitura
+- [receitas-de-tela.md](skills/hedesign-telas/references/receitas-de-tela.md): painel com primeiros passos, quadro, fila, detalhe, tabela, mural, resultados, caixa de conversas, fluxo em etapas, ajustes, conversa, entrar, página, leitura
 - [ia-presente.md](skills/hedesign-telas/references/ia-presente.md): onde e como a IA aparece
 - [texto-de-interface.md](skills/hedesign-telas/references/texto-de-interface.md): títulos, botões, vazios e erros
 

@@ -42,6 +42,19 @@ Menu recolhido (computador, 64 px): todo `he-side__item` leva `he-side__icon` e 
 no hover e no foco. Item sem ícone mostra a inicial do nome. A lista rola dentro da faixa e o `he-sidebar__foot`, com o botão
 `data-he-sidebar-toggle`, fica sempre à vista; nele, `data-he-tip="Expandir menu"` diz a ação do menu recolhido.
 
+Seletor de organização no topo do menu: `div.he-org[data-he-org]` > `button.he-brand.he-org__btn` (marca, nome, `he-org__chev`) +
+`div.he-org__pop[hidden]` > `input.he-org__search` + `ul.he-org__list` > `li` > `a|button.he-org__item` (`aria-current="true"` na atual,
+`he-org__check`) + `he-org__foot` opcional. Sino de avisos em `he-topbar__actions`: `button.he-iconbtn.he-bell[data-he-notices]` com
+`{i:bell}` e `<span class="he-count" data-he-count="avisos" hidden></span>`.
+
+Caixa de conversas: `div.he-inbox` > `section.he-inbox__pane.he-inbox__list-pane` (`he-inbox__head` com `h1.he-inbox__title`,
+`ul.he-inbox__list` > `button.he-convo[data-he-pane="thread"]` com `he-avatar`, `he-convo__name`, `__time`, `__preview`, `he-count`,
+`.is-unread`, `aria-current`) + `section.he-inbox__pane.he-inbox__thread` (`he-inbox__head` com `he-inbox__back`, `h2` e `he-inbox__sub`,
+`he-inbox__info-toggle`; `he-inbox__body`; `he-inbox__foot` com o compositor) + `aside.he-inbox__pane.he-inbox__info`. `HE.inbox(el).show("thread")`.
+
+Barra de ação ao alcance do polegar: `div.he-actionbar` > `span.he-actionbar__note[role=status]` + botões (o principal por último);
+`--static` não gruda.
+
 Cabeçalho de tela: `<header class="he-head"><div class="he-head__main"><h1>Título</h1><p class="he-head__sub">Frase.</p></div><div class="he-head__actions">…</div></header>`.
 Seção: `<section class="he-sec"><div class="he-sec__head"><h2>Título</h2><span class="he-sec__n">3</span><a class="he-btn he-btn--ghost he-btn--sm">Ver tudo</a></div>…</section>`.
 
@@ -122,6 +135,9 @@ Arranjos: `he-stack` (`--sm`, `--lg`), `he-row` (`--between`, `--nowrap`), `he-g
 </div>
 ```
 
+Mover para (alternativa de ponteiro ao arrasto): `HE.dnd(raiz, { moveMenu: true })` ou `data-he-move-menu` na raiz põe
+`button.he-move` em cada item (em `[data-he-move-slot]` ou no canto, com `he-move--corner`).
+
 Grade de miniaturas: `he-grid3` com `he-card--tile` e separador `he-grid3__sep`. Metas: `he-goals` > `he-goal` (`.is-done`).
 
 ## Passos, painéis e avisos na página
@@ -138,6 +154,7 @@ Grade de miniaturas: `he-grid3` com `he-card--tile` e separador `he-grid3__sep`.
 | `he-hint[data-tone]` > `span` + `he-btn` | Dica em pílula com ação. |
 | `ul.he-list` > `li` > `a.he-list__row` (`__ico[data-tone]`, `__main` > `__title` + `__sub`, `__end`) | Lista de linhas. |
 | `he-code` (`--wrap`) | Bloco de código. |
+| `span.he-progress[role=progressbar]` > `i` com `--p` de 0 a 1 (`--ai`, `--sm`); `he-progress__label` > texto + `small` | Andamento. |
 
 ## Números
 
@@ -150,18 +167,27 @@ Grade de miniaturas: `he-grid3` com `he-card--tile` e separador `he-grid3__sep`.
   <tbody><tr><th>Linha</th><td class="is-num">12.480</td></tr></tbody></table></div>
 ```
 
+Tabela com seletor de colunas e cartões no celular: `table.he-table.he-table--cards[data-he-table="chave"]`, `th[data-col]` nos cabeçalhos
+que podem sair, `td[data-label]` opcional (o script copia do cabeçalho) e o botão `button[data-he-columns="#tabela"]`. Menu gerado:
+`he-menu.he-colpick` > `he-colpick__title`, `label.he-colpick__item` > `input[type=checkbox]`, `he-colpick__foot`.
+
 ## Estados
 
 - Vazio: `he-empty` (`--boxed`, `--compact`) > `svg.he-empty__art` + `he-empty__title` + `he-empty__text` + `he-empty__actions`.
   No desenho, use as classes `a` (superfície), `b` (rebaixado), `c1` a `c6` (tons), `k` (IA) e `l` (linha).
 - Carregando: `he-skel` + `--text`, `--title`, `--thumb`, `--card`, `--row`, `--phone`, `--circle`, `--w40`, `--w60`, `--w80`.
   Contêiner com `aria-busy="true"` e `<span class="he-sr" role="status">Carregando</span>`.
+- Região com estado: `he-region[data-state="loading|ready|empty|error|stale"]` > `he-region__body` + opcionais `he-region__loading`,
+  `he-region__empty`, `he-region__error`, `he-region__stale` (com `he-region__age` e `[data-he-region-refresh]`). `HE.region.set(el, estado, opções)`.
+- Sem conexão: `div.he-offline[role=status][aria-live=polite]` (criada por `HE.net`). Itens novos: `he-newitems` > `button.he-newitems__btn` (criados por `HE.newItems`).
 - Erro: `he-error` (acima). Envio de arquivo: `he-upload` (`__text`, `__track` > `i` com `--p`), `he-upload--error`,
   `he-dropzone` (`--inline`) > `he-dropzone__box` (`__ico`, `b`).
 
 ## Camadas e avisos (criados pelo JavaScript)
 
-`HE.toast`, `HE.drawer.open`, `HE.sheet`, `HE.layer.open`, `HE.menu.open`, `HE.palette`, `HE.shortcuts`. Marcação gerada:
+`HE.toast`, `HE.drawer.open`, `HE.sheet`, `HE.layer.open`, `HE.menu.open`, `HE.palette`, `HE.shortcuts`, `HE.notices.open`. Central de avisos:
+`he-notices` > `he-notices__group` (`h3` + `he-sec__n`) > `ul.he-notices__list` > `li.he-notice[data-kind][data-tone][data-unread]` >
+`he-notice__ico`, `he-notice__title` (`he-notice__dot`, link), `he-notice__detail`, `he-notice__meta` (`time`, `he-notice__read`). Marcação gerada:
 `he-toasts` > `he-toast`; `he-scrim` + `he-drawer` (`--left`, `--wide`, `--sheet`) > `__head`, `__body`, `__foot`;
 `he-layer` > `he-layer__panel` > `__bar`, `__body`; `he-menu` > `he-menu__item` (`__ico`, `__text`); `he-pal`.
 Qualquer botão com `data-he-close` dentro de uma camada fecha a camada. Os avisos ficam acima do campo de pedido e sobem
@@ -178,6 +204,10 @@ sozinhos quando há barra de decisão; tela com rodapé próprio grudado informa
 <li class="he-job" data-status="running|queued|failed|approval|canceled"><span class="he-orb" data-state="working"></span>
   <div class="he-job__title">Tarefa</div><div class="he-job__step">Passo atual <span class="he-dots3"><i></i><i></i><i></i></span></div>
   <div class="he-job__meta">há 40 s</div></li>
+<!-- atividade completa (HE.presence.renderActivity): he-job__stage "Etapa 2 de 5", he-job__eta, he-job__bar.he-progress--ai,
+     he-job__result > p + ul.he-job__changes, he-job__why, he-job__actions com [data-he-job-stop|retry|open]; li[data-stopping] -->
+<div class="he-handoff"><span class="he-orb" data-state="working"></span><div class="he-handoff__text"><b>O que a IA vai fazer.</b>
+  <small>Quanto costuma levar, onde acompanhar e que haverá aviso.</small></div><div class="he-handoff__actions">…</div></div>
 <div class="he-approval"><div class="he-approval__head">{i:lock}A IA quer…</div><p class="he-approval__desc">O que vai acontecer.</p>
   <pre class="he-approval__cmd">ação exata</pre><div class="he-approval__actions">…</div></div>
 
@@ -242,6 +272,7 @@ Keyframes: `he-rise`, `he-fade`, `he-fade-out`, `he-pop`, `he-slide-in`, `he-sli
 
 ## Utilitários
 
+`html[data-he-motion="reduce"]` (movimento reduzido escolhido no produto, por `HE.motion`), `html.he-is-offline` (sem conexão),
 `he-sr` (só para leitor de tela), `[hidden]`, `he-tips` no `<body>` ou `he-tip` no elemento para mostrar `data-he-tip`,
 `he-wide` (some em tela estreita dentro da barra do topo), `html.he-focus` (esconde a barra inferior do celular numa
 tela de tarefa única).

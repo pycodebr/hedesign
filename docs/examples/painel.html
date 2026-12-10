@@ -13,7 +13,22 @@
 <body class="he-tips">
 <aside class="he-sidebar" id="he-sidebar">
   <div class="he-sidebar__head">
-    <a class="he-brand" href="painel.html" aria-label="Estúdio Norte, início"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span></a>
+    <div class="he-org" data-he-org>
+      <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__chev"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-chevron_down"/></svg></span></button>
+      <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+        <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização" autocomplete="off">
+        <ul class="he-org__list">
+          <li><button type="button" class="he-org__item" data-value="org-0" aria-current="true"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-1"><span class="he-brand__mark">A</span><span class="he-brand__text"><span class="he-brand__name">Ateliê Sul</span><span class="he-brand__sub">Design e marca</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-2"><span class="he-brand__mark">E</span><span class="he-brand__text"><span class="he-brand__name">Escola Leste</span><span class="he-brand__sub">Cursos livres</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-3"><span class="he-brand__mark">L</span><span class="he-brand__text"><span class="he-brand__name">Loja Oeste</span><span class="he-brand__sub">Vendas e catálogo</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-4"><span class="he-brand__mark">R</span><span class="he-brand__text"><span class="he-brand__name">Rádio Centro</span><span class="he-brand__sub">Áudio e podcast</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-5"><span class="he-brand__mark">O</span><span class="he-brand__text"><span class="he-brand__name">Oficina Alta</span><span class="he-brand__sub">Vídeo e edição</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-6"><span class="he-brand__mark">B</span><span class="he-brand__text"><span class="he-brand__name">Editora Baixa</span><span class="he-brand__sub">Livros e revistas</span></span><span class="he-org__check"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span></button></li>
+        </ul>
+        <div class="he-org__foot"><a class="he-org__item" href="ajustes.html"><span class="he-brand__mark" aria-hidden="true"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-gear"/></svg></span><span class="he-brand__text"><span class="he-brand__name">Gerenciar organizações</span></span></a></div>
+      </div>
+    </div>
   </div>
   <nav class="he-side" aria-label="Seções do sistema">
 <div class="he-side__section">
@@ -23,10 +38,15 @@
 <div class="he-side__section"><div class="he-side__label">Conteúdo</div>
 <a class="he-side__item" href="planejamento.html" data-he-tip="Planejamento"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-board"/></svg></span><span class="he-side__text">Planejamento</span></a>
 <a class="he-side__item" href="fila.html" data-he-tip="Fila de revisão"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-inbox"/></svg></span><span class="he-side__text">Fila de revisão</span><span class="he-count" data-he-count="fila" data-he-count-hide="fila">3</span></a>
+<a class="he-side__item" href="tabela.html" data-he-tip="Todos os itens"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-columns"/></svg></span><span class="he-side__text">Todos os itens</span></a>
 <a class="he-side__item" href="referencias.html" data-he-tip="Referências"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-bulb"/></svg></span><span class="he-side__text">Referências</span></a>
 <a class="he-side__item" href="resultados.html" data-he-tip="Resultados"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-chart"/></svg></span><span class="he-side__text">Resultados</span></a>
 </div>
+<div class="he-side__section"><div class="he-side__label">Relacionamento</div>
+<a class="he-side__item" href="conversas.html" data-he-tip="Mensagens"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-send"/></svg></span><span class="he-side__text">Mensagens</span></a>
+</div>
 <div class="he-side__section"><div class="he-side__label">Sistema</div>
+<a class="he-side__item" href="etapas.html" data-he-tip="Configurar o estúdio"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-check"/></svg></span><span class="he-side__text">Configurar o estúdio</span></a>
 <a class="he-side__item" href="ajustes.html" data-he-tip="Ajustes"><span class="he-side__icon"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-gear"/></svg></span><span class="he-side__text">Ajustes</span></a>
 </div>
 <div class="he-side__section"><div class="he-side__label">Fora do aplicativo</div>
@@ -45,6 +65,7 @@
   <nav class="he-crumbs" aria-label="Você está em"><a href="index.html">Exemplos</a><span class="he-crumbs__sep">/</span><a href="painel.html">Conteúdo</a><span class="he-crumbs__sep">/</span><span class="he-crumbs__current">Painel do dia</span></nav>
   <div class="he-topbar__actions">
     <span class="he-live"><span class="he-wide">Tempo real</span></span>
+    <button type="button" class="he-iconbtn he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-bell"/></svg><span class="he-count" data-he-count="avisos" hidden></span></button>
     <button type="button" class="he-topbar__btn" aria-label="Conta de Ana"><span class="he-avatar">A</span><span class="he-wide">ana</span></button>
   </div>
 </header>
@@ -72,6 +93,31 @@
 <header class="he-head">
   <div class="he-head__main"><h1>Bom dia, Ana</h1><p class="he-head__sub">Três itens esperam a sua decisão e um roteiro está pronto para gravar.</p></div>
 </header>
+
+<style>
+/* Primeiros passos: a linha de cada passo põe a ação à direita e quebra no celular. */
+.ex-first { margin-bottom: 24px; }
+.ex-first > div { display: grid; gap: 12px; max-width: none; }
+.ex-first .he-check { flex-wrap: wrap; align-items: center; }
+.ex-first .he-check .he-grow { flex: 1 1 220px; }
+</style>
+<details class="he-disclosure ex-first" id="ex-primeiros" open>
+  <summary><span>Primeiros passos <span class="he-sec__n" id="ex-primeiros-n">3 de 6</span></span><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-chevron_down"/></svg></summary>
+  <div>
+    <div>
+      <div class="he-progress__label"><span id="ex-primeiros-label">Metade do caminho</span><small>3 de 6 feitos</small></div>
+      <span class="he-progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-label="Primeiros passos feitos"><i style="--p:.5"></i></span>
+    </div>
+    <ul class="he-checks">
+      <li class="he-check"><span class="he-grow">Criar o estúdio<small>Feito quando você entrou pela primeira vez.</small></span></li>
+      <li class="he-check"><span class="he-grow">Escolher o tema e o tom de voz<small>Feito na configuração do estúdio.</small></span></li>
+      <li class="he-check"><span class="he-grow">Convidar a equipe<small>Bruno e Carla já entraram.</small></span></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Conectar uma conta de publicação<small>Sem ela, a IA prepara tudo e você publica à mão.</small></span><a class="he-btn he-btn--sm" href="etapas.html">Conectar</a></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Guardar a primeira referência<small>Um link, uma imagem ou uma nota que inspire a semana.</small></span><a class="he-btn he-btn--sm" href="referencias.html">Guardar</a></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Fazer o primeiro pedido à IA<small>Por exemplo, cinco ideias de vídeo curto para esta semana.</small></span><button type="button" class="he-btn he-btn--ai he-btn--sm" data-ex-ask="Sugira 5 ideias de vídeo curto para esta semana."><span class="he-orb he-orb--sm" aria-hidden="true"></span>Pedir à IA</button></li>
+    </ul>
+  </div>
+</details>
 
 <div class="he-hero" data-tone="orange">
   <div class="he-fan" aria-hidden="true">
@@ -182,6 +228,10 @@ document.addEventListener("DOMContentLoaded", function () {
     { label: "5 ideias de vídeo curto", prompt: "Sugira 5 ideias de vídeo curto para esta semana." },
     { label: "Resumo do dia", prompt: "Resuma o que eu preciso decidir hoje.", send: true }
   ]);
+  /* Primeiros passos: aberto ou recolhido, como a pessoa deixou */
+  var primeiros = document.getElementById("ex-primeiros");
+  try { if (localStorage.getItem("ex.primeiros") === "0") primeiros.open = false; } catch (e) {}
+  primeiros.addEventListener("toggle", function () { try { localStorage.setItem("ex.primeiros", primeiros.open ? "1" : "0"); } catch (e) {} });
   HE.shortcuts.add("Painel", ["R"], "Abrir a fila de revisão");
   document.addEventListener("keydown", function (e) {
     if (e.key === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && !HE.util.isTyping(e.target) && !HE.overlayOpen()) window.location.href = "fila.html";

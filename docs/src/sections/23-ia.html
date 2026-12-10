@@ -66,3 +66,33 @@ HE.glow(elemento, false);                    // desliga
   </div>
 </div>
 <!--/demo-->
+<h3>Atividade completa</h3>
+<p>Cada pedido mostra o passo em palavras e, quando a aplicação informa, a etapa atual e o total, a faixa de tempo em texto e a barra de percentual, que nunca anda para trás. Com <code>canStop</code>, o botão Parar mostra Parando até a aplicação confirmar. O que ficou pronto traz o resumo da entrega e Abrir; o que falhou traz a causa em uma frase e Tentar de novo. Sem esses campos, o item sai como antes.</p>
+<!--demo both-->
+<ul class="he-act__list">
+  <li class="he-job" data-status="running" data-job="7"><span class="he-orb he-orb--sm" data-state="working" aria-hidden="true"></span><div class="he-job__title">Revisão das legendas de 8 itens</div><div class="he-job__step"><span class="he-dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="he-job__stage">Etapa 2 de 3</span><span>Lendo a legenda 5 de 8</span></div><div class="he-job__eta">{i:clock}<span>Costuma levar de 2 a 4 minutos</span></div><div class="he-job__bar he-progress he-progress--ai" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-label="55% concluído"><i style="--p:.55"></i></div><div class="he-job__actions"><button type="button" class="he-btn he-btn--sm" data-he-job-stop aria-label="Parar: Revisão das legendas de 8 itens">{i:stop}<span>Parar</span></button></div></li>
+  <li class="he-job" data-status="done" data-job="9"><span class="he-orb he-orb--sm" data-state="idle" aria-hidden="true"></span><div class="he-job__title">Resumo da semana</div><div class="he-job__step">{i:check|he-i--sm}<span>Pronto</span></div><div class="he-job__result"><p>Resumiu os 12 itens publicados.</p><ul class="he-job__changes" aria-label="O que mudou"><li>Três destaques novos</li></ul></div><div class="he-job__actions"><a class="he-btn he-btn--sm" data-he-job-open href="#ia">{i:arrow_right}<span>Abrir</span></a></div></li>
+  <li class="he-job" data-status="failed" data-job="10"><span class="he-orb he-orb--sm" data-state="idle" aria-hidden="true"></span><div class="he-job__title">Capa do checklist</div><div class="he-job__step">{i:alert|he-i--sm}<span>Não concluiu</span></div><p class="he-job__why">A imagem de origem passou de 20 MB e não abriu.</p><div class="he-job__actions"><button type="button" class="he-btn he-btn--sm" data-he-job-retry>{i:refresh}<span>Tentar de novo</span></button></div></li>
+</ul>
+<!--/demo-->
+<!--code-->
+HE.presence.renderActivity([
+  { id: 7, title: "Revisão das legendas", step: "Lendo a legenda 5 de 8", status: "running",
+    stage: 2, stages: 3, estimate: "Costuma levar de 2 a 4 minutos", percent: 55, canStop: true },
+  { id: 9, title: "Resumo da semana", status: "done", summary: "Resumiu os 12 itens publicados.",
+    changes: ["Três destaques novos"], href: "/resumos/9/" },
+  { id: 10, title: "Capa do checklist", status: "failed", error: "A imagem de origem passou de 20 MB e não abriu." }
+]);
+document.addEventListener("he:job-stop", function (e) { pararNoServidor(e.detail.id); });   // depois, refaça a lista com status "canceled"
+document.addEventListener("he:job-retry", function (e) { tentarDeNovo(e.detail.id); });
+document.addEventListener("he:job-open", function (e) { /* cancelável: preventDefault() e abra na camada */ });
+<!--/code-->
+<h3>Passagem para segundo plano</h3>
+<p>Depois de um pedido longo, a IA não prende a tela. Uma linha confirma o que vai ser feito, quanto costuma levar, onde acompanhar e que haverá aviso quando terminar. A pessoa segue trabalhando; o pedido entra na atividade e, no fim, na central de avisos.</p>
+<!--demo both-->
+<div class="he-handoff" role="status">
+  <span class="he-orb" data-state="working" aria-hidden="true"></span>
+  <div class="he-handoff__text"><b>A IA vai revisar as legendas dos 8 itens e marcar o que mudou.</b><small>Costuma levar de 2 a 4 minutos. Acompanhe na atividade; você recebe um aviso quando terminar.</small></div>
+  <div class="he-handoff__actions"><button type="button" class="he-btn he-btn--sm" data-doc="presence">Ver a atividade</button></div>
+</div>
+<!--/demo-->

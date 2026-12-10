@@ -1,0 +1,152 @@
+<!-- example: Todos os itens | active: tabela | shell: app -->
+<header class="he-head">
+  <div class="he-head__main"><h1>Todos os itens</h1><p class="he-head__sub">Oito itens neste mês. Filtre por etapa, escolha as colunas e peça à IA uma revisão das legendas.</p></div>
+  <div class="he-head__actions">
+    <button type="button" class="he-btn he-btn--ai" id="ex-tab-revisar"><span class="he-orb he-orb--sm" aria-hidden="true"></span>Revisar as legendas</button>
+  </div>
+</header>
+
+<div id="ex-tab-handoff" class="he-stack"></div>
+
+<div class="he-toolbar">
+  <div class="he-chips he-chips--scroll" data-he-chips="single" data-name="etapa" aria-label="Filtrar por etapa">
+    <button type="button" class="he-chip" aria-pressed="true" data-value="">Todas</button>
+    <button type="button" class="he-chip" aria-pressed="false" data-value="Ideia" data-tone="blue">Ideia</button>
+    <button type="button" class="he-chip" aria-pressed="false" data-value="Texto" data-tone="violet">Texto</button>
+    <button type="button" class="he-chip" aria-pressed="false" data-value="Aprovação" data-tone="orange">Aprovação</button>
+    <button type="button" class="he-chip" aria-pressed="false" data-value="Agendado" data-tone="teal">Agendado</button>
+    <button type="button" class="he-chip" aria-pressed="false" data-value="Publicado" data-tone="green">Publicado</button>
+  </div>
+  <div class="he-row he-row--nowrap">
+    <input class="he-input" type="search" id="ex-tab-busca" placeholder="Buscar pelo título" aria-label="Buscar item pelo título">
+    <button type="button" class="he-btn" data-he-columns="#ex-itens" aria-haspopup="true" aria-expanded="false">{i:columns}Colunas</button>
+  </div>
+</div>
+
+<div class="he-region" id="ex-tab-region" data-state="loading" data-rows="5">
+  <div class="he-region__empty he-empty he-empty--boxed he-empty--compact">
+    <div class="he-empty__title">Nenhum item com esse filtro</div>
+    <div class="he-empty__text">Troque a etapa ou limpe a busca para ver a lista inteira.</div>
+    <div class="he-empty__actions"><button type="button" class="he-btn" id="ex-tab-limpar">Limpar o filtro</button></div>
+  </div>
+  <div class="he-region__body">
+    <div class="he-tablewrap" id="ex-tab-wrap">
+      <table class="he-table he-table--cards" id="ex-itens" data-he-table="itens">
+        <thead><tr><th>Item</th><th data-col="etapa">Etapa</th><th data-col="formato">Formato</th><th data-col="data">Data</th><th data-col="dono">Com quem</th><th data-col="alcance" class="is-num"><button type="button" class="he-table__sort">Alcance{i:arrow_down}</button></th></tr></thead>
+        <tbody id="ex-tab-rows">
+          <tr data-etapa="Publicado"><th>5 erros no seu primeiro agente</th><td><span class="he-badge he-badge--sm" data-tone="green">Publicado</span></td><td>Carrossel</td><td>ter 24/11</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="you"></span>Ana</span></td><td class="is-num">12.480</td></tr>
+          <tr data-etapa="Publicado"><th>Python em 30 segundos</th><td><span class="he-badge he-badge--sm" data-tone="green">Publicado</span></td><td>Vídeo curto</td><td>qua 25/11</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="you"></span>Bruno</span></td><td class="is-num">9.870</td></tr>
+          <tr data-etapa="Agendado"><th>Checklist de publicação sem susto</th><td><span class="he-badge he-badge--sm" data-tone="teal">Agendado</span></td><td>Carrossel</td><td>hoje · 12h</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="ai"></span>IA</span></td><td class="is-num">0</td></tr>
+          <tr data-etapa="Agendado"><th>Enquete: tema da próxima aula ao vivo</th><td><span class="he-badge he-badge--sm" data-tone="teal">Agendado</span></td><td>Story</td><td>hoje · 20h</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="you"></span>Ana</span></td><td class="is-num">0</td></tr>
+          <tr data-etapa="Aprovação"><th>3 ganchos que seguram a audiência</th><td><span class="he-badge he-badge--sm" data-tone="orange">Aprovação</span></td><td>Vídeo curto</td><td>dom 29/11</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="you"></span>Ana</span></td><td class="is-num">0</td></tr>
+          <tr data-etapa="Aprovação"><th>Bastidores da gravação da aula 3</th><td><span class="he-badge he-badge--sm" data-tone="orange">Aprovação</span></td><td>Story</td><td>seg 30/11</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="you"></span>Carla</span></td><td class="is-num">0</td></tr>
+          <tr data-etapa="Texto"><th>O prompt que mudou meu fluxo</th><td><span class="he-badge he-badge--sm" data-tone="violet">Texto</span></td><td>Carrossel</td><td>sáb 28/11</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="ai"></span>IA</span></td><td class="is-num">0</td></tr>
+          <tr data-etapa="Texto"><th>Como revisar um roteiro em dez minutos</th><td><span class="he-badge he-badge--sm" data-tone="violet">Texto</span></td><td>Vídeo curto</td><td>sem data</td><td><span class="he-row he-row--nowrap"><span class="he-who he-who--mini" data-who="ai"></span>IA</span></td><td class="is-num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = HE.util.$, $$ = HE.util.$$;
+  var region = $("#ex-tab-region"), rows = $("#ex-tab-rows"), busca = $("#ex-tab-busca"), etapa = "";
+  HE.dock.setContext([{ key: "tela", label: "Todos os itens", value: "itens" }]);
+  HE.dock.setSuggestions([
+    { label: "Revisar as legendas", prompt: "Revise as legendas dos itens desta lista." },
+    { label: "O que está atrasado", prompt: "Quais itens desta lista estão atrasados?", send: true }
+  ]);
+
+  /* A lista chega do servidor: esqueleto primeiro, depois os dados */
+  window.setTimeout(function () { HE.region.set(region, "ready"); }, 700);
+
+  /* Filtros por etapa e por título; sem resultado, o vazio com saída */
+  function filtrar() {
+    var q = busca.value.trim().toLowerCase(), shown = 0;
+    $$("tr", rows).forEach(function (tr) {
+      var ok = (!etapa || tr.getAttribute("data-etapa") === etapa) && (!q || tr.cells[0].textContent.toLowerCase().indexOf(q) >= 0);
+      tr.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    if (HE.region.get(region) !== "loading") HE.region.set(region, shown ? "ready" : "empty");
+  }
+  document.addEventListener("he:chips", function (e) { if (e.detail.name === "etapa") { etapa = e.detail.value || ""; filtrar(); } });
+  busca.addEventListener("input", filtrar);
+  $("#ex-tab-limpar").addEventListener("click", function () {
+    busca.value = "";
+    etapa = "";
+    $$("[data-name='etapa'] .he-chip").forEach(function (c, i) { c.setAttribute("aria-pressed", i === 0 ? "true" : "false"); });
+    filtrar();
+  });
+
+  /* Itens novos chegam por tempo real: o aviso aparece no topo e a lista só muda quando a pessoa pede */
+  var novos = [
+    ["Três perguntas para abrir a live", "Ideia", "blue", "Story"],
+    ["Antes e depois do estúdio novo", "Ideia", "blue", "Carrossel"]
+  ];
+  window.setTimeout(function () {
+    HE.newItems("#ex-tab-wrap", {
+      count: novos.length,
+      onShow: function () {
+        novos.forEach(function (n) {
+          var tr = document.createElement("tr");
+          tr.setAttribute("data-etapa", n[1]);
+          tr.className = "he-in-rise";
+          tr.innerHTML = "<th>" + HE.esc(n[0]) + "</th><td><span class=\"he-badge he-badge--sm\" data-tone=\"" + n[2] + "\">" + n[1] + "</span></td><td>" + n[3] +
+            "</td><td>sem data</td><td><span class=\"he-row he-row--nowrap\"><span class=\"he-who he-who--mini\" data-who=\"you\"></span>Ana</span></td><td class=\"is-num\">0</td>";
+          rows.insertBefore(tr, rows.firstChild);
+        });
+        novos = [];
+        HE.table("#ex-itens").refresh();
+        filtrar();
+      }
+    });
+  }, 2500);
+
+  /* Sem conexão, a tabela avisa que o dado pode estar antigo */
+  var desde = null;
+  document.addEventListener("he:net", function (e) {
+    if (!e.detail.online) { desde = desde || Date.now(); HE.region.set(region, "stale", { updated: desde, refresh: function () { HE.toast("Ainda sem conexão. A lista atualiza quando ela voltar."); } }); }
+    else { desde = null; filtrar(); }
+  });
+
+  /* Pedido longo: a IA confirma o que vai fazer, quanto costuma levar, onde acompanhar e que vai avisar */
+  $("#ex-tab-revisar").addEventListener("click", function () {
+    var btn = this, id = 90 + Math.floor(Math.random() * 1000);
+    btn.disabled = true;
+    var job = { id: id, title: "Revisão das legendas de 8 itens", step: "Lendo a legenda 1 de 8", status: "running", stage: 1, stages: 3, estimate: "Costuma levar de 2 a 4 minutos", percent: 0, canStop: true };
+    EX.jobs.unshift(job);
+    EX.renderJobs();
+    var line = document.createElement("div");
+    line.className = "he-handoff";
+    line.setAttribute("role", "status");
+    line.innerHTML = '<span class="he-orb" data-state="working" aria-hidden="true"></span>' +
+      '<div class="he-handoff__text"><b>A IA vai revisar as legendas dos 8 itens e marcar o que mudou.</b>' +
+      "<small>Costuma levar de 2 a 4 minutos. Acompanhe na atividade; você recebe um aviso quando terminar.</small></div>" +
+      '<div class="he-handoff__actions"><button type="button" class="he-btn he-btn--sm" data-ex-atividade>Ver a atividade</button></div>';
+    $("#ex-tab-handoff").replaceChildren(line);
+    var passo = 0;
+    var timer = window.setInterval(function () {
+      if (job.status !== "running") { window.clearInterval(timer); btn.disabled = false; line.remove(); return; }
+      passo += 1;
+      job.percent = Math.min(100, passo * 12.5);
+      job.step = "Lendo a legenda " + Math.min(8, passo + 1) + " de 8";
+      job.stage = passo < 3 ? 1 : passo < 7 ? 2 : 3;
+      if (passo >= 8) {
+        window.clearInterval(timer);
+        job.status = "done";
+        job.summary = "Revisou as 8 legendas e ajustou 3.";
+        job.changes = ["Duas legendas ficaram mais curtas", "Uma chamada para ação nova"];
+        job.href = "tabela.html";
+        btn.disabled = false;
+        line.remove();
+        HE.notices.set([{ id: "rev" + id, kind: "done", title: "Revisão das legendas pronta", detail: "Três legendas mudaram.", time: Date.now(), href: "tabela.html" }].concat(HE.notices.get()));
+        HE.toast({ kind: "ai", text: "Revisão das legendas pronta.", sub: "Três legendas mudaram.", action: { label: "Ver", onClick: function () { HE.presence.onOpen(); } } });
+      }
+      EX.renderJobs();
+    }, 1500);
+  });
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-ex-atividade]")) HE.presence.onOpen(); });
+});
+</script>

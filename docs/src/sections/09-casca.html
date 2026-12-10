@@ -57,6 +57,47 @@
 <li>Um item sem ícone mostra a inicial do nome, para nenhum destino ficar em branco.</li>
 <li>No botão do rodapé, <code>data-he-tip="Expandir menu"</code> diz o que ele faz com o menu recolhido. Com o menu aberto a dica dos itens não aparece, porque o nome já está escrito.</li>
 </ul>
+<h3>Seletor de organização</h3>
+<p>Quando a mesma pessoa trabalha em mais de uma organização, a marca do topo do menu vira um botão com menu. A organização atual fica marcada, a busca aparece quando há mais de seis, e o teclado faz tudo: seta para baixo abre, setas percorrem, letras vão para a busca, <code>Enter</code> escolhe e <code>Esc</code> fecha e devolve o foco. Com o menu recolhido, sobra só o símbolo, com o nome na dica, e o menu abre ao lado. Todo o texto vem da marcação.</p>
+<!--demo-->
+<div style="max-width:256px">
+  <div class="he-org" data-he-org>
+    <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__chev">{i:chevron_down}</span></button>
+    <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+      <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização">
+      <ul class="he-org__list">
+        <li><button type="button" class="he-org__item" data-value="norte" aria-current="true"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__check">{i:check}</span></button></li>
+        <li><button type="button" class="he-org__item" data-value="sul"><span class="he-brand__mark">A</span><span class="he-brand__text"><span class="he-brand__name">Ateliê Sul</span><span class="he-brand__sub">Design e marca</span></span><span class="he-org__check">{i:check}</span></button></li>
+        <li><button type="button" class="he-org__item" data-value="leste"><span class="he-brand__mark">E</span><span class="he-brand__text"><span class="he-brand__name">Escola Leste</span><span class="he-brand__sub">Cursos livres</span></span><span class="he-org__check">{i:check}</span></button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!--/demo-->
+<!--code-->
+<div class="he-sidebar__head">
+  <div class="he-org" data-he-org data-he-org-search="6">   <!-- busca a partir de 7 organizações -->
+    <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte">…marca, nome e <span class="he-org__chev">…</span></button>
+    <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+      <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização">
+      <ul class="he-org__list">
+        <li><a class="he-org__item" href="/o/norte/" aria-current="true">…<span class="he-org__check">…</span></a></li>
+        <li><a class="he-org__item" href="/o/sul/">…</a></li>
+      </ul>
+      <div class="he-org__foot"><a class="he-org__item" href="/organizacoes/">…Gerenciar organizações</a></div>
+    </div>
+  </div>
+</div>
+<!--/code-->
+<!--code-->
+document.addEventListener("he:org", function (e) {   // {value, label, el}, cancelável
+  e.preventDefault();                                // sem isso, o link navega (ou o botão vira a organização atual)
+  trocarDeOrganizacao(e.detail.value);
+});
+HE.org("[data-he-org]").open();
+<!--/code-->
+<h3>Sino de avisos</h3>
+<p>O sino da central de avisos fica em <code>he-topbar__actions</code>, antes da conta. Veja a seção Central de avisos.</p>
 <h3>Barra da área</h3>
 <p>Fica grudada abaixo da barra do topo e leva, nesta ordem: a marca da área, os destinos (cinco no máximo), o botão Novo, a ação principal com contador, a presença da IA, a busca e o tema. Ela se aperta sozinha conforme a própria largura: primeiro some o nome, depois os ícones dos destinos, o rótulo da presença e o texto longo da ação.</p>
 <!--demo plain-->

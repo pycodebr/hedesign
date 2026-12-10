@@ -112,8 +112,10 @@ EX_NAV = [("hoje", "painel.html", "sun", "Hoje"), ("referencias", "referencias.h
           ("conversa", "conversa.html", "comment", "Conversa")]
 EX_SIDE = [(None, [("hoje", "painel.html", "compass", "Painel"), ("conversa", "conversa.html", "comment", "Conversa com a IA")]),
            ("Conteúdo", [("planejamento", "planejamento.html", "board", "Planejamento"), ("fila", "fila.html", "inbox", "Fila de revisão"),
-                         ("referencias", "referencias.html", "bulb", "Referências"), ("resultados", "resultados.html", "chart", "Resultados")]),
-           ("Sistema", [("ajustes", "ajustes.html", "gear", "Ajustes")]),
+                         ("tabela", "tabela.html", "columns", "Todos os itens"), ("referencias", "referencias.html", "bulb", "Referências"),
+                         ("resultados", "resultados.html", "chart", "Resultados")]),
+           ("Relacionamento", [("conversas", "conversas.html", "send", "Mensagens")]),
+           ("Sistema", [("etapas", "etapas.html", "check", "Configurar o estúdio"), ("ajustes", "ajustes.html", "gear", "Ajustes")]),
            ("Fora do aplicativo", [("entrar", "entrar.html", "lock", "Entrar"), ("pagina", "pagina.html", "star", "Página de apresentação"),
                                    ("leitura", "leitura.html", "file", "Leitura")])]
 
@@ -172,7 +174,7 @@ def outputs() -> dict:
                         '<link rel="stylesheet" href="assets/docs.css">\n<script src="../dist/hedesign-theme.js"></script>'),
         "body_assets": '<script src="../dist/hedesign.js"></script>\n<script src="assets/docs.js"></script>',
     }
-    css = (ROOT / "dist" / "hedesign.css").read_text()
+    css = (ROOT / "dist" / "hedesign.min.css").read_text()   # o arquivo único leva o CSS compacto, gerado pelo build
     fonts = (ROOT / "dist" / "hedesign-fonts.css").read_text()
     theme = (ROOT / "dist" / "hedesign-theme.js").read_text() if (ROOT / "dist" / "hedesign-theme.js").exists() else ""
     js = (ROOT / "dist" / "hedesign.js").read_text() if (ROOT / "dist" / "hedesign.js").exists() else ""

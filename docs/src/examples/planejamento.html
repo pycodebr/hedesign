@@ -451,6 +451,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Quadro: soltar muda a etapa na hora, atualiza os contadores e avisa com Desfazer */
   HE.dnd(board, {
+    moveMenu: true,
     onDrop: function (ctx) {
       var card = ctx.item, id = card.getAttribute("data-id"), title = titleOf(card);
       var from = ctx.from.closest(".he-col"), to = ctx.to.closest(".he-col");
@@ -476,6 +477,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Calendário: soltar em outro dia troca a data nas três visões */
   HE.dnd(cal, {
+    moveMenu: true,
     onDrop: function (ctx) {
       var card = ctx.item, id = card.getAttribute("data-id"), time = card.getAttribute("data-time");
       var day = ctx.to.closest(".he-cal__day").getAttribute("data-day"), old = ctx.from.closest(".he-cal__day").getAttribute("data-day");

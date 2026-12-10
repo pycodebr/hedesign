@@ -27,7 +27,11 @@ Marque cada item. "Não se aplica" é uma resposta válida, desde que escrita.
 - [ ] Campos com 16 px no celular.
 - [ ] Nada fica atrás do campo de pedido ou da barra inferior no fim da rolagem.
 - [ ] Gaveta, folha e camada sobem de baixo e fecham pela alça.
-- [ ] Quadro rola de lado com encaixe; calendário vira agenda; tabela rola dentro da moldura.
+- [ ] Quadro rola de lado com encaixe; calendário vira agenda; tabela larga vira cartões (`he-table--cards`).
+- [ ] Conferido também em 360 e 768 px, com toque: botão principal com 48 px, nada cortado na lateral.
+- [ ] Caixa de conversas: lista e conversa em tela inteira, uma por vez, com o campo fixo no rodapé.
+- [ ] Formulário longo em uma coluna, com o botão principal ao alcance do polegar (`he-actionbar`).
+- [ ] O que fica preso no rodapé soma `env(safe-area-inset-bottom)`.
 - [ ] Entre 760 e 1023 px (tablet) a barra da área ainda cabe e o menu lateral vira gaveta.
 
 ## 4. Teclado e leitor de tela
@@ -46,13 +50,15 @@ Marque cada item. "Não se aplica" é uma resposta válida, desde que escrita.
 - [ ] Cada lista tem: com dados, vazio com primeiro passo, esqueleto com a forma do conteúdo, erro com saída.
 - [ ] Formulário: erro abaixo do campo, com a regra e um exemplo; `aria-invalid` e `aria-describedby`.
 - [ ] Ação lenta mostra progresso com o passo atual.
-- [ ] Sem conexão ou com falha do servidor, a tela volta ao estado anterior e explica.
+- [ ] Sem conexão ou com falha do servidor, a tela volta ao estado anterior e explica (`he-offline`, `he-region` em `stale` ou `error`).
 
 ## 6. Ação e volta
 
 - [ ] Ação reversível não pede confirmação e oferece Desfazer no aviso.
 - [ ] Ação irreversível nomeia o que vai acontecer no título e no botão.
 - [ ] Arrastar e soltar salva na hora e pode ser desfeito.
+- [ ] Todo item arrastável tem Mover para (`moveMenu: true`), além do teclado.
+- [ ] Item novo que chega por tempo real espera no aviso do topo; a lista não se reordena sozinha.
 - [ ] Abrir um item e fechar devolve a rolagem e o foco ao mesmo ponto.
 
 ## 7. IA presente
@@ -64,13 +70,15 @@ Marque cada item. "Não se aplica" é uma resposta válida, desde que escrita.
 - [ ] Pergunta da IA com respostas prontas; ação externa com pedido de permissão por extenso.
 - [ ] Entrega da IA vira versão, com diferença marcada e restaurar.
 - [ ] Sugestão tracejada até ser aceita.
+- [ ] Pedido longo passa para segundo plano (`he-handoff`), mostra etapa, faixa de tempo e Parar na atividade, e termina
+  num aviso da central.
 
 ## 8. Movimento
 
 - [ ] Só `transform`, `opacity`, `box-shadow` e `background-position` animam.
 - [ ] Entradas em 220 ms, respostas e saídas em 150 ms, com a curva do sistema.
 - [ ] Laço infinito só em estado em andamento.
-- [ ] Com `prefers-reduced-motion`, nada anima e os estados continuam legíveis.
+- [ ] Com `prefers-reduced-motion` ou `html[data-he-motion="reduce"]`, nada anima e os estados continuam legíveis.
 
 ## 9. Texto
 

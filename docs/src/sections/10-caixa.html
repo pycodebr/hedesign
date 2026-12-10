@@ -1,0 +1,37 @@
+<!-- nav: Estrutura | Caixa de conversas | send -->
+<p>Para atender pessoas: a lista de conversas, a conversa aberta e os dados do contato, em três colunas no computador. Entre 761 e 1180 px ficam a lista e a conversa, e os dados do contato abrem no lugar da conversa. No celular é uma coisa por vez, em tela inteira: primeiro a lista, depois a conversa, com o campo de resposta fixo no rodapé e a área segura da tela respeitada.</p>
+<div class="doc-frame"><iframe src="examples/conversas.html" title="Exemplo de caixa de conversas" loading="lazy"></iframe></div>
+<!--code-->
+<div class="he-inbox">
+  <section class="he-inbox__pane he-inbox__list-pane" aria-labelledby="cx-titulo">
+    <div class="he-inbox__head"><h1 class="he-inbox__title" id="cx-titulo">Mensagens</h1><span class="he-sec__n">3</span></div>
+    <ul class="he-inbox__list">
+      <li><button type="button" class="he-convo is-unread" aria-current="true" data-he-pane="thread">
+        <span class="he-avatar">L</span><span class="he-convo__name">Lia Prado</span><span class="he-convo__time">9h12</span>
+        <span class="he-convo__preview">A aula 3 vai ter material para baixar?</span><span class="he-count">2</span></button></li>
+    </ul>
+  </section>
+  <section class="he-inbox__pane he-inbox__thread" aria-labelledby="cx-nome">
+    <div class="he-inbox__head">
+      <button type="button" class="he-iconbtn he-inbox__back" data-he-pane="list" aria-label="Voltar para as mensagens">…</button>
+      <h2 id="cx-nome">Lia Prado<span class="he-inbox__sub">Aluna desde março</span></h2>
+      <button type="button" class="he-iconbtn he-inbox__info-toggle" data-he-pane="info" aria-label="Dados do contato">…</button>
+    </div>
+    <div class="he-inbox__body"><div class="he-feed">…</div></div>
+    <div class="he-inbox__foot"><form class="he-composer is-empty" data-he-composer-enter>…</form></div>
+  </section>
+  <aside class="he-inbox__pane he-inbox__info" aria-labelledby="cx-dados">
+    <div class="he-inbox__head"><button type="button" class="he-iconbtn he-inbox__back" data-he-pane="thread" aria-label="Voltar para a conversa">…</button><h2 id="cx-dados">Dados do contato</h2></div>
+    <div class="he-inbox__body">…</div>
+  </aside>
+</div>
+<!--/code-->
+<!--code-->
+HE.inbox("#caixa").show("thread");   // "list" | "thread" | "info"; o foco vai para o título do painel
+document.addEventListener("he:pane", function (e) { console.log(e.detail.pane); });
+<!--/code-->
+<ul>
+<li>Botões com <code>data-he-pane</code> trocam o painel sem código. No celular, a rolagem volta ao topo e o foco vai para o título do painel que abriu.</li>
+<li>A conversa selecionada leva <code>aria-current="true"</code>. Conversa não lida leva <code>.is-unread</code> e o contador <code>he-count</code>.</li>
+<li>Mensagens que chegam enquanto a pessoa lê entram pelo aviso de itens novos (<code>HE.newItems</code>), sem reordenar a lista sozinhas.</li>
+</ul>

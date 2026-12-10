@@ -1,0 +1,133 @@
+<!-- example: Mensagens | active: conversas | shell: plain | page: he-page--full -->
+<div class="he-inbox" id="ex-inbox">
+  <section class="he-inbox__pane he-inbox__list-pane" aria-labelledby="ex-cx-titulo">
+    <div class="he-inbox__head"><h1 class="he-inbox__title" id="ex-cx-titulo">Mensagens</h1><span class="he-sec__n" id="ex-cx-n" aria-label="3 não lidas">3</span></div>
+    <ul class="he-inbox__list" id="ex-cx-lista" aria-label="Conversas">
+      <li><button type="button" class="he-convo is-unread" aria-current="true" data-he-pane="thread" data-ex-contato="lia"><span class="he-avatar">L</span><span class="he-convo__name">Lia Prado</span><span class="he-convo__time">9h12</span><span class="he-convo__preview">A aula 3 vai ter material para baixar?</span><span class="he-count">2</span></button></li>
+      <li><button type="button" class="he-convo is-unread" data-he-pane="thread" data-ex-contato="caio"><span class="he-avatar">C</span><span class="he-convo__name">Caio Mendes</span><span class="he-convo__time">8h40</span><span class="he-convo__preview">Consegui seguir o checklist até o passo 4.</span><span class="he-count">1</span></button></li>
+      <li><button type="button" class="he-convo" data-he-pane="thread" data-ex-contato="rita"><span class="he-avatar">R</span><span class="he-convo__name">Rita Alves</span><span class="he-convo__time">ontem</span><span class="he-convo__preview">Obrigada pelo retorno rápido.</span></button></li>
+      <li><button type="button" class="he-convo" data-he-pane="thread" data-ex-contato="bruno"><span class="he-avatar">B</span><span class="he-convo__name">Bruno Sato</span><span class="he-convo__time">ontem</span><span class="he-convo__preview">Você: Mandei o roteiro revisado.</span></button></li>
+      <li><button type="button" class="he-convo" data-he-pane="thread" data-ex-contato="nina"><span class="he-avatar">N</span><span class="he-convo__name">Nina Costa</span><span class="he-convo__time">seg</span><span class="he-convo__preview">Dá para remarcar a gravação de quinta?</span></button></li>
+      <li><button type="button" class="he-convo" data-he-pane="thread" data-ex-contato="teo"><span class="he-avatar">T</span><span class="he-convo__name">Téo Ramos</span><span class="he-convo__time">sex</span><span class="he-convo__preview">Vi o vídeo curto e gostei do gancho.</span></button></li>
+    </ul>
+  </section>
+
+  <section class="he-inbox__pane he-inbox__thread" aria-labelledby="ex-cx-nome">
+    <div class="he-inbox__head">
+      <button type="button" class="he-iconbtn he-inbox__back" data-he-pane="list" aria-label="Voltar para as mensagens">{i:arrow_left}</button>
+      <span class="he-avatar" aria-hidden="true" id="ex-cx-avatar">L</span>
+      <h2 id="ex-cx-nome"><span id="ex-cx-nome-t">Lia Prado</span><span class="he-inbox__sub">Aluna desde março</span></h2>
+      <button type="button" class="he-iconbtn he-inbox__info-toggle" data-he-pane="info" aria-label="Dados do contato">{i:info}</button>
+    </div>
+    <div class="he-inbox__body" id="ex-cx-corpo">
+      <div class="he-feed" id="ex-cx-feed" aria-live="polite">
+        <div class="he-msg he-msg--other"><div class="he-bubble">Oi, Ana. Estou acompanhando o curso e adorei a aula 2.</div><div class="he-msg__meta">Lia · 9h10</div></div>
+        <div class="he-msg he-msg--other"><div class="he-bubble">A aula 3 vai ter material para baixar?</div><div class="he-msg__meta">Lia · 9h12</div></div>
+      </div>
+    </div>
+    <div class="he-inbox__foot">
+      <form class="he-composer is-empty" id="ex-cx-form" data-he-composer-enter novalidate>
+        <div class="he-composer__box">
+          <textarea class="he-composer__input" rows="1" placeholder="Responder a Lia" aria-label="Responder" enterkeyhint="send"></textarea>
+          <div class="he-composer__bar">
+            <span class="he-composer__tools"><button type="button" class="he-btn he-btn--ai he-btn--sm" id="ex-cx-sugerir"><span class="he-orb he-orb--sm" aria-hidden="true"></span>Sugerir resposta</button></span>
+            <span class="he-composer__actions"><button class="he-composer__send" type="submit" aria-label="Enviar a resposta"></button></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside class="he-inbox__pane he-inbox__info" aria-labelledby="ex-cx-dados">
+    <div class="he-inbox__head">
+      <button type="button" class="he-iconbtn he-inbox__back" data-he-pane="thread" aria-label="Voltar para a conversa">{i:arrow_left}</button>
+      <h2 id="ex-cx-dados">Dados do contato</h2>
+    </div>
+    <div class="he-inbox__body he-stack">
+      <ul class="he-list">
+        <li><div class="he-list__row"><span class="he-list__ico">{i:user}</span><span class="he-list__main"><span class="he-list__title" id="ex-cx-info-nome">Lia Prado</span><span class="he-list__sub">lia@exemplo.com</span></span></div></li>
+        <li><div class="he-list__row"><span class="he-list__ico" data-tone="violet">{i:tag}</span><span class="he-list__main"><span class="he-list__title">Curso de IA no trabalho</span><span class="he-list__sub">Turma de março, aula 2 concluída</span></span></div></li>
+        <li><div class="he-list__row"><span class="he-list__ico" data-tone="teal">{i:history}</span><span class="he-list__main"><span class="he-list__title">Primeiro contato</span><span class="he-list__sub">12 de março, pela página do curso</span></span></div></li>
+      </ul>
+      <div class="he-panel" data-tone="ai"><h3 class="he-panel__title">A IA resumiu</h3><p class="he-panel__text">Lia segue o curso no ritmo e pergunta sobre materiais. Responder com o link da aula 3 resolve.</p></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = HE.util.$, $$ = HE.util.$$, esc = HE.esc;
+  var feed = $("#ex-cx-feed"), form = $("#ex-cx-form"), input = $(".he-composer__input", form), corpo = $("#ex-cx-corpo");
+  var conversas = {
+    lia: ["Lia Prado", "Aluna desde março", ["Oi, Ana. Estou acompanhando o curso e adorei a aula 2.", "A aula 3 vai ter material para baixar?"]],
+    caio: ["Caio Mendes", "Aluno desde abril", ["Consegui seguir o checklist até o passo 4.", "No passo 5 a IA respondeu em inglês. É normal?"]],
+    rita: ["Rita Alves", "Cliente desde janeiro", ["Obrigada pelo retorno rápido."]],
+    bruno: ["Bruno Sato", "Equipe do estúdio", ["Consegue revisar o roteiro hoje?"]],
+    nina: ["Nina Costa", "Convidada da live", ["Dá para remarcar a gravação de quinta?"]],
+    teo: ["Téo Ramos", "Aluno desde maio", ["Vi o vídeo curto e gostei do gancho."]]
+  };
+  function abrir(chave, botao) {
+    var c = conversas[chave];
+    $$(".he-convo", $("#ex-cx-lista")).forEach(function (b) { b.removeAttribute("aria-current"); });
+    botao.setAttribute("aria-current", "true");
+    var unread = $(".he-count", botao);
+    if (unread) { unread.remove(); botao.classList.remove("is-unread"); }
+    var n = $$(".he-convo.is-unread").length;
+    $("#ex-cx-n").textContent = n;
+    $("#ex-cx-n").setAttribute("aria-label", n + " não lidas");
+    $("#ex-cx-nome-t").textContent = c[0];
+    $("#ex-cx-avatar").textContent = c[0][0];
+    $("#ex-cx-nome .he-inbox__sub").textContent = c[1];
+    $("#ex-cx-info-nome").textContent = c[0];
+    input.placeholder = "Responder a " + c[0].split(" ")[0];
+    feed.innerHTML = c[2].map(function (m) { return '<div class="he-msg he-msg--other"><div class="he-bubble">' + esc(m) + '</div><div class="he-msg__meta">' + esc(c[0].split(" ")[0]) + "</div></div>"; }).join("");
+    corpo.scrollTop = corpo.scrollHeight;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ex-contato]");
+    if (b) abrir(b.getAttribute("data-ex-contato"), b);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    feed.insertAdjacentHTML("beforeend", '<div class="he-msg he-msg--me he-in-rise"><div class="he-bubble">' + esc(text) + '</div><div class="he-msg__meta">você · agora</div></div>');
+    input.value = "";
+    corpo.scrollTop = corpo.scrollHeight;
+    if (HE.util.isMobile()) window.scrollTo(0, document.body.scrollHeight);
+    HE.say("Resposta enviada.");
+  });
+
+  /* A IA sugere a resposta no próprio campo; nada sai sem a pessoa enviar */
+  $("#ex-cx-sugerir").addEventListener("click", function () {
+    var b = this;
+    b.setAttribute("aria-busy", "true");
+    HE.glow(form, true, "IA escrevendo");
+    window.setTimeout(function () {
+      HE.glow(form, false);
+      b.removeAttribute("aria-busy");
+      input.value = "Oi! Vai sim. O material da aula 3 fica na página do curso a partir de sexta, e eu te aviso por aqui quando sair.";
+      input.focus();
+    }, 1200);
+  });
+
+  /* Mensagens novas chegam por tempo real: o aviso fica no topo da lista, sem reordenar nada sozinho */
+  window.setTimeout(function () {
+    HE.newItems("#ex-cx-lista", {
+      count: 1,
+      label: function (n) { return n === 1 ? "1 mensagem nova" : n + " mensagens novas"; },
+      onShow: function () {
+        var li = document.createElement("li");
+        li.className = "he-in-rise";
+        li.innerHTML = '<button type="button" class="he-convo is-unread" data-he-pane="thread" data-ex-contato="duda"><span class="he-avatar">D</span><span class="he-convo__name">Duda Lima</span><span class="he-convo__time">agora</span><span class="he-convo__preview">Posso usar o roteiro na minha aula?</span><span class="he-count">1</span></button>';
+        $("#ex-cx-lista").insertBefore(li, $("#ex-cx-lista").firstChild);
+        conversas.duda = ["Duda Lima", "Professora convidada", ["Posso usar o roteiro na minha aula?"]];
+        var n = $$(".he-convo.is-unread").length;
+        $("#ex-cx-n").textContent = n;
+        $("#ex-cx-n").setAttribute("aria-label", n + " não lidas");
+      }
+    });
+  }, 3000);
+});
+</script>

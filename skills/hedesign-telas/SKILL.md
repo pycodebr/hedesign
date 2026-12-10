@@ -3,7 +3,7 @@ name: hedesign-telas
 description: 'Use quando pedirem para desenhar, criar ou redesenhar uma tela, um fluxo ou a experiência de um sistema com o hedesign (UI/UX, dashboard, painel, kanban, quadro, calendário, fila de aprovação, tela de detalhe, ajustes, chat com IA, landing page, onboarding, estados vazios, mobile). Parte da tarefa de quem usa, escolhe a receita de tela, encaixa a IA no lugar certo, escreve o texto da interface e entrega a tela pronta nos dois temas e no celular.'
 license: MIT
 metadata:
-  version: 1.0.2
+  version: 1.1.0
   author: PycodeBR (Felipe Azambuja)
 ---
 
@@ -28,8 +28,9 @@ Pré-requisito: o projeto já carrega `hedesign.css` e `hedesign.js` (se não, r
 
 1. **Escreva a tarefa em uma frase.** "Nesta tela a pessoa decide o que publicar hoje." Se a frase tiver "e", são duas
    telas ou uma tela com camada de detalhe. Toda decisão seguinte serve a essa frase.
-2. **Escolha a receita** em `references/receitas-de-tela.md` (painel, lista em quadro, fila de revisão, detalhe,
-   mural, resultados, ajustes, conversa, entrada, página pública, leitura). Parta do exemplo correspondente em
+2. **Escolha a receita** em `references/receitas-de-tela.md` (painel com primeiros passos, lista em quadro, fila de
+   revisão, detalhe, lista em tabela, mural, resultados, caixa de conversas, fluxo guiado em etapas, ajustes, conversa,
+   entrada, página pública, leitura). Parta do exemplo correspondente em
    `docs/src/examples/` e troque o conteúdo. Não comece do zero.
 3. **Defina a hierarquia antes do visual:** um `h1` com uma frase de situação, uma ação principal, e os blocos em ordem
    de urgência. O que não ajuda a tarefa sai da tela ou vai para uma camada.
@@ -60,6 +61,9 @@ Pré-requisito: o projeto já carrega `hedesign.css` e `hedesign.js` (se não, r
 - **A IA trabalha à vista** e nunca troca conteúdo sem versão, diferença marcada e caminho de volta.
 - **Sugestão é tracejada** até alguém aceitar.
 - **Nada depende do hover.** O que aparece com o ponteiro aparece com o foco e está visível no toque.
+- **Arrastar tem alternativa:** todo item arrastável tem Mover para (`moveMenu: true`).
+- **A lista não se mexe sozinha:** item novo espera no aviso do topo (`HE.newItems`).
+- **Pedido longo vai para segundo plano** com a linha `he-handoff` e termina num aviso da central.
 
 ## Armadilhas
 
@@ -72,3 +76,5 @@ Pré-requisito: o projeto já carrega `hedesign.css` e `hedesign.js` (se não, r
 - Esqueleto genérico de três linhas para uma grade de cartões: o esqueleto tem a forma do que vem.
 - Campo de pedido que não sabe onde a pessoa está: toda tela chama `HE.dock.setContext`.
 - Celular testado só redimensionando a janela: confira alvos de toque, teclado virtual e a barra inferior.
+- Tabela larga rolando de lado no telefone: use `he-table--cards`.
+- Botão principal de formulário longo no fim da página, longe do polegar: use `he-actionbar`.

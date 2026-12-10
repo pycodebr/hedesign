@@ -3,6 +3,31 @@
   <div class="he-head__main"><h1>Bom dia, Ana</h1><p class="he-head__sub">Três itens esperam a sua decisão e um roteiro está pronto para gravar.</p></div>
 </header>
 
+<style>
+/* Primeiros passos: a linha de cada passo põe a ação à direita e quebra no celular. */
+.ex-first { margin-bottom: 24px; }
+.ex-first > div { display: grid; gap: 12px; max-width: none; }
+.ex-first .he-check { flex-wrap: wrap; align-items: center; }
+.ex-first .he-check .he-grow { flex: 1 1 220px; }
+</style>
+<details class="he-disclosure ex-first" id="ex-primeiros" open>
+  <summary><span>Primeiros passos <span class="he-sec__n" id="ex-primeiros-n">3 de 6</span></span>{i:chevron_down}</summary>
+  <div>
+    <div>
+      <div class="he-progress__label"><span id="ex-primeiros-label">Metade do caminho</span><small>3 de 6 feitos</small></div>
+      <span class="he-progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-label="Primeiros passos feitos"><i style="--p:.5"></i></span>
+    </div>
+    <ul class="he-checks">
+      <li class="he-check"><span class="he-grow">Criar o estúdio<small>Feito quando você entrou pela primeira vez.</small></span></li>
+      <li class="he-check"><span class="he-grow">Escolher o tema e o tom de voz<small>Feito na configuração do estúdio.</small></span></li>
+      <li class="he-check"><span class="he-grow">Convidar a equipe<small>Bruno e Carla já entraram.</small></span></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Conectar uma conta de publicação<small>Sem ela, a IA prepara tudo e você publica à mão.</small></span><a class="he-btn he-btn--sm" href="etapas.html">Conectar</a></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Guardar a primeira referência<small>Um link, uma imagem ou uma nota que inspire a semana.</small></span><a class="he-btn he-btn--sm" href="referencias.html">Guardar</a></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Fazer o primeiro pedido à IA<small>Por exemplo, cinco ideias de vídeo curto para esta semana.</small></span><button type="button" class="he-btn he-btn--ai he-btn--sm" data-ex-ask="Sugira 5 ideias de vídeo curto para esta semana."><span class="he-orb he-orb--sm" aria-hidden="true"></span>Pedir à IA</button></li>
+    </ul>
+  </div>
+</details>
+
 <div class="he-hero" data-tone="orange">
   <div class="he-fan" aria-hidden="true">
     <span class="he-fan__card"><img src="media/s1.svg" alt=""></span>
@@ -112,6 +137,10 @@ document.addEventListener("DOMContentLoaded", function () {
     { label: "5 ideias de vídeo curto", prompt: "Sugira 5 ideias de vídeo curto para esta semana." },
     { label: "Resumo do dia", prompt: "Resuma o que eu preciso decidir hoje.", send: true }
   ]);
+  /* Primeiros passos: aberto ou recolhido, como a pessoa deixou */
+  var primeiros = document.getElementById("ex-primeiros");
+  try { if (localStorage.getItem("ex.primeiros") === "0") primeiros.open = false; } catch (e) {}
+  primeiros.addEventListener("toggle", function () { try { localStorage.setItem("ex.primeiros", primeiros.open ? "1" : "0"); } catch (e) {} });
   HE.shortcuts.add("Painel", ["R"], "Abrir a fila de revisão");
   document.addEventListener("keydown", function (e) {
     if (e.key === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && !HE.util.isTyping(e.target) && !HE.overlayOpen()) window.location.href = "fila.html";

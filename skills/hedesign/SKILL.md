@@ -3,7 +3,7 @@ name: hedesign
 description: 'Use quando pedirem para aplicar, instalar ou usar o hedesign em um projeto, ou para dar a um sistema web o visual de estúdio calmo com IA presente (design system, tokens, tema claro e escuro, dark mode, UI kit, CSS components, layout de aplicativo com menu lateral, campo de pedido à IA). Instala os arquivos, liga o tema, monta a casca e troca a interface para os tokens e componentes he-*, em qualquer stack (HTML puro, Django, Rails, Laravel, React, Next, Vue, Svelte, Tailwind).'
 license: MIT
 metadata:
-  version: 1.0.2
+  version: 1.1.0
   author: PycodeBR (Felipe Azambuja)
 ---
 
@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/pycodebr/hedesign/main/install.sh |
    atual, e se já existe tema escuro. Liste as telas e o que cada uma faz. Não troque a arquitetura do projeto.
 2. **Ponha os arquivos no projeto.** `hedesign add <pasta-de-estáticos>/hedesign` copia `dist/` e baixa a Inter com
    conferência de sha256. Sem acesso à pasta, use o jsDelivr com a versão fixada
-   (`https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/...`).
+   (`https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/...`).
 3. **Ligue no layout base**, nesta ordem: no `<head>`, `hedesign-fonts.css`, `hedesign.css` e `hedesign-theme.js`
    (script comum, sem `defer`, para o tema entrar antes da primeira pintura); antes de `</body>`, `hedesign.js`. O
    `<html>` precisa de `lang` e a página, da meta viewport com `viewport-fit=cover`.
@@ -69,7 +69,9 @@ curl -fsSL https://raw.githubusercontent.com/pycodebr/hedesign/main/install.sh |
 - Um botão principal (`he-btn--primary`) por tela ou por folha. O azul de destaque não é botão principal.
 - A cor da IA (`--he-ai*`, `he-btn--ai`, orbe, brilho) só aparece onde a IA age.
 - Ação reversível não pede confirmação: execute e ofereça Desfazer com `HE.toast({ text, onUndo })`.
-- Toda lista tem estado vazio, esqueleto de carregamento e erro com saída.
+- Toda lista tem estado vazio, esqueleto de carregamento e erro com saída (`he-region` junta esses estados e o de dado
+  antigo).
+- Arrastar nunca é o único caminho: `HE.dnd(raiz, { moveMenu: true })` põe Mover para em cada item.
 - Alvo de toque de 40 px no mínimo; campo de texto com 16 px no celular (as classes já fazem isso).
 - Não recrie o que existe. Antes de escrever um componente, procure em `references/componentes.md`.
 

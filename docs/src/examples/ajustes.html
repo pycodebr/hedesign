@@ -71,6 +71,7 @@
           <span class="he-help" data-ex-theme-note>Em uso: tema claro.</span>
         </div>
         <div class="he-toggle"><div class="he-toggle__text"><b>Menu lateral recolhido</b><small>Mostra só os ícones no computador. No celular o menu continua em gaveta.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Menu lateral recolhido" data-name="menu-recolhido" data-ex-sidebar><span class="he-switch__knob"></span></button></div>
+        <div class="he-toggle"><div class="he-toggle__text"><b>Reduzir o movimento</b><small>Entradas, brilhos e esqueletos ficam parados, como quando o sistema pede menos movimento. Vale neste navegador.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Reduzir o movimento" data-name="movimento" data-ex-motion><span class="he-switch__knob"></span></button></div>
       </div>
     </section>
   </div>
@@ -125,12 +126,16 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("he:switch", function (e) {
     var d = e.detail;
     if (d.name === "menu-recolhido") HE.sidebar.collapse(d.checked);
+    if (d.name === "movimento") HE.motion.set(d.checked ? "reduce" : "auto");
     if (quiet) return;
     HE.toast({
       text: d.el.getAttribute("aria-label") + ": " + (d.checked ? "ligado." : "desligado."),
       onUndo: function () { quiet = true; HE.switch.set(d.el, !d.checked); quiet = false; }
     });
   });
+  quiet = true;
+  HE.switch.set($("[data-ex-motion]"), HE.motion.pref() === "reduce");
+  quiet = false;
   var sideSwitch = $("[data-ex-sidebar]");
   quiet = true;
   HE.switch.set(sideSwitch, HE.sidebar.state().collapsed);

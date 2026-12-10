@@ -1,0 +1,43 @@
+<!-- nav: Componentes | Central de avisos | bell -->
+<p>O sino fica na barra do topo, com o contador do que ainda não foi lido. Ele abre uma gaveta (no celular, uma folha que sobe de baixo) com os avisos agrupados por classe: Precisa de você, Ficou pronto, Problema e Informativo. Cada aviso tem título, detalhe, hora relativa, link que abre o item e estado lido ou não lido.</p>
+<!--demo-->
+<div class="he-row"><button type="button" class="he-iconbtn he-iconbtn--solid he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos">{i:bell}<span class="he-count" data-he-count="avisos" hidden></span></button><span class="he-small he-muted">Abra o sino para ver a central.</span></div>
+<!--/demo-->
+<!--code-->
+<header class="he-topbar">
+  …
+  <div class="he-topbar__actions">
+    <button type="button" class="he-iconbtn he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos">
+      <svg class="he-i" aria-hidden="true"><use href="#he-i-bell"/></svg><span class="he-count" data-he-count="avisos" hidden></span>
+    </button>
+  </div>
+</header>
+<!--/code-->
+<!--code-->
+HE.notices.set([
+  { id: 1, kind: "action", title: "Aprovar o roteiro da aula 4", detail: "A IA terminou o texto.", time: "2026-11-25T09:00:00-03:00", href: "/itens/4/" },
+  { id: 2, kind: "done", title: "Revisão das legendas pronta", href: "/itens/" },
+  { id: 3, kind: "problem", title: "A conta de vídeo desconectou", href: "/ajustes/contas/" },
+  { id: 4, kind: "info", title: "Lia respondeu sobre a aula 3", read: true }
+]);
+HE.notices.open(); HE.notices.close();
+HE.notices.markRead(1);      // sem id, marca todos
+HE.notices.unread();         // 3
+document.addEventListener("he:notice-open", function (e) {   // {id, notice, el}, cancelável
+  e.preventDefault();                                        // a aplicação abre o item na camada de detalhe
+  HE.layer.open({ title: e.detail.notice.title, body: "…" });
+});
+<!--/code-->
+<p>A lista desenhada pela central, para referência de marcação:</p>
+<!--demo both-->
+<div class="he-notices"><section class="he-notices__group"><h3>Precisa de você <span class="he-sec__n">1</span></h3><ul class="he-notices__list">
+  <li class="he-notice" data-kind="action" data-tone="orange" data-unread><span class="he-notice__ico" aria-hidden="true">{i:bolt}</span><div class="he-notice__title"><span class="he-notice__dot" aria-hidden="true"></span><span class="he-sr">Não lido: </span><a href="#central">Aprovar o roteiro da aula 4</a></div><div class="he-notice__detail">A IA terminou o texto.</div><div class="he-notice__meta"><time>há 25 min</time><button type="button" class="he-btn he-btn--ghost he-btn--sm he-notice__read">Marcar como lido</button></div></li>
+</ul></section><section class="he-notices__group"><h3>Ficou pronto <span class="he-sec__n">1</span></h3><ul class="he-notices__list">
+  <li class="he-notice" data-kind="done" data-tone="green"><span class="he-notice__ico" aria-hidden="true">{i:check}</span><div class="he-notice__title"><a href="#central">Revisão das legendas pronta</a></div><div class="he-notice__meta"><time>há 2 h</time></div></li>
+</ul></section></div>
+<!--/demo-->
+<ul>
+<li>O contador usa <code>HE.counts</code> com a chave <code>avisos</code> (troque em <code>HE.notices.countKey</code>). O rótulo do sino passa a dizer quantos não foram lidos.</li>
+<li>Aviso novo e não lido que chega por <code>set</code> é anunciado de forma educada ao leitor de tela.</li>
+<li>Abrir um aviso o marca como lido. Sem <code>preventDefault</code> no evento, o link navega normalmente.</li>
+</ul>

@@ -52,6 +52,17 @@
   <li>Com <code>prefers-reduced-motion</code>, nenhuma animação roda. Cada estado continua legível sem ela: o orbe ganha um anel fixo, o brilho vira contorno liso e a contagem do aviso fica parada.</li>
   <li>Laço infinito só para estado em andamento. Decoração que se move sem motivo não entra.</li>
 </ul>
+<h3>Preferência do produto</h3>
+<p>Além do pedido do sistema, a pessoa pode reduzir o movimento só neste produto. <code>html[data-he-motion="reduce"]</code> tem o mesmo efeito de <code>prefers-reduced-motion: reduce</code> em todo o CSS e no JavaScript. A escolha fica em <code>localStorage["he.motion"]</code> e o <code>hedesign-theme.js</code> a aplica antes da primeira pintura.</p>
+<!--demo-->
+<div class="he-toggle" style="max-width:520px"><div class="he-toggle__text"><b>Reduzir o movimento</b><small>Entradas, brilhos e esqueletos ficam parados nesta página.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Reduzir o movimento" data-doc-motion><span class="he-switch__knob"></span></button></div>
+<!--/demo-->
+<!--code-->
+HE.motion.set("reduce");   // "reduce" | "auto" (segue o sistema)
+HE.motion.pref();          // "reduce" ou "auto"
+HE.motion.get();           // movimento em uso: "reduce" (pelo produto ou pelo sistema) ou "full"
+document.addEventListener("he:motion", function (e) { console.log(e.detail.motion, e.detail.pref); });
+<!--/code-->
 <!--code-->
 /* classes prontas para o que acabou de chegar à tela */
 <div class="he-in-rise">…</div>

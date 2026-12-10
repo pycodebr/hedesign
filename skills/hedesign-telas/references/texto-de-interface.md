@@ -50,6 +50,14 @@ estudio-norte."
 - Ação irreversível: folha com título que nomeia a ação ("Apagar 3 arquivos?"), uma frase com a consequência ("Eles
   saem da biblioteca e dos itens que os usam.") e botões "Apagar 3 arquivos" e "Manter".
 
+## Avisos, conexão e itens novos
+
+- Central de avisos: o título diz o fato, o detalhe diz o que fazer ("Aprovar o carrossel" / "Está na fila desde ontem e
+  sai quinta, 18h."). As classes são sempre Precisa de você, Ficou pronto, Problema e Informativo.
+- Sem conexão: o que aconteceu e o risco, sem alarme ("Você está sem conexão. O que mudar agora pode não ser salvo.").
+- Dado antigo: a idade, não a culpa ("Atualizado há 2 min" e Atualizar).
+- Itens novos: número e substantivo, no gênero certo ("3 novas", "1 mensagem nova").
+
 ## Carregando
 
 - Menos de um segundo: nada.

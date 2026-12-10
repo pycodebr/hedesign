@@ -21,7 +21,7 @@ A biblioteca não faz chamadas de rede. O que depende do servidor chega à sua a
 </html>
 ```
 
-- `hedesign-theme.js` lê `localStorage["he.theme"]`, escreve `html[data-he-theme]`, ajusta `meta[name=theme-color]` e reaplica `html.he-nav-collapsed` quando o menu lateral foi recolhido.
+- `hedesign-theme.js` lê `localStorage["he.theme"]`, escreve `html[data-he-theme]`, ajusta `meta[name=theme-color]`, reaplica `html.he-nav-collapsed` quando o menu lateral foi recolhido e `html[data-he-motion="reduce"]` quando o produto pediu movimento reduzido.
 - `hedesign.js` liga tudo no `DOMContentLoaded`. Carregado numa página sem marcação nenhuma, não gera erro nem cria elemento.
 
 ## Convenções
@@ -30,7 +30,7 @@ A biblioteca não faz chamadas de rede. O que depende do servidor chega à sua a
 - **Eventos.** Todos são `CustomEvent` com `bubbles: true` e os dados em `event.detail`. Os que saem no `document` podem ser ouvidos em qualquer lugar. Os marcados como canceláveis respeitam `event.preventDefault()`.
 - **Conteúdo inserido depois.** Chame `HE.init(raiz)` no trecho novo. Gaveta, folha e camada já fazem isso com o próprio conteúdo.
 - **Falta de marcação.** Cada módulo só age se o elemento existir. Funções que recebem um elemento aceitam também um seletor e devolvem `null` quando não acham nada.
-- **Movimento.** Com `prefers-reduced-motion: reduce`, as saídas são imediatas e o carrossel rola sem animação.
+- **Movimento.** Com `prefers-reduced-motion: reduce` ou `html[data-he-motion="reduce"]` (veja `HE.motion`), as saídas são imediatas e o carrossel rola sem animação.
 
 ## Textos: `HE.labels` e `HE.config`
 
@@ -56,7 +56,7 @@ HE.config({
 | `keys` | Teclas de aprovar, pedir ajuste e negar. |
 | `observe` | Liga ou desliga um `MutationObserver` que chama `HE.init` em tudo o que entrar no `<body>`. Desligado por padrão. |
 
-Grupos de chaves: `theme*`, `toast*` e `undo*`, `dock*` e `ask*`, `presence*`, `activity*` e `job*`, `palette*`, `layer*`, `shortcut*` e `key*`, `carousel*`, `caption*`, `player*`, `pin*`, `decide*`, `stamp*`, `dnd*`, `date*`, além de `close`, `cancel`, `error`, `retry`, `newTitle` e `glow`. Plural usa o par `<chave>One` e `<chave>Many`.
+Grupos de chaves: `theme*`, `toast*` e `undo*`, `dock*` e `ask*`, `presence*`, `activity*` e `job*`, `palette*`, `layer*`, `shortcut*` e `key*`, `carousel*`, `caption*`, `player*`, `pin*`, `decide*`, `stamp*`, `dnd*`, `date*`, `region*`, `net*`, `newItems*`, `notices*`, `org*`, `cols*`, além de `close`, `cancel`, `error`, `retry`, `newTitle` e `glow`. Plural usa o par `<chave>One` e `<chave>Many`.
 
 ## `HE.util`, `HE.icon`, `HE.esc`
 
@@ -107,6 +107,25 @@ O conteúdo do sprite entra no arquivo pelo build, na marca `var SPRITE = "@@HE_
 ```js
 HE.theme.set("auto");
 document.addEventListener("he:theme", function (e) { console.log(e.detail.theme); });
+```
+
+## `HE.motion`
+
+Movimento reduzido escolhido no produto, somado ao pedido do sistema.
+
+| Membro | Efeito |
+|---|---|
+| `HE.motion.get()` | Movimento em uso: `"reduce"` (pelo produto ou pelo sistema) ou `"full"`. |
+| `HE.motion.pref()` | Preferência do produto: `"reduce"` ou `"auto"` (segue o sistema). |
+| `HE.motion.set(valor)` | Guarda em `localStorage["he.motion"]` e liga ou tira `html[data-he-motion="reduce"]`. |
+
+- `html[data-he-motion="reduce"]` tem o mesmo efeito de `prefers-reduced-motion: reduce` em todo o CSS: o build copia cada bloco `@media (prefers-reduced-motion: reduce)` para valer também com o atributo. No JS, `HE.util.reduced()` considera os dois.
+- `hedesign-theme.js` aplica a preferência guardada antes da primeira pintura.
+- Evento `he:motion` no `document`: `{motion, pref}`, também quando o pedido do sistema muda.
+
+```js
+HE.motion.set("reduce");
+document.addEventListener("he:motion", function (e) { console.log(e.detail.motion); });
 ```
 
 ## Pilha de camadas
@@ -305,6 +324,162 @@ HE.presence.renderActivity([
 ```
 
 `status`: `running`, `queued`, `approval`, `waiting`, `failed`, `canceled` ou `done`. Os pedidos saem em grupos (aguardando você, em andamento, não concluídos, concluídos). Sem `step`, vale o rótulo padrão do estado. Lista vazia devolve um estado vazio.
+
+Campos opcionais (sem eles, o item sai como antes):
+
+| Campo | Efeito |
+|---|---|
+| `stage`, `stages` | Etapa atual e total, em `.he-job__stage` antes do passo: "Etapa 2 de 5". |
+| `estimate` | Faixa de tempo em texto (`"Costuma levar de 2 a 4 minutos"`) ou `{min, max}` em minutos. Só aparece se informada e enquanto o pedido não terminou. |
+| `percent` | Barra `.he-job__bar` (`role="progressbar"`) de 0 a 100. Com `id`, a barra nunca anda para trás entre uma lista e a seguinte. |
+| `canStop` | Botão Parar. O clique dispara `he:job-stop` e, sem `preventDefault()`, o item fica em Parando (`data-stopping`, botão desligado) até a aplicação mandar a lista com o pedido encerrado. |
+| `summary`, `changes` | Em pedido `done`: o que foi feito e a lista do que mudou, com o botão Abrir (para `href`, ou com `open: true`). |
+| `error`, `canRetry` | Em pedido `failed`: a causa em uma frase e Tentar de novo. `canRetry: false` tira o botão. |
+
+```js
+HE.presence.renderActivity([
+  { id: 7, title: "Revisão das legendas", step: "Lendo a legenda 5 de 8", status: "running",
+    stage: 2, stages: 3, estimate: { min: 2, max: 4 }, percent: 55, canStop: true },
+  { id: 9, title: "Resumo da semana", status: "done", summary: "Resumiu 12 itens.", changes: ["Três destaques novos"], href: "/resumos/9/" },
+  { id: 10, title: "Capa", status: "failed", error: "A imagem passou de 20 MB e não abriu." }
+]);
+document.addEventListener("he:job-stop", function (e) { pararNoServidor(e.detail.id); });   // {id, el}
+document.addEventListener("he:job-retry", function (e) { tentarDeNovo(e.detail.id); });
+document.addEventListener("he:job-open", function (e) { /* cancelável: o link Abrir não navega */ });
+```
+
+`HE.presence.renderJob(pedido)` devolve o HTML de um item só, para trocar um `.he-job` sem refazer a lista.
+
+## `HE.region`
+
+Estado de uma região que busca dados: `.he-region[data-state="loading|ready|empty|error|stale"]`, com o conteúdo em `.he-region__body`.
+
+```html
+<section class="he-region" data-state="loading" data-rows="5">
+  <div class="he-region__empty he-empty he-empty--compact">…</div>      <!-- opcional: sem ele, vem das opções -->
+  <div class="he-region__body">…lista…</div>
+</section>
+```
+
+```js
+HE.region.set(lista, "loading", { rows: 4 });
+HE.region.set(lista, "error", { title: "Não deu para carregar.", message: "O servidor não respondeu.", retry: carregar });
+HE.region.set(lista, "stale", { updated: ultimaAtualizacao, refresh: carregar });
+HE.region.get(lista);   // "stale"
+```
+
+- `loading`: `aria-busy="true"` e, sem `.he-region__loading` na marcação, linhas de esqueleto (`rows` ou `data-rows`, padrão 3) com o texto Carregando para leitor de tela.
+- `error`: sem `.he-region__error` próprio, monta o erro com saída (`he-error`, `role="alert"`) com `title`, `message` e Tentar de novo.
+- `empty`: usa o `.he-region__empty` da marcação ou monta um com `title` e `message`.
+- `stale`: mantém o conteúdo e mostra a faixa `.he-region__stale` com "Atualizado há 2 min" (de `updated` ou `data-updated`), refeita a cada 30 s, e o botão Atualizar.
+- Botões `[data-he-region-retry]` e `[data-he-region-refresh]` dentro da região disparam `he:region-retry` e `he:region-refresh` (canceláveis) na região e chamam `retry` e `refresh`.
+- Evento `he:region` na região a cada troca: `{state, prev, el}`. O `HE.init` liga as regiões da marcação.
+
+## `HE.net`
+
+```js
+HE.net.get();          // true com conexão
+HE.net.set(false);     // mostra a faixa .he-offline; true tira e anuncia "A conexão voltou."
+document.addEventListener("he:net", function (e) { /* {online} */ });
+```
+
+Os eventos `online` e `offline` do navegador chamam `HE.net.set` sozinhos, e a carga confere `navigator.onLine`. A faixa `.he-offline` tem `role="status"` e `aria-live="polite"`; é criada no primeiro sinal de queda, ou usa a que já estiver na página (com o texto dela). Sem conexão, o `<html>` recebe `he-is-offline`.
+
+## `HE.newItems`
+
+Aviso de itens novos no topo de uma lista. A lista nunca muda sozinha: os itens entram quando a pessoa aciona o aviso.
+
+```js
+var novos = HE.newItems("#mensagens", {
+  count: 3,
+  label: "{n} novas",                       // texto com {n} ou função (n) => texto; padrão "1 novo" e "{n} novos"
+  onShow: function (n) { inserirNoTopo(); }
+});
+novos.set({ count: 4 }); novos.get(); novos.clear();
+```
+
+- O botão `.he-newitems__btn` fica num `.he-newitems` grudado no topo, antes da lista. Para tabela, passe a `.he-tablewrap` (ou a tabela).
+- Quando o número sobe, o texto é anunciado de forma educada ("3 novas no topo da lista.").
+- Ao acionar: o aviso some, a página volta ao começo da lista se for preciso, o foco vai para a lista, `onShow(n)` é chamado e sai `he:new-items` `{count, el}` na lista.
+
+## `HE.notices`
+
+Central de avisos. O sino é qualquer `[data-he-notices]`; o contador é um `[data-he-count="avisos"]` dentro dele.
+
+```html
+<button type="button" class="he-iconbtn he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos">
+  <svg class="he-i" aria-hidden="true"><use href="#he-i-bell"/></svg><span class="he-count" data-he-count="avisos" hidden></span>
+</button>
+```
+
+| Membro | Efeito |
+|---|---|
+| `set(lista)` | Troca os avisos. Item: `{id, kind, title, detail, time, href, read}`. `kind`: `action` (Precisa de você), `done` (Ficou pronto), `problem` (Problema) ou `info` (Informativo). |
+| `get()`, `unread()` | Cópia da lista e quantos não foram lidos. |
+| `open()`, `close()` | Abre e fecha a gaveta (folha que sobe de baixo no celular). |
+| `markRead(id)` | Marca um como lido; sem `id`, todos. |
+| `countKey` | Chave do `HE.counts` usada pelo sino. Padrão `"avisos"`. |
+
+- Os avisos saem agrupados por classe, com ícone e tom, hora relativa (`time` em ISO, `Date` ou número), ponto e texto Não lido para leitor de tela, Marcar como lido e, no rodapé, Marcar todos como lidos.
+- O rótulo do sino vira "Avisos, 2 não lidos". Aviso novo e não lido que chega por `set` é anunciado.
+- Abrir um aviso o marca como lido e dispara `he:notice-open` `{id, notice, el}`, cancelável; com `preventDefault()` a gaveta fecha e o link não navega.
+- Evento `he:notices` `{unread, list}` a cada mudança.
+
+## `HE.org`
+
+Seletor de organização no topo do menu lateral. Ligado pelo `HE.init` em `[data-he-org]`. O texto vem da marcação.
+
+```html
+<div class="he-org" data-he-org data-he-org-search="6">
+  <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte">…</button>
+  <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+    <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização">
+    <ul class="he-org__list"><li><a class="he-org__item" href="/o/norte/" aria-current="true">…</a></li></ul>
+  </div>
+</div>
+```
+
+- A busca aparece com mais itens do que `data-he-org-search` (padrão 6) e ignora acentos. `data-empty` troca o texto de nada encontrado.
+- Teclado: seta para baixo ou para cima no botão abre; setas, `Home` e `End` percorrem; uma letra vai para a busca; `Enter` escolhe; `Esc` fecha e devolve o foco ao botão; `Tab` para fora fecha.
+- Menu recolhido: sobra o símbolo, com o nome na dica fixa ao lado do menu, e o menu abre à direita da faixa.
+- Ao escolher: `he:org` `{value, label, el}` na raiz, cancelável. Link navega; botão vira a organização atual (o botão do topo copia marca, nome e apoio).
+- `HE.org(el)` devolve `{el, open(), close(), filter(texto), select(item), isOpen}`.
+
+## `HE.table`
+
+Seletor de colunas e cartões no celular. Ligado pelo `HE.init` em `table[data-he-table]` e `table.he-table--cards`.
+
+```html
+<button type="button" class="he-btn he-btn--sm" data-he-columns="#itens" aria-haspopup="true" aria-expanded="false">Colunas</button>
+<div class="he-tablewrap"><table class="he-table he-table--cards" id="itens" data-he-table="itens">
+  <thead><tr><th>Item</th><th data-col="etapa">Etapa</th><th data-col="alcance" class="is-num">Alcance</th></tr></thead>
+  …
+</table></div>
+```
+
+```js
+var t = HE.table("#itens");
+t.hide("etapa"); t.show("etapa"); t.reset();      // chave: data-col do cabeçalho ou o índice
+t.columns();                                       // [{index, key, label, hidden, locked}]
+t.refresh();                                       // depois de acrescentar linhas
+t.openColumns(botao);
+document.getElementById("itens").addEventListener("he:columns", function (e) { /* {hidden, el} */ });
+```
+
+- A primeira coluna (que nomeia a linha) e as com `data-he-col-lock` não saem. A escolha fica em `localStorage["he.table.<chave>"]`, com a chave de `data-he-table` (ou o `id`).
+- O seletor é um menu com caixas de seleção, setas para percorrer e `Esc` para fechar; no celular abre como folha.
+- Com `he-table--cards`, até 760 px cada linha vira um cartão com rótulo e valor. O rótulo vem de `data-label` na célula ou, na falta dele, do texto do cabeçalho, que o script copia para as células.
+
+## `HE.inbox`
+
+Caixa de conversas (`.he-inbox` com `.he-inbox__list-pane`, `.he-inbox__thread` e `.he-inbox__info`).
+
+```js
+HE.inbox("#caixa").show("thread");   // "list" | "thread" | "info"
+HE.inbox("#caixa").get();
+```
+
+Botões `[data-he-pane="list|thread|info"]` trocam o painel. O painel fica em `data-pane`; no celular só ele aparece, a página volta ao topo e o foco vai para o título do painel. Evento `he:pane` `{pane}` na caixa.
 
 ## `HE.drawer` e `HE.sheet`
 
@@ -654,14 +829,14 @@ var d = HE.dnd("#quadro", {
   canDrop: function (ctx) { return true; },
   onStart: function (ctx) {},
   onDrop: function (ctx) {
-    // ctx: {item, from, to, index, fromIndex, before, after, revert(), pointer: "mouse|touch|pen|keyboard"}
+    // ctx: {item, from, to, index, fromIndex, before, after, revert(), pointer: "mouse|touch|pen|keyboard|menu"}
     return salvarOrdem(ctx).then(function () {
       HE.toast({ text: "Movido.", onUndo: ctx.revert });
     });
   },
   onCancel: function (ctx) {}
 });
-d.dragging; d.cancel(); d.destroy();
+d.dragging; d.cancel(); d.refresh(); d.destroy();
 ```
 
 - O item acompanha o ponteiro (`.he-drag-ghost`), um marcador (`.he-drag-ph`) mostra onde cai, e o DOM já fica na posição nova antes de `onDrop`.
@@ -669,6 +844,7 @@ d.dragging; d.cancel(); d.destroy();
 - Zona travada: `data-he-drop-locked`. Item que não arrasta: `data-he-nodrag`.
 - `Esc` cancela. Perto das bordas, a zona ou a página rola sozinha.
 - Teclado: com o item em foco, `Alt` + setas move dentro da zona e entre zonas, com anúncio para leitor de tela (usa o `aria-label` da zona).
+- **Mover para:** com `moveMenu: true` (ou `data-he-move-menu` na raiz), cada item ganha o botão `.he-move` ("Mover Item para"), dentro de `[data-he-move-slot]` se o item tiver um, ou no canto do item (`.he-move--corner`). O menu lista Subir e Descer (Mover para antes e depois em zona horizontal) e as zonas que aceitam o item, pelo `aria-label` (ou `data-he-zone-label`); no celular vira folha. A escolha chama o mesmo `onDrop`, com `pointer: "menu"` e o mesmo `revert`, e o foco volta ao botão. `d.refresh()` liga os itens que entraram depois (um observador já faz isso sozinho).
 - O clique logo depois de soltar é ignorado.
 - Durante o arrasto: `html.he-dragging`, `.he-drag-src` no item, `.he-drop-on` e `.he-drop-no` nas zonas. Eventos `he:dragstart` e `he:drop` no item.
 
@@ -739,7 +915,7 @@ alvo.innerHTML = htmlNovo;
 HE.init(alvo);
 ```
 
-Liga o que é declarativo dentro da raiz: `data-he-carousel`, `data-he-player`, `data-he-views`, `data-he-tabs`, `data-he-steps`, `data-he-decide-bar`, chips, `time[data-he-time]`, marcadores `.he-pin[data-x]`, legenda com "mais" (`.he-post__caption`), contadores e campos do compositor. Roda sozinho no `DOMContentLoaded` e pode ser chamado quantas vezes for preciso: quem já está ligado não é ligado de novo.
+Liga o que é declarativo dentro da raiz: `data-he-carousel`, `data-he-player`, `data-he-views`, `data-he-tabs`, `data-he-steps`, `data-he-decide-bar`, chips, `time[data-he-time]`, marcadores `.he-pin[data-x]`, legenda com "mais" (`.he-post__caption`), contadores, campos do compositor, regiões (`.he-region`), tabelas (`data-he-table`, `he-table--cards`) e o seletor de organização (`data-he-org`). Roda sozinho no `DOMContentLoaded` e pode ser chamado quantas vezes for preciso: quem já está ligado não é ligado de novo.
 
 ## Eventos
 
@@ -768,6 +944,17 @@ Liga o que é declarativo dentro da raiz: `data-he-carousel`, `data-he-player`, 
 | `he:switch` | chave | não | `{checked, name, el}` |
 | `he:sidebar` | `document` | não | `{open, collapsed}` |
 | `he:dragstart`, `he:drop` | item arrastado | não | `{from}`, contexto do arrasto |
+| `he:motion` | `document` | não | `{motion, pref}` |
+| `he:job-stop`, `he:job-retry`, `he:job-open` | `document` | sim | `{id, el}` |
+| `he:region` | região | não | `{state, prev, el}` |
+| `he:region-retry`, `he:region-refresh` | região | sim | `{el}` |
+| `he:net` | `document` | não | `{online}` |
+| `he:new-items` | lista | não | `{count, el}` |
+| `he:notices` | `document` | não | `{unread, list}` |
+| `he:notice-open` | `document` | sim | `{id, notice, el}` |
+| `he:org` | seletor | sim | `{value, label, el}` |
+| `he:columns` | tabela | não | `{hidden, el}` |
+| `he:pane` | caixa de conversas | não | `{pane}` |
 
 ## Atributos declarativos
 
@@ -788,6 +975,13 @@ Liga o que é declarativo dentro da raiz: `data-he-carousel`, `data-he-player`, 
 | `data-he-carousel`, `data-he-player`, `data-he-views`, `data-he-tabs`, `data-he-steps`, `data-he-decide-bar`, `data-he-chips`, `data-he-time` | Componentes ligados pelo `HE.init`. |
 | `data-he-drag`, `data-he-drop`, `data-he-drop-locked`, `data-he-nodrag`, `data-he-axis` | Arrastar e soltar. |
 | `data-he-composer-enter` | Formulário em que `Enter` envia. |
+| `data-he-move-menu`, `data-he-move-slot`, `data-he-zone-label`, `data-he-drag-label` | Mover para: liga o botão, diz onde ele fica, o nome da zona e o do item. |
+| `data-he-job-stop`, `data-he-job-retry`, `data-he-job-open` | Botões do item de atividade (o `renderActivity` já põe). |
+| `data-he-region-retry`, `data-he-region-refresh`, `data-updated`, `data-rows` | Região. |
+| `data-he-notices`, `data-he-notice-open`, `data-he-notice-read`, `data-he-notices-readall` | Central de avisos. |
+| `data-he-org`, `data-he-org-search`, `data-empty` | Seletor de organização. |
+| `data-he-columns="#tabela"`, `data-he-table`, `data-col`, `data-label`, `data-he-col-lock` | Tabela. |
+| `data-he-pane` | Caixa de conversas. |
 
 ## O que o JS escreve no `<html>`
 
@@ -801,6 +995,8 @@ Liga o que é declarativo dentro da raiz: `data-he-carousel`, `data-he-player`, 
 | `he-has-decide` | Há barra de decisão fixa na tela. |
 | `he-dragging` | Um arrasto está em curso. |
 | `he-nav-open`, `he-nav-collapsed` | Menu lateral aberto (celular) ou recolhido (computador). |
+| `data-he-motion="reduce"` | O produto pediu movimento reduzido (`HE.motion`). |
+| `he-is-offline` | O navegador está sem conexão (`HE.net`). |
 
 Outras variáveis escritas pelo JS, nos próprios elementos: `--x` e `--y` (menu e marcadores), `--p`, `--t` e `--w` (linha do tempo), `--he-toast-ms` (barra do Desfazer).
 

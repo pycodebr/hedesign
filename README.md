@@ -11,7 +11,7 @@
 | Ver funcionando | |
 |---|---|
 | [Documentação viva](https://pycodebr.github.io/hedesign/docs/) | Tokens, componentes, movimento e regras de experiência, com prévia e código de cada peça |
-| [Onze telas de exemplo](https://pycodebr.github.io/hedesign/docs/examples/) | Painel, planejamento, fila de revisão, detalhe, referências, resultados, ajustes, conversa, entrar, página e leitura |
+| [Catorze telas de exemplo](https://pycodebr.github.io/hedesign/docs/examples/) | Painel, planejamento, fila de revisão, detalhe, todos os itens em tabela, referências, resultados, mensagens, configuração em etapas, ajustes, conversa, entrar, página e leitura |
 | [`docs/hedesign.html`](docs/hedesign.html) | O design system inteiro em um arquivo só, para guardar ou abrir sem servidor |
 | [`DESIGN.md`](DESIGN.md) | A especificação que um agente de IA lê para aplicar o sistema |
 
@@ -19,9 +19,9 @@
 
 - **Tokens** dos dois temas: superfícies, cinco degraus de tinta, seis tons com quatro papéis cada, a cor da IA, tipografia, espaço, forma, elevação e movimento.
 - **Casca de aplicativo:** menu lateral que recolhe, barra do topo, barra da área, barra inferior no celular e o campo de pedido à IA fixo no rodapé.
-- **Mais de sessenta componentes:** botões, campos, selos, cartões em cinco formas, quadro com arrastar e soltar, calendário, tabela, gráficos em CSS, avisos com Desfazer, gaveta, folha, camada de detalhe, paleta de comandos, moldura de aparelho com carrossel e vídeo, barra de decisão, mural de recortes e os estados vazio, carregando e erro.
-- **IA presente:** orbe com três estados, presença, brilho de trabalho, pergunta com respostas prontas, pedido de permissão, conversa e linha do tempo.
-- **82 ícones** de traço em um sprite.
+- **Mais de setenta componentes:** botões, campos, selos, cartões em cinco formas, quadro com arrastar e soltar e Mover para, calendário, tabela com seletor de colunas e cartões no celular, gráficos em CSS, andamento, avisos com Desfazer, central de avisos, gaveta, folha, camada de detalhe, paleta de comandos, seletor de organização, caixa de conversas, barra de ação, moldura de aparelho com carrossel e vídeo, barra de decisão, mural de recortes, os estados vazio, carregando, erro e dado antigo, itens novos e sem conexão.
+- **IA presente:** orbe com três estados, presença, brilho de trabalho, pergunta com respostas prontas, pedido de permissão, atividade com etapa, faixa de tempo, Parar e resumo da entrega, passagem para segundo plano, conversa e linha do tempo.
+- **87 ícones** de traço em um sprite.
 - **`window.HE`:** os comportamentos, em um arquivo, sem dependências.
 - **Para agentes de IA:** `DESIGN.md`, `llms.txt`, três skills, um comando de auditoria e um instalador.
 
@@ -33,9 +33,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/hedesign-fonts.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/hedesign.min.css">
-  <script src="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/hedesign-theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/hedesign-fonts.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/hedesign.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/hedesign-theme.js"></script>
 </head>
 <body>
   <main class="he-main">
@@ -54,7 +54,7 @@
       <span class="he-who" data-who="ai">com a IA</span>
     </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.0.2/dist/hedesign.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/pycodebr/hedesign@1.1.0/dist/hedesign.min.js"></script>
   <script>
     document.getElementById("revisar").addEventListener("click", function () {
       HE.toast({ text: "Item aprovado.", onUndo: function () { HE.toast("Aprovação desfeita."); } });
@@ -151,12 +151,16 @@ Telas completas, feitas só com o hedesign e dados fictícios. Clique para abrir
 | [![Resultados](docs/img/exemplo-resultados-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/resultados.html) | [![Resultados no escuro](docs/img/exemplo-resultados-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/resultados.html) |
 | [![Ajustes](docs/img/exemplo-ajustes-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/ajustes.html) | [![Conversa com a IA no escuro](docs/img/exemplo-conversa-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/conversa.html) |
 | [![Entrar](docs/img/exemplo-entrar-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/entrar.html) | [![Página de apresentação no escuro](docs/img/exemplo-pagina-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/pagina.html) |
+| [![Todos os itens em tabela](docs/img/exemplo-tabela-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/tabela.html) | [![Todos os itens no escuro](docs/img/exemplo-tabela-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/tabela.html) |
+| [![Mensagens](docs/img/exemplo-conversas-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/conversas.html) | [![Mensagens no escuro](docs/img/exemplo-conversas-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/conversas.html) |
+| [![Configurar o estúdio em etapas](docs/img/exemplo-etapas-light.webp)](https://pycodebr.github.io/hedesign/docs/examples/etapas.html) | [![Configurar o estúdio no escuro](docs/img/exemplo-etapas-dark.webp)](https://pycodebr.github.io/hedesign/docs/examples/etapas.html) |
 
-No celular os destinos descem para a barra inferior, o campo de pedido fica logo acima dela, as camadas sobem de baixo e a moldura do aparelho some, porque a tela já é um aparelho.
+No celular os destinos descem para a barra inferior, o campo de pedido fica logo acima dela, as camadas e a central de avisos sobem de baixo, a tabela vira cartões, a caixa de conversas mostra uma coisa por vez em tela inteira, o botão principal do fluxo guiado fica ao alcance do polegar e a moldura do aparelho some, porque a tela já é um aparelho.
 
 | | | | |
 |---|---|---|---|
 | ![Painel no celular](docs/img/celular-painel-light.webp) | ![Planejamento no celular](docs/img/celular-planejamento-dark.webp) | ![Fila de revisão no celular](docs/img/celular-fila-light.webp) | ![Conversa no celular](docs/img/celular-conversa-dark.webp) |
+| ![Todos os itens em cartões no celular](docs/img/celular-tabela-light.webp) | ![Mensagens no celular](docs/img/celular-conversas-dark.webp) | ![Configurar o estúdio no celular](docs/img/celular-etapas-light.webp) | ![Todos os itens no celular, tema escuro](docs/img/celular-tabela-dark.webp) |
 
 ## Tema claro e escuro
 
@@ -179,6 +183,9 @@ HE.drawer.open({ title: "Filtros", body: "<p>Conteúdo</p>" });
 HE.palette.register({ group: "Ir para", items: [{ label: "Planejamento", icon: "board", href: "/planejamento/" }] });
 HE.dnd(quadro, { onDrop: (ctx) => salvar(ctx).catch(() => ctx.revert()) });
 HE.decide(barra, { onApprove, onAdjust, onDeny });
+HE.region.set(lista, "stale", { updated: ultimaAtualizacao, refresh: carregar });
+HE.notices.set(avisos);              // sino com contador e central agrupada
+HE.motion.set("reduce");             // movimento reduzido escolhido no produto
 ```
 
 Referência completa em [`docs/api-js.md`](docs/api-js.md).

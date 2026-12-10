@@ -12,12 +12,55 @@
   HE.presence.set({ state: "working", working: 2 });
 
   EX.jobs = [
-    { id: 11, title: "O prompt que mudou meu fluxo", step: "Escrevendo a lâmina 4 de 7", status: "running", meta: "Texto · pedido há 2 min", href: "item.html" },
-    { id: 12, title: "Pesquisa: o que mudou na distribuição de vídeos curtos", step: "Na fila", status: "queued", meta: "Pesquisa" }
+    { id: 11, title: "O prompt que mudou meu fluxo", step: "Escrevendo a lâmina 4 de 7", status: "running", stage: 2, stages: 3, estimate: "Costuma levar de 2 a 4 minutos", percent: 45, canStop: true, meta: "Texto · pedido há 2 min", href: "item.html" },
+    { id: 12, title: "Pesquisa: o que mudou na distribuição de vídeos curtos", step: "Na fila", status: "queued", meta: "Pesquisa", canStop: true },
+    { id: 13, title: "Legendas da semana", status: "done", summary: "Revisou as legendas dos cinco itens agendados.", changes: ["Duas legendas ficaram mais curtas", "Uma chamada para ação nova"], href: "tabela.html" },
+    { id: 14, title: "Capa do checklist", status: "failed", error: "A imagem de origem passou de 20 MB e não abriu." }
   ];
-  HE.presence.onOpen = function () {
-    HE.drawer.open({ title: "Atividade da IA", body: HE.presence.renderActivity(EX.jobs) });
+  EX.activity = null;
+  /* Atividade: a lista é refeita a cada mudança; a gaveta aberta acompanha */
+  EX.renderJobs = function () {
+    var running = EX.jobs.filter(function (j) { return j.status === "running" || j.status === "queued"; }).length;
+    HE.presence.set({ state: running ? "working" : "idle", working: running });
+    if (EX.activity && EX.activity.body) EX.activity.body.innerHTML = HE.presence.renderActivity(EX.jobs);
   };
+  EX.job = function (id) { return EX.jobs.filter(function (j) { return String(j.id) === String(id); })[0]; };
+  HE.presence.onOpen = function () {
+    EX.activity = HE.drawer.open({ title: "Atividade da IA", body: HE.presence.renderActivity(EX.jobs), onClose: function () { EX.activity = null; } });
+  };
+  /* Parar: a aplicação confirma um instante depois; até lá o item mostra Parando */
+  document.addEventListener("he:job-stop", function (e) {
+    window.setTimeout(function () {
+      var j = EX.job(e.detail.id);
+      if (!j) return;
+      j.status = "canceled";
+      j.step = "Parado a seu pedido.";
+      EX.renderJobs();
+    }, 1200);
+  });
+  document.addEventListener("he:job-retry", function (e) {
+    var j = EX.job(e.detail.id);
+    if (!j) return;
+    j.status = "running";
+    j.step = "Abrindo a imagem de novo";
+    delete j.error;
+    EX.renderJobs();
+  });
+
+  /* Central de avisos */
+  var min = 60000, now = Date.now();
+  HE.notices.set([
+    { id: "n1", kind: "action", title: "Aprovar o carrossel 5 erros no seu primeiro agente", detail: "Está na fila desde ontem e sai quinta, 18h.", time: now - 25 * min, href: "fila.html" },
+    { id: "n2", kind: "done", title: "Legendas da semana revisadas", detail: "Duas ficaram mais curtas e uma ganhou chamada para ação.", time: now - 50 * min, href: "tabela.html" },
+    { id: "n3", kind: "problem", title: "A capa do checklist não foi gerada", detail: "A imagem de origem passou de 20 MB.", time: now - 3 * 60 * min, href: "item.html" },
+    { id: "n4", kind: "info", title: "Lia Prado respondeu sobre a aula 3", time: now - 26 * 60 * min, href: "conversas.html", read: true }
+  ]);
+
+  /* Organização: só demonstração */
+  document.addEventListener("he:org", function (e) {
+    if (e.detail.el.tagName === "A") return;
+    HE.toast({ text: "Você está em " + e.detail.label + ".", sub: "Nos exemplos, os dados continuam os mesmos." });
+  });
 
   /* O pedido "vai" para a IA: aqui só espera um instante e avisa */
   HE.dock.onAsk = function (detail) {
@@ -44,6 +87,9 @@
     { label: "Painel", icon: "compass", href: "painel.html" },
     { label: "Planejamento", icon: "board", href: "planejamento.html" },
     { label: "Fila de revisão", icon: "inbox", href: "fila.html", hint: "3 esperando" },
+    { label: "Todos os itens", icon: "columns", href: "tabela.html" },
+    { label: "Mensagens", icon: "send", href: "conversas.html" },
+    { label: "Configurar o estúdio", icon: "check", href: "etapas.html" },
     { label: "Referências", icon: "bulb", href: "referencias.html" },
     { label: "Resultados", icon: "chart", href: "resultados.html" },
     { label: "Conversa com a IA", icon: "comment", href: "conversa.html" },

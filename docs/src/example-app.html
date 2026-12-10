@@ -13,7 +13,22 @@
 <body class="he-tips">
 <aside class="he-sidebar" id="he-sidebar">
   <div class="he-sidebar__head">
-    <a class="he-brand" href="painel.html" aria-label="Estúdio Norte, início"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span></a>
+    <div class="he-org" data-he-org>
+      <button type="button" class="he-brand he-org__btn" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de organização. Atual: Estúdio Norte" data-he-tip="Estúdio Norte"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__chev">{i:chevron_down}</span></button>
+      <div class="he-org__pop" role="group" aria-label="Organizações" hidden>
+        <input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização" autocomplete="off">
+        <ul class="he-org__list">
+          <li><button type="button" class="he-org__item" data-value="org-0" aria-current="true"><span class="he-brand__mark">N</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo e campanhas</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-1"><span class="he-brand__mark">A</span><span class="he-brand__text"><span class="he-brand__name">Ateliê Sul</span><span class="he-brand__sub">Design e marca</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-2"><span class="he-brand__mark">E</span><span class="he-brand__text"><span class="he-brand__name">Escola Leste</span><span class="he-brand__sub">Cursos livres</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-3"><span class="he-brand__mark">L</span><span class="he-brand__text"><span class="he-brand__name">Loja Oeste</span><span class="he-brand__sub">Vendas e catálogo</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-4"><span class="he-brand__mark">R</span><span class="he-brand__text"><span class="he-brand__name">Rádio Centro</span><span class="he-brand__sub">Áudio e podcast</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-5"><span class="he-brand__mark">O</span><span class="he-brand__text"><span class="he-brand__name">Oficina Alta</span><span class="he-brand__sub">Vídeo e edição</span></span><span class="he-org__check">{i:check}</span></button></li>
+          <li><button type="button" class="he-org__item" data-value="org-6"><span class="he-brand__mark">B</span><span class="he-brand__text"><span class="he-brand__name">Editora Baixa</span><span class="he-brand__sub">Livros e revistas</span></span><span class="he-org__check">{i:check}</span></button></li>
+        </ul>
+        <div class="he-org__foot"><a class="he-org__item" href="ajustes.html"><span class="he-brand__mark" aria-hidden="true">{i:gear}</span><span class="he-brand__text"><span class="he-brand__name">Gerenciar organizações</span></span></a></div>
+      </div>
+    </div>
   </div>
   <nav class="he-side" aria-label="Seções do sistema">
 {{side_nav}}
@@ -28,6 +43,7 @@
   <nav class="he-crumbs" aria-label="Você está em"><a href="index.html">Exemplos</a><span class="he-crumbs__sep">/</span><a href="painel.html">Conteúdo</a><span class="he-crumbs__sep">/</span><span class="he-crumbs__current">{{title}}</span></nav>
   <div class="he-topbar__actions">
     <span class="he-live"><span class="he-wide">Tempo real</span></span>
+    <button type="button" class="he-iconbtn he-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos">{i:bell}<span class="he-count" data-he-count="avisos" hidden></span></button>
     <button type="button" class="he-topbar__btn" aria-label="Conta de Ana"><span class="he-avatar">A</span><span class="he-wide">ana</span></button>
   </div>
 </header>

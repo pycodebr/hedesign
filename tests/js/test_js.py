@@ -88,7 +88,8 @@ def eq(got, want, what=""):
 def t_api(page, mobile):
     names = ["util", "icon", "esc", "icons", "theme", "overlayOpen", "toast", "say", "counts", "dock", "ask", "composer", "presence",
              "drawer", "sheet", "menu", "newMenu", "palette", "layer", "shortcuts", "carousel", "player", "pins", "decide", "views",
-             "tabs", "glow", "dnd", "fmtDate", "switch", "sidebar", "stamp", "steps", "init", "config", "labels"]
+             "tabs", "glow", "dnd", "fmtDate", "switch", "sidebar", "stamp", "steps", "init", "config", "labels",
+             "motion", "region", "net", "newItems", "notices", "org", "table", "inbox"]
     missing = ev(page, "arg.filter(function (n) { return HE[n] == null; })", names)
     eq(missing, [], "membros de HE")
     eq(ev(page, "typeof HE.version === 'string' && HE.version.length > 0"), True, "HE.version")
@@ -1105,7 +1106,7 @@ def t_empty_page(browser, size):
         page.add_script_tag(path=THEME)
         page.add_script_tag(path=LIB)
         eq(page.evaluate("() => typeof HE.init"), "function")
-        page.evaluate("() => { HE.init(); HE.init(document.body); HE.counts.set({ a: 1 }); HE.presence.set({ state: 'working', working: 1 }); HE.dock.setContext([{ key: 'a', label: 'A' }]); HE.dock.setSuggestions(['x']); HE.dock.focus('x'); HE.dock.setBusy(true); HE.dock.setBusy(false); HE.glow(null, true); HE.sidebar.collapse(false); HE.theme.set('dark'); HE.theme.toggle(); HE.drawer.close(); HE.layer.close(); HE.palette.close(); HE.menu.close(); HE.carousel(null); HE.player(null); HE.pins(null); HE.decide(null); HE.views(null); HE.tabs(null); HE.dnd(null); HE.steps(null, 1); HE.stamp(null); HE.newMenu.open(); }")
+        page.evaluate("() => { HE.init(); HE.init(document.body); HE.counts.set({ a: 1 }); HE.presence.set({ state: 'working', working: 1 }); HE.dock.setContext([{ key: 'a', label: 'A' }]); HE.dock.setSuggestions(['x']); HE.dock.focus('x'); HE.dock.setBusy(true); HE.dock.setBusy(false); HE.glow(null, true); HE.sidebar.collapse(false); HE.theme.set('dark'); HE.theme.toggle(); HE.drawer.close(); HE.layer.close(); HE.palette.close(); HE.menu.close(); HE.carousel(null); HE.player(null); HE.pins(null); HE.decide(null); HE.views(null); HE.tabs(null); HE.dnd(null); HE.steps(null, 1); HE.stamp(null); HE.newMenu.open(); HE.region.set(null, 'loading'); HE.newItems(null); HE.table(null); HE.org(null); HE.inbox(null); HE.notices.set([]); HE.notices.markRead(); HE.notices.close(); HE.motion.get(); HE.net.get(); }")
         for key in ["/", "Escape", "a", "j", "n", "Tab"]:
             page.keyboard.press(key)
         page.mouse.click(50, 50)
@@ -1131,12 +1132,356 @@ def t_empty_page(browser, size):
         ctx.close()
 
 
+# ---------- 1.1.0 ----------
+
+JOBS = """[
+  { id: 1, title: 'Resumo antigo', step: 'Lendo as notas', status: 'running', meta: 'Resumo' },
+  { id: 7, title: 'Revisar fichas', step: 'Lendo a ficha 12', status: 'running', stage: 2, stages: 5, estimate: 'Costuma levar de 2 a 4 minutos', percent: arg, canStop: true },
+  { id: 8, title: 'Exportar lista', status: 'running', canStop: true },
+  { id: 9, title: 'Texto da semana', status: 'done', summary: 'Escreveu sete lâminas.', changes: ['Legenda nova', 'Capa trocada'], href: '#entrega' },
+  { id: 10, title: 'Planilha', status: 'failed', error: 'O arquivo não abriu.' }
+]"""
+
+
+def render_jobs(page, percent):
+    ev(page, "void (document.querySelector('#t-jobs').innerHTML = HE.presence.renderActivity(" + JOBS + "))", percent)
+
+
+def t_job(page, mobile):
+    # sem os campos novos, o item sai como antes
+    legacy = ev(page, "HE.presence.renderJob({ id: 1, title: 'Resumo', step: 'Lendo', status: 'running', meta: 'Resumo' })")
+    eq(legacy, '<li class="he-job" data-status="running" data-job="1"><span class="he-orb he-orb--sm" data-state="working" aria-hidden="true"></span><div class="he-job__title">Resumo</div>'
+       '<div class="he-job__step"><span class="he-dots3" aria-hidden="true"><i></i><i></i><i></i></span><span>Lendo</span></div><div class="he-job__meta">Resumo</div></li>', "item antigo igual")
+    render_jobs(page, 40)
+    j7 = "document.querySelector('[data-job=\"7\"]')"
+    eq(ev(page, "[" + j7 + ".querySelector('.he-job__stage').textContent, " + j7 + ".querySelector('.he-job__eta').textContent, " + j7 + ".querySelector('[role=progressbar]').getAttribute('aria-valuenow')]"),
+       ["Etapa 2 de 5", "Costuma levar de 2 a 4 minutos", "40"], "etapa, faixa de tempo e percentual")
+    eq(ev(page, "!!document.querySelector('[data-job=\"8\"] .he-job__eta') || !!document.querySelector('[data-job=\"8\"] [role=progressbar]')"), False, "sem faixa nem barra quando não informadas")
+    # a barra nunca anda para trás
+    render_jobs(page, 25)
+    eq(ev(page, j7 + ".querySelector('[role=progressbar]').getAttribute('aria-valuenow')"), "40", "barra não volta")
+    render_jobs(page, 70)
+    eq(ev(page, j7 + ".querySelector('[role=progressbar]').getAttribute('aria-valuenow')"), "70")
+    # Parar: evento cancelável e estado Parando até a aplicação confirmar
+    ev(page, "void document.addEventListener('he:job-stop', function (e) { if (e.detail.id === '8') e.preventDefault(); })")
+    click(page, "[data-job='8'] [data-he-job-stop]")
+    eq(ev(page, "[T.last('he:job-stop').id, document.querySelector('[data-job=\"8\"]').hasAttribute('data-stopping')]"), ["8", False], "Parar cancelado")
+    page.focus("[data-job='7'] [data-he-job-stop]")
+    page.keyboard.press("Enter")
+    eq(ev(page, "[T.last('he:job-stop').id, " + j7 + ".hasAttribute('data-stopping'), " + j7 + ".querySelector('[data-he-job-stop]').disabled, " + j7 + ".querySelector('[data-he-job-stop]').textContent]"),
+       ["7", True, True, "Parando"], "Parar pelo teclado")
+    render_jobs(page, 70)
+    eq(ev(page, "[" + j7 + ".hasAttribute('data-stopping'), " + j7 + ".querySelector('.he-job__step').textContent]"), [True, "Etapa 2 de 5Parando"], "Parando continua até a confirmação")
+    ev(page, "void (document.querySelector('#t-jobs').innerHTML = HE.presence.renderActivity([{ id: 7, title: 'Revisar fichas', status: 'canceled', canStop: true }]))")
+    eq(ev(page, "[!!document.querySelector('[data-job=\"7\"] [data-he-job-stop]'), document.querySelector('[data-job=\"7\"]').hasAttribute('data-stopping')]"), [False, False], "confirmado")
+    # entrega com resumo e Abrir; falha com causa e Tentar de novo
+    render_jobs(page, 10)
+    eq(ev(page, "[document.querySelector('[data-job=\"9\"] .he-job__result p').textContent, Array.from(document.querySelectorAll('[data-job=\"9\"] .he-job__changes li')).map(function (n) { return n.textContent; })]"),
+       ["Escreveu sete lâminas.", ["Legenda nova", "Capa trocada"]])
+    ev(page, "void document.addEventListener('he:job-open', function (e) { e.preventDefault(); })")
+    click(page, "[data-job='9'] [data-he-job-open]")
+    eq(ev(page, "[T.last('he:job-open').id, location.hash]"), ["9", ""], "Abrir cancelável")
+    eq(ev(page, "document.querySelector('[data-job=\"10\"] .he-job__why').textContent"), "O arquivo não abriu.")
+    click(page, "[data-job='10'] [data-he-job-retry]")
+    eq(ev(page, "[T.last('he:job-retry').id, T.last('he:job-retry').el.getAttribute('data-job')]"), ["10", "10"])
+    # alvo de toque
+    sizes = ev(page, "Array.from(document.querySelectorAll('#t-jobs .he-btn')).map(function (b) { return Math.round(b.getBoundingClientRect().height); })")
+    assert min(sizes) >= (39.5 if mobile else 31.5), "botões do item pequenos demais: %r" % sizes
+
+
+def t_region(page, mobile):
+    shown = "(function (sel) { var n = document.querySelector(sel); return !!n && n.getClientRects().length > 0; })"
+    ev(page, "void HE.region.set('#t-region', 'loading')")
+    eq(ev(page, "[document.querySelector('#t-region').getAttribute('aria-busy'), " + shown + "('#t-region .he-region__loading'), " + shown + "('#t-region-body'), document.querySelectorAll('#t-region .he-skel').length]"),
+       ["true", True, False, 3], "carregando")
+    ev(page, "void HE.region.set('#t-region', 'error', { message: 'O servidor não respondeu.', retry: function () { T.call('regionRetry'); } })")
+    eq(ev(page, "[document.querySelector('#t-region').hasAttribute('aria-busy'), document.querySelector('#t-region .he-region__error').getAttribute('role'), document.querySelector('#t-region .he-error__text').textContent, " + shown + "('#t-region-body')]"),
+       [False, "alert", "O servidor não respondeu.", False], "erro com saída")
+    click(page, "#t-region [data-he-region-retry]")
+    eq(ev(page, "[T.calls.regionRetry.length, T.count('he:region-retry')]"), [1, 1])
+    ev(page, "void HE.region.set('#t-region', 'stale', { updated: Date.now() - 120000, refresh: function () { T.call('regionRefresh'); } })")
+    eq(ev(page, "[document.querySelector('#t-region .he-region__age').textContent, " + shown + "('#t-region-body'), " + shown + "('#t-region .he-region__error')]"), ["Atualizado há 2 min", True, False], "dado antigo")
+    page.focus("#t-region [data-he-region-refresh]")
+    page.keyboard.press("Enter")
+    eq(ev(page, "[T.calls.regionRefresh.length, T.count('he:region-refresh')]"), [1, 1], "Atualizar pelo teclado")
+    assert ev(page, "document.querySelector('#t-region [data-he-region-refresh]').getBoundingClientRect().height") >= (39.5 if mobile else 31.5)
+    ev(page, "void HE.region.set('#t-region', 'empty', { title: 'Nada por aqui ainda.' })")
+    eq(ev(page, "[document.querySelector('#t-region .he-region__empty .he-empty__title').textContent, " + shown + "('#t-region-body')]"), ["Nada por aqui ainda.", False])
+    ev(page, "void HE.region.set('#t-region', 'ready')")
+    eq(ev(page, "[" + shown + "('#t-region-body'), " + shown + "('#t-region .he-region__stale'), HE.region.get('#t-region'), T.last('he:region').state]"), [True, False, "ready", "ready"])
+    # sem conexão: faixa global anunciada por aria-live, ligada aos eventos do navegador
+    page.context.set_offline(True)
+    wait(page, "HE.net.get() === false")
+    wait(page, "!!document.querySelector('.he-offline') && document.querySelector('.he-offline').textContent.indexOf('sem conexão') > 0")
+    eq(ev(page, "[document.querySelector('.he-offline').getAttribute('aria-live'), document.querySelector('.he-offline').getAttribute('role'), document.documentElement.classList.contains('he-is-offline'), T.last('he:net').online]"),
+       ["polite", "status", True, False])
+    r = ev(page, "(function (r) { return [r.left, r.right, innerWidth]; })(document.querySelector('.he-offline').getBoundingClientRect())")
+    assert r[0] >= 0 and r[1] <= r[2], "faixa fora da tela: %r" % r
+    page.context.set_offline(False)
+    wait(page, "HE.net.get() === true && document.querySelector('.he-offline').hidden")
+    wait(page, "Array.from(document.querySelectorAll('.he-sr[aria-live]')).some(function (n) { return n.textContent === 'A conexão voltou.'; })")
+    ev(page, "void HE.net.set(false)")
+    eq(ev(page, "[HE.net.get(), document.querySelector('.he-offline').hidden]"), [False, False], "HE.net.set")
+    ev(page, "void HE.net.set(true)")
+
+
+def t_newitems(page, mobile):
+    order = "Array.from(document.querySelectorAll('#t-newlist a')).map(function (a) { return a.id; }).join(',')"
+    before = ev(page, order)
+    ev(page, "void (T.news = HE.newItems('#t-newlist', { count: 3, label: '{n} novas', onShow: function (n) { T.call('newShow', n); } }))")
+    eq(ev(page, "[document.querySelector('.he-newitems').hidden, document.querySelector('.he-newitems__btn').textContent]"), [False, "3 novas"], "aviso no topo")
+    wait(page, "Array.from(document.querySelectorAll('.he-sr[aria-live=polite]')).some(function (n) { return n.textContent === '3 novas no topo da lista.'; })")
+    eq(ev(page, order), before, "a lista não se reordena sozinha")
+    eq(ev(page, "document.querySelector('.he-newitems').nextElementSibling.id"), "t-newlist")
+    assert ev(page, "document.querySelector('.he-newitems__btn').getBoundingClientRect().height") >= (43.5 if mobile else 39.5)
+    page.focus(".he-newitems__btn")
+    page.keyboard.press("Enter")
+    eq(ev(page, "[T.calls.newShow[0], document.querySelector('.he-newitems').hidden, document.activeElement.id, T.last('he:new-items').count]"), [3, True, "t-newlist", 3], "mostrar os novos")
+    ev(page, "void T.news.set({ count: 1, label: null })")
+    eq(ev(page, "document.querySelector('.he-newitems__btn').textContent"), "1 novo", "rótulo padrão")
+    ev(page, "void T.news.clear()")
+    eq(ev(page, "document.querySelector('.he-newitems').hidden"), True)
+
+
+NOTICES = """[
+  { id: 'a1', kind: 'action', title: 'Aprovar o roteiro da aula 4', detail: 'A IA terminou o texto.', time: new Date(Date.now() - 5 * 60000).toISOString(), href: '#roteiro' },
+  { id: 'd1', kind: 'done', title: 'Revisão das fichas pronta', href: '#fichas' },
+  { id: 'p1', kind: 'problem', title: 'A conta de vídeo desconectou', href: '#conta' },
+  { id: 'i1', kind: 'info', title: 'Nova versão do estúdio', read: true }
+]"""
+
+
+def t_notices(page, mobile):
+    ev(page, "void HE.notices.set(" + NOTICES + ")")
+    eq(ev(page, "[HE.notices.unread(), HE.counts.get().avisos, document.querySelector('#t-bell .he-count').textContent, document.querySelector('#t-bell .he-count').hidden, document.querySelector('#t-bell').getAttribute('aria-label')]"),
+       [3, 3, "3", False, "Avisos, 3 não lidos"], "contador no sino")
+    page.focus("#t-bell")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".he-layers .he-drawer .he-notices")
+    eq(ev(page, "[document.querySelector('.he-layers .he-drawer .he-drawer__title').textContent, Array.from(document.querySelectorAll('.he-notices__group h3')).map(function (h) { return h.firstChild.textContent.trim(); }), document.querySelector('#t-bell').getAttribute('aria-expanded')]"),
+       ["Avisos", ["Precisa de você", "Ficou pronto", "Problema", "Informativo"], "true"], "grupos")
+    eq(ev(page, "[document.querySelectorAll('.he-notice[data-unread]').length, document.querySelector('[data-notice=\"a1\"] time').textContent, document.querySelector('[data-notice=\"a1\"] .he-sr').textContent]"), [3, "há 5 min", "Não lido: "])
+    wait(page, "document.querySelector('.he-layers .he-drawer').contains(document.activeElement)")
+    if mobile:
+        wait(page, "document.querySelector('.he-layers .he-drawer').getAnimations().every(function (a) { return a.playState === 'finished'; })")
+        r = ev(page, "(function (r) { return [Math.round(r.bottom), innerHeight, r.top > 0, r.left, Math.round(r.right), innerWidth]; })(document.querySelector('.he-layers .he-drawer').getBoundingClientRect())")
+        eq([r[0] == r[1], r[2], r[3] == 0, r[4] == r[5]], [True, True, True, True], "central como folha que sobe de baixo")
+    page.click("[data-notice='a1'] [data-he-notice-read]")
+    eq(ev(page, "[HE.notices.unread(), document.querySelector('#t-bell .he-count').textContent, document.querySelector('.he-layers .he-drawer').contains(document.activeElement)]"), [2, "2", True], "marcar como lido")
+    ev(page, "void document.addEventListener('he:notice-open', function (e) { e.preventDefault(); T.call('noticeOpen', e.detail.id); }, { once: true })")
+    page.click("[data-notice='d1'] a")
+    closed(page)
+    eq(ev(page, "[T.calls.noticeOpen[0], location.hash, HE.notices.unread(), document.activeElement.id]"), ["d1", "", 1, "t-bell"], "abrir o item")
+    click(page, "#t-bell")
+    page.wait_for_selector(".he-layers .he-drawer [data-he-notices-readall]")
+    page.click("[data-he-notices-readall]")
+    eq(ev(page, "[HE.notices.unread(), document.querySelector('#t-bell .he-count').hidden, document.querySelector('.he-layers .he-drawer__foot').hidden, document.querySelector('#t-bell').getAttribute('aria-label')]"), [0, True, True, "Avisos"])
+    page.keyboard.press("Escape")
+    closed(page)
+    eq(active_id(page), "t-bell", "foco volta ao sino")
+
+
+ORG = """void (function () {
+  var items = ['Estúdio Norte|Conteúdo', 'Ateliê Sul|Design', 'Escola Leste|Cursos', 'Loja Oeste|Vendas', 'Rádio Centro|Áudio', 'Oficina Alta|Vídeo', 'Editora Baixa|Livros', 'Agência Mar|Campanhas'];
+  var head = document.createElement('div');
+  head.className = 'he-sidebar__head';
+  head.innerHTML = '<div class="he-org" data-he-org id="t-org"><button type="button" class="he-brand he-org__btn" id="t-org-btn" data-he-tip="Estúdio Norte" aria-label="Trocar de organização. Atual: Estúdio Norte"><span class="he-brand__mark">E</span><span class="he-brand__text"><span class="he-brand__name">Estúdio Norte</span><span class="he-brand__sub">Conteúdo</span></span><span class="he-org__chev"><svg class="he-i"><use href="#he-i-chevron_down"/></svg></span></button>' +
+    '<div class="he-org__pop" aria-label="Organizações"><input class="he-input he-org__search" type="search" placeholder="Buscar organização" aria-label="Buscar organização"><ul class="he-org__list">' +
+    items.map(function (s, i) { var p = s.split('|'); return '<li><button type="button" class="he-org__item" data-value="o' + i + '"' + (i === 0 ? ' aria-current="true"' : '') + '><span class="he-brand__mark">' + p[0][0] + '</span><span class="he-brand__text"><span class="he-brand__name">' + p[0] + '</span><span class="he-brand__sub">' + p[1] + '</span></span><span class="he-org__check"><svg class="he-i"><use href="#he-i-check"/></svg></span></button></li>'; }).join('') +
+    '</ul></div></div>';
+  var side = document.querySelector('#t-sidebar');
+  side.insertBefore(head, side.firstChild);
+  HE.init(head);
+})()"""
+
+
+def t_org(page, mobile):
+    ev(page, ORG)
+    pop = "document.querySelector('#t-org .he-org__pop')"
+    if mobile:
+        ev(page, "void HE.sidebar.open()")
+    eq(ev(page, "[document.querySelector('#t-org-btn').getAttribute('aria-expanded'), " + pop + ".hidden, !!document.querySelector('#t-org-btn').getAttribute('aria-controls')]"), ["false", True, True])
+    page.click("#t-org-btn")
+    wait(page, "document.activeElement === document.querySelector('#t-org .he-org__search')")
+    eq(ev(page, "[document.querySelector('#t-org-btn').getAttribute('aria-expanded'), document.querySelector('#t-org .he-org__search').hidden]"), ["true", False], "busca com muitas organizações")
+    r = ev(page, "(function (r) { return [r.left >= 0, r.right <= innerWidth, r.top >= 0, r.bottom <= innerHeight]; })(" + pop + ".getBoundingClientRect())")
+    eq(r, [True, True, True, True], "menu dentro da janela")
+    hmin = ev(page, "Math.min.apply(null, Array.from(document.querySelectorAll('#t-org .he-org__item')).map(function (b) { return b.getBoundingClientRect().height; }))")
+    assert hmin >= (47.5 if mobile else 43.5), "itens do seletor pequenos: %r" % hmin
+    page.keyboard.type("sul")
+    eq(ev(page, "Array.from(document.querySelectorAll('#t-org .he-org__item')).filter(function (b) { return !b.closest('li').hidden; }).map(function (b) { return b.getAttribute('data-value'); })"), ["o1"], "busca sem acento")
+    page.keyboard.press("ArrowDown")
+    eq(ev(page, "document.activeElement.getAttribute('data-value')"), "o1")
+    page.keyboard.press("Enter")
+    eq(ev(page, "[T.last('he:org').value, T.last('he:org').label, " + pop + ".hidden, document.activeElement.id, document.querySelector('#t-org-btn .he-brand__name').textContent, document.querySelector('[data-value=\"o1\"]').getAttribute('aria-current'), document.querySelector('[data-value=\"o0\"]').hasAttribute('aria-current')]"),
+       ["o1", "Ateliê Sul", True, "t-org-btn", "Ateliê Sul", "true", False], "escolha pelo teclado")
+    # seta abre, Esc fecha e devolve o foco
+    page.keyboard.press("ArrowDown")
+    wait(page, "!" + pop + ".hidden && document.activeElement === document.querySelector('#t-org .he-org__search')")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")
+    eq(ev(page, "document.activeElement.getAttribute('data-value')"), "o1", "setas percorrem a lista")
+    page.keyboard.press("Escape")
+    eq(ev(page, "[" + pop + ".hidden, document.activeElement.id, HE.sidebar.state().open]"), [True, "t-org-btn", mobile], "Esc fecha só o seletor")
+    if mobile:
+        ev(page, "void HE.sidebar.close()")
+        return
+    # menu recolhido: só o símbolo, com a dica, e o menu abre ao lado
+    ev(page, "void HE.sidebar.collapse(true)")
+    page.mouse.move(700, 80)
+    eq(ev(page, "[document.querySelector('#t-org-btn .he-brand__text').getClientRects().length, document.querySelector('#t-org-btn .he-brand__mark').getBoundingClientRect().width > 20]"), [0, True], "só o símbolo")
+    page.hover("#t-org-btn")
+    tip = ev(page, "(function (c) { return [c.content, c.position]; })(getComputedStyle(document.querySelector('#t-org-btn'), '::after'))")
+    eq(tip, ['"Ateliê Sul"', "fixed"], "dica no menu recolhido")
+    page.click("#t-org-btn")
+    eq(ev(page, pop + ".getBoundingClientRect().left >= 64"), True, "menu ao lado do menu recolhido")
+    page.keyboard.press("Escape")
+    ev(page, "void HE.sidebar.collapse(false)")
+
+
+def t_move(page, mobile):
+    ev(page, "void window.scrollTo(0, document.querySelector('#t-board').getBoundingClientRect().top + window.pageYOffset - 230)")
+    order = "['t-col-a', 't-col-b', 't-col-c'].map(function (id) { return Array.from(document.querySelectorAll('#' + id + ' > .t-item')).map(function (n) { return n.id; }).join(','); })"
+    ev(page, """void (T.board.destroy(), T.mboard = HE.dnd('#t-board', { moveMenu: true, onDrop: function (ctx) {
+        T.call('mdrop', { id: ctx.item.id, from: ctx.from.id, to: ctx.to.id, index: ctx.index, pointer: ctx.pointer });
+        HE.toast({ text: 'Movido.', onUndo: ctx.revert });
+    } }))""")
+    eq(ev(page, "Array.from(document.querySelectorAll('#t-board [data-he-move]')).map(function (b) { return b.getAttribute('aria-label'); })"),
+       ["Mover Item um para", "Mover Item dois para", "Mover Item três para"], "um botão Mover para em cada item")
+    size = ev(page, "(function (r) { return [r.width, r.height]; })(document.querySelector('#t-item-1 [data-he-move]').getBoundingClientRect())")
+    assert min(size) >= (39.5 if mobile else 31.5), "botão Mover para pequeno: %r" % size
+    page.click("#t-item-1 [data-he-move]")
+    sel = ".he-newgrid [role=menuitem]" if mobile else ".he-menu [role=menuitem]"
+    page.wait_for_selector(sel)
+    eq(ev(page, "Array.from(document.querySelectorAll(arg)).map(function (b) { return b.querySelector('b').textContent; })", sel), ["Descer", "Feito"], "zonas de destino sem a travada")
+    page.click(sel + " >> text=Feito")
+    wait(page, "T.calls.mdrop && T.calls.mdrop.length === 1")
+    eq(ev(page, "T.calls.mdrop[0]"), {"id": "t-item-1", "from": "t-col-a", "to": "t-col-b", "index": 0, "pointer": "menu"}, "mesmo onDrop, com pointer menu")
+    eq(ev(page, order), ["t-item-2", "t-item-1,t-item-3", ""])
+    wait(page, "document.activeElement === document.querySelector('#t-item-1 [data-he-move]')")
+    page.click("#he-toasts .he-toast__btn")
+    wait(page, "document.querySelector('#t-col-a > .t-item') && document.querySelector('#t-col-a > .t-item').id === 't-item-1'")
+    eq(ev(page, order), ["t-item-1,t-item-2", "t-item-3", ""], "o mesmo Desfazer")
+    if mobile:
+        closed(page)
+        return
+    # pelo teclado: Enter abre, setas escolhem; Alt + setas continua igual
+    page.wait_for_timeout(200)
+    page.focus("#t-item-1 [data-he-move]")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".he-menu [role=menuitem]")
+    wait(page, "document.activeElement.textContent === 'Descer'")
+    page.keyboard.press("Enter")
+    wait(page, "T.calls.mdrop.length === 2")
+    eq(ev(page, order), ["t-item-2,t-item-1", "t-item-3", ""], "Descer")
+    page.focus("#t-item-1")
+    page.keyboard.press("Alt+ArrowUp")
+    eq(ev(page, "[T.calls.mdrop[2].pointer, T.calls.mdrop[2].index]"), ["keyboard", 0], "teclado igual")
+    ev(page, "void T.mboard.destroy()")
+    eq(ev(page, "document.querySelectorAll('#t-board [data-he-move]').length"), 0)
+
+
+def t_motion(page, mobile):
+    anim = "getComputedStyle(document.querySelector('#t-presence .he-orb')).animationName"
+    eq(ev(page, "[HE.motion.pref(), HE.motion.get(), HE.util.reduced(), T_MOTION_AT_HEAD]"), ["auto", "full", False, None])
+    assert ev(page, anim) != "none", "o orbe deveria animar"
+    ev(page, "void HE.motion.set('reduce')")
+    eq(ev(page, "[document.documentElement.getAttribute('data-he-motion'), localStorage.getItem('he.motion'), HE.motion.get(), HE.util.reduced(), T.last('he:motion')]"),
+       ["reduce", "reduce", "reduce", True, {"motion": "reduce", "pref": "reduce"}])
+    eq(ev(page, anim), "none", "CSS respeita a preferência do produto")
+    eq(ev(page, "getComputedStyle(document.querySelector('#t-presence .he-orb')).boxShadow.indexOf('0px 0px 0px 4px') >= 0"), True, "anel fixo no orbe")
+    # saída imediata, como com o sistema em movimento reduzido (ponteiro longe do aviso, que pausaria a contagem)
+    page.mouse.move(700, 80)
+    ev(page, "void (T.mt = HE.toast({ text: 'Sem animação.', duration: 60 }).el)")
+    wait(page, "!document.contains(T.mt)")
+    reload(page)
+    eq(ev(page, "[T_MOTION_AT_HEAD, HE.motion.pref()]"), ["reduce", "reduce"], "aplicado antes da primeira pintura")
+    ev(page, "void HE.motion.set('auto')")
+    eq(ev(page, "[document.documentElement.hasAttribute('data-he-motion'), HE.motion.get()]"), [False, "full"])
+    assert ev(page, anim) != "none"
+    page.emulate_media(reduced_motion="reduce")
+    eq(ev(page, "[HE.motion.get(), HE.motion.pref(), " + anim + "]"), ["reduce", "auto", "none"], "o sistema continua valendo")
+    page.emulate_media(reduced_motion="no-preference")
+
+
+def t_table(page, mobile):
+    eq(ev(page, "Array.from(document.querySelectorAll('#t-table tbody tr:first-child > *')).map(function (c) { return c.getAttribute('data-label'); })"), ["Item", "Etapa", "Alcance"], "rótulos vindos do cabeçalho")
+    hidden = "Array.from(document.querySelectorAll('#t-table tr')).map(function (tr) { return tr.cells[1].hidden; })"
+    click(page, "#t-cols")
+    box_sel = ".he-drawer--sheet" if mobile else ".he-colpick"
+    page.wait_for_selector(box_sel + " input[data-col]")
+    eq(ev(page, "Array.from(document.querySelectorAll('input[data-col]')).map(function (c) { return [c.parentNode.textContent, c.checked, c.disabled]; })"),
+       [["Item", True, True], ["Etapa", True, False], ["Alcance", True, False]])
+    wait(page, "document.activeElement && document.activeElement.getAttribute('data-col') === 'etapa'")
+    page.keyboard.press("Space")
+    eq(ev(page, hidden), [True, True, True], "coluna escondida")
+    eq(ev(page, "[localStorage.getItem('he.table.teste'), T.last('he:columns').hidden]"), ['["etapa"]', ["etapa"]], "lembrado por tabela")
+    hmin = ev(page, "Math.min.apply(null, Array.from(document.querySelectorAll('.he-colpick__item')).map(function (b) { return b.getBoundingClientRect().height; }))")
+    assert hmin >= (47.5 if mobile else 39.5), "itens do seletor de colunas pequenos: %r" % hmin
+    page.keyboard.press("ArrowDown")
+    eq(ev(page, "document.activeElement.getAttribute('data-col')"), "alcance")
+    page.keyboard.press("Escape")
+    closed(page) if mobile else wait(page, "!document.querySelector('.he-colpick')")
+    eq(active_id(page), "t-cols", "foco de volta ao botão")
+    reload(page)
+    eq(ev(page, hidden), [True, True, True], "escolha volta na carga")
+    ev(page, "void HE.table('#t-table').reset()")
+    eq(ev(page, hidden), [False, False, False])
+    # cabeçalho fixo no computador; cartões com rótulo: valor no celular
+    if mobile:
+        info = ev(page, """(function () {
+          var tr = document.querySelector('#t-table tbody tr'), td = tr.cells[2];
+          return [getComputedStyle(tr).display, Math.round(document.querySelector('#t-table thead').getBoundingClientRect().height), getComputedStyle(td, '::before').content,
+                  document.querySelector('#t-tablewrap').scrollWidth <= document.querySelector('#t-tablewrap').clientWidth + 1];
+        })()""")
+        eq(info, ["block", 1, '"Alcance"', True], "tabela em cartões")
+    else:
+        eq(ev(page, "[getComputedStyle(document.querySelector('#t-table thead th')).position, getComputedStyle(document.querySelector('#t-table tbody tr')).display]"), ["sticky", "table-row"])
+
+
+def t_inbox(page, mobile):
+    shown = "Array.from(document.querySelectorAll('#t-inbox > .he-inbox__pane')).map(function (p) { return p.getClientRects().length > 0; })"
+    if mobile:
+        eq(ev(page, shown), [True, False, False], "no celular, a lista primeiro")
+        click(page, "#t-convo")
+        eq(ev(page, "[" + shown + ", document.querySelector('#t-inbox').getAttribute('data-pane'), T.last('he:pane').pane, document.activeElement.textContent]"), [[False, True, False], "thread", "thread", "Lia Prado"], "conversa em tela inteira")
+        foot = ev(page, "getComputedStyle(document.querySelector('#t-inbox .he-inbox__thread .he-inbox__foot')).position")
+        eq(foot, "fixed", "campo fixo no rodapé")
+        page.click("#t-inbox-back")
+        eq(ev(page, shown), [True, False, False], "voltar para a lista")
+    else:
+        eq(ev(page, shown), [True, True, True], "três colunas no computador")
+
+
+def t_flow_dark(page, mobile):
+    """Os componentes novos nos dois temas: cores vêm dos tokens e o texto passa de 4,5:1."""
+    render_jobs(page, 50)
+    ev(page, "void HE.region.set('#t-region', 'stale', { updated: Date.now() - 60000 })")
+    ev(page, "void HE.notices.set(" + NOTICES + ")")
+    contrast = """(function () {
+      function rgb(s) { var m = s.match(/[\\d.]+/g).map(Number); return m; }
+      function lum(c) { var a = c.slice(0, 3).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+      function bg(n) { while (n) { var c = getComputedStyle(n).backgroundColor; var v = rgb(c); if (v.length < 4 || v[3] > 0.9) return v; n = n.parentElement; } return [255, 255, 255]; }
+      function ratio(n) { var a = lum(rgb(getComputedStyle(n).color)), b = lum(bg(n)); return Math.round((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) * 100) / 100; }
+      return ['[data-job="7"] .he-job__stage', '[data-job="7"] .he-job__eta', '#t-handoff small', '#t-handoff b', '#t-region .he-region__age', '#t-table tbody td'].map(function (s) { return [s, ratio(document.querySelector(s))]; });
+    })()"""
+    for theme in ("light", "dark"):
+        ev(page, "void HE.theme.set(arg)", theme)
+        for sel, r in ev(page, contrast):
+            assert r >= 4.5, "contraste de %s no tema %s: %s" % (sel, theme, r)
+    eq(ev(page, "getComputedStyle(document.querySelector('[data-job=\"7\"] .he-job__stage')).color"), "rgb(196, 168, 245)", "cor da IA no escuro")
+    ev(page, "void HE.theme.set('light')")
+
+
 TESTS = [
     ("api", t_api), ("tema", t_theme), ("toast", t_toast), ("counts", t_counts), ("drawer", t_drawer), ("sheet", t_sheet),
     ("paleta", t_palette), ("dock", t_dock), ("presenca", t_presence), ("views", t_views), ("tabs", t_tabs), ("chips", t_chips),
     ("carousel", t_carousel), ("pins", t_pins), ("player", t_player), ("decide", t_decide), ("dnd", t_dnd), ("layer", t_layer),
     ("menu", t_menu), ("switch", t_switch), ("sidebar", t_sidebar), ("menu_recolhido", t_sidebar_collapsed), ("shortcuts", t_shortcuts), ("steps", t_steps), ("stamp", t_stamp),
     ("composer", t_composer), ("datas", t_time), ("glow", t_glow), ("init", t_init),
+    ("atividade", t_job), ("regiao_e_conexao", t_region), ("itens_novos", t_newitems), ("central_de_avisos", t_notices),
+    ("organizacao", t_org), ("mover_para", t_move), ("movimento", t_motion), ("tabela", t_table), ("conversas", t_inbox),
+    ("fluxo_nos_dois_temas", t_flow_dark),
 ]
 
 

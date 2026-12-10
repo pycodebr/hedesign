@@ -390,11 +390,16 @@ tabulares.
   com até cinco destinos, e o campo de pedido fixo no rodapé, centralizado, com 760 px no máximo.
 - **Menu recolhido:** mostra só o ícone de cada item, com o nome na dica (`data-he-tip`); item sem ícone mostra a
   inicial. A lista rola dentro do menu, e o rodapé com o botão de expandir fica sempre à vista.
+- **Topo do menu e barra do topo:** a marca da organização (com o seletor, quando há mais de uma) no topo do menu; o
+  caminho à esquerda da barra do topo e, à direita, conexão, o sino de avisos e a conta.
 - **Celular (até 760 px):** o menu lateral vira gaveta, os destinos descem para uma barra inferior de 58 px, o campo de
-  pedido fica logo acima dela, e gaveta, folha e camada sobem de baixo.
+  pedido fica logo acima dela, e gaveta, folha, camada e central de avisos sobem de baixo. A tabela vira cartões, a
+  caixa de conversas mostra uma coisa por vez, o fluxo guiado prende o botão principal embaixo e tudo o que fica preso
+  no rodapé soma `env(safe-area-inset-bottom)`.
 - Pontos de quebra: 1023 px (menu vira gaveta), 900 px (colunas viram pilha), 760 px (modo celular), 480 px (a moldura
   do aparelho some).
-- Alvo de toque de 40 px no mínimo, 52 px na barra de decisão.
+- Alvo de toque de 40 px no mínimo, 48 px no botão principal no celular e 52 px na barra de decisão. Com tela de toque,
+  o mesmo vale em qualquer largura, e os campos têm 16 px.
 - A tela inicial responde "o que precisa de mim agora?": destaque com o número, o que espera decisão, o que a IA
   perguntou, o que está pronto para a próxima etapa e o que sai hoje.
 
@@ -436,10 +441,23 @@ Lista completa, com marcação e código, em `docs/index.html`. Os essenciais:
 - **Gaveta, folha e camada de detalhe:** complemento, decisão curta e item aberto.
 - **Paleta:** Ctrl K, com itens, telas e ações, e o pedido à IA como último resultado.
 - **Presença, brilho e pergunta da IA** (`ai-bubble`): os três sinais de que a IA está agindo.
+- **Atividade:** cada pedido mostra o passo em palavras, a etapa (2 de 5), a faixa de tempo, o percentual que nunca
+  volta, Parar, o resumo da entrega com Abrir e a causa da falha com Tentar de novo.
 - **Estúdio:** moldura de aparelho com a prévia, carrossel, vídeo, marcadores de comentário.
 - **Barra de decisão:** negar, pedir ajuste e aprovar, com carimbo de confirmação.
 - **Recorte** (`note`): referência guardada; a nota é papel.
 - **Vazio, esqueleto e erro com saída:** os três estados que toda lista tem.
+- **Região:** `he-region` guarda o estado de uma lista ou painel (carregando, pronto, vazio, erro, dado antigo) e mostra
+  só a parte certa. Dado antigo mantém o conteúdo, com a idade e o botão Atualizar.
+- **Sem conexão:** faixa global escura no topo, anunciada ao leitor de tela, que some quando a rede volta.
+- **Itens novos:** pílula no topo da lista com o número de itens que chegaram. A lista só muda quando a pessoa aciona.
+- **Central de avisos:** sino com contador na barra do topo e gaveta agrupada em Precisa de você, Ficou pronto, Problema
+  e Informativo, com lido e não lido.
+- **Seletor de organização:** a marca do topo do menu lateral vira botão com menu, busca e a atual marcada.
+- **Tabela:** cabeçalho fixo, ordenação, seletor de colunas lembrado por tabela e cartões de rótulo e valor no celular.
+- **Caixa de conversas:** lista, conversa e dados do contato em três colunas; no celular, uma por vez em tela inteira.
+- **Andamento e barra de ação:** barra de percentual que só anda por `transform`; barra presa embaixo com o botão
+  principal ao alcance do polegar.
 
 ## Do's and Don'ts
 
@@ -472,6 +490,8 @@ Lista completa, com marcação e código, em `docs/index.html`. Os essenciais:
   esperar; o brilho corre em 2,4 s; o esqueleto em 1,4 s.
 - Só `transform`, `opacity`, `box-shadow` e `background-position`.
 - Com `prefers-reduced-motion`, nada anima e todo estado continua legível (anel fixo no orbe, contorno liso no brilho).
+- O produto também pode reduzir o movimento por conta própria: `html[data-he-motion="reduce"]` (`HE.motion.set`) tem o
+  mesmo efeito, no CSS e no JS, desde a primeira pintura.
 
 ## AI presence
 
@@ -484,11 +504,15 @@ Lista completa, com marcação e código, em `docs/index.html`. Os essenciais:
 - **Permissão:** antes de uma ação com efeito externo, a IA mostra exatamente o que vai fazer, com permitir e negar.
 - **De quem é a vez:** todo item diz "com você" ou "com a IA". Sugestão da IA é tracejada até ser aceita.
 - **Rastro:** cada entrega da IA vira uma versão, com a diferença marcada e botão de restaurar.
+- **Segundo plano:** pedido longo não prende a tela. Uma linha diz o que a IA vai fazer, quanto costuma levar, onde
+  acompanhar e que haverá aviso; o pedido segue na atividade e termina na central de avisos.
 
 ## Accessibility
 
 - Contraste de 4,5:1 no texto e 3:1 nos elementos gráficos, nos dois temas.
 - Foco sempre visível: contorno de 2 px no azul de destaque, ou na cor da IA dentro do campo de pedido.
 - Teclado completo: Tab em ordem, setas em abas, menus e carrossel, Esc fecha a camada de cima, `?` lista os atalhos.
+- Arrastar nunca é o único caminho: todo item arrastável tem o botão Mover para (WCAG 2.2, critério 2.5.7) e o teclado
+  move com `Alt` e as setas.
 - Camadas com foco preso e devolvido; avisos com `aria-live`; carregamento com `aria-busy`.
 - Estado nunca depende só de cor: selo tem texto, conferência tem ícone, orbe tem rótulo.

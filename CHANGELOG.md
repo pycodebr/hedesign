@@ -3,6 +3,64 @@
 Todas as mudanças publicadas do hedesign. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## 1.1.0 (2026-12-09)
+
+Versão menor: só acrescenta. Classes, atributos e APIs da 1.0 continuam com o mesmo comportamento.
+
+### Adicionado
+
+- Atividade da IA mais completa (`he-job`, `HE.presence.renderActivity`): etapa atual e total (`stage`, `stages`), faixa
+  de tempo em texto (`estimate`), barra de percentual que nunca anda para trás (`percent`), botão Parar com o estado
+  Parando até a aplicação confirmar (`canStop`), resumo da entrega com Abrir (`summary`, `changes`) e causa da falha com
+  Tentar de novo (`error`). Eventos canceláveis `he:job-stop`, `he:job-retry` e `he:job-open` no `document`, com
+  `{id, el}`. `HE.presence.renderJob(pedido)` devolve um item só. Sem os campos novos, o item sai como antes.
+- Passagem para segundo plano (`he-handoff`): depois de um pedido longo, uma linha diz o que a IA vai fazer, quanto
+  costuma levar, onde acompanhar e que haverá aviso.
+- Estados de região (`he-region` com `data-state` em `loading`, `ready`, `empty`, `error` e `stale`) e
+  `HE.region.set(el, estado, opções)`: esqueleto com `aria-busy`, erro com Tentar de novo, dado antigo com a idade e o
+  botão Atualizar. Eventos `he:region`, `he:region-retry` e `he:region-refresh`.
+- Faixa global de sem conexão (`he-offline`), anunciada por `aria-live`, e `HE.net` (`get`, `set`, evento `he:net`),
+  ligado aos eventos `online` e `offline` do navegador. O `<html>` recebe `he-is-offline`.
+- Aviso de itens novos no topo da lista (`he-newitems`, `HE.newItems(el, {count, label, onShow})`): a lista nunca se
+  reordena sozinha e o aviso é lido de forma educada.
+- Central de avisos: sino com contador na barra do topo (`he-bell`, `data-he-notices`) e gaveta agrupada em Precisa de
+  você, Ficou pronto, Problema e Informativo (`he-notices`, `he-notice`). `HE.notices` (`set`, `get`, `unread`, `open`,
+  `close`, `markRead`) e evento `he:notice-open`. O contador usa `HE.counts`.
+- Seletor de organização no topo do menu lateral (`he-org`, `he-org__btn`, `he-org__pop`, `data-he-org`, `HE.org`):
+  organização atual marcada, busca a partir de sete, teclado completo e versão do menu recolhido com o símbolo e a dica.
+  Evento `he:org`.
+- Mover para em `HE.dnd` (`moveMenu: true` ou `data-he-move-menu`): botão `he-move` em cada item com o menu das zonas e
+  Subir e Descer, que chama o mesmo `onDrop` com `pointer: "menu"` e o mesmo Desfazer. Alternativa de ponteiro ao arrasto
+  (WCAG 2.2, critério 2.5.7). `refresh()` liga os itens que entram depois.
+- Preferência de movimento do produto: `html[data-he-motion="reduce"]` tem o mesmo efeito de `prefers-reduced-motion` em
+  todo o CSS (o build copia cada bloco de movimento reduzido) e no JS. `HE.motion` (`get`, `pref`, `set`), evento
+  `he:motion`, guardado em `localStorage["he.motion"]` e aplicado pelo `hedesign-theme.js` antes da primeira pintura.
+- Tabela: seletor de colunas lembrado por tabela (`data-he-columns`, `data-he-table`, `HE.table`, evento `he:columns`)
+  e cartões no celular (`he-table--cards`), com rótulo e valor a partir de `data-label` ou do cabeçalho.
+- Caixa de conversas (`he-inbox`, `he-convo`, `HE.inbox`, `data-he-pane`, evento `he:pane`): três colunas no computador,
+  duas no tablet e uma coisa por vez no celular, com o campo de resposta fixo no rodapé.
+- Andamento (`he-progress`, `--ai`, `--sm`) e barra de ação ao alcance do polegar (`he-actionbar`, `--static`).
+- Toque: com ponteiro grosso, botões pequenos, chips, ordenação da tabela e botões da barra do topo ganham 40 px, o botão
+  principal 48 px e os campos 16 px; no celular, o botão principal tem 48 px. Gaveta sem rodapé respeita a área segura.
+- Cinco ícones: `bell`, `wifi_off`, `columns`, `move` e `stop` (87 no total).
+- Exemplos: `tabela.html` (filtros, colunas, cartões no celular, itens novos, região e revisão em segundo plano),
+  `conversas.html` (caixa de conversas) e `etapas.html` (fluxo guiado em etapas, salvar a cada etapa, Fazer depois e a
+  IA melhorando o texto longo). O painel ganhou Primeiros passos, a casca dos exemplos ganhou o seletor de organização e
+  o sino de avisos, o planejamento ganhou Mover para e os ajustes, o interruptor de movimento reduzido.
+- Documentação: seções Caixa de conversas, Estados de região, itens novos e conexão e Central de avisos, e partes novas
+  em Movimento, Casca, Campos, Quadro, Passos, Números e IA. Receitas novas em `receitas-de-tela.md` e a passagem para
+  segundo plano em `ia-presente.md`.
+- O arquivo único `docs/hedesign.html` passou a levar o CSS compacto, para caber no limite de tamanho do repositório.
+
+### Testes
+
+- `tests/js/test_js.py` confere atividade, estados de região e conexão, itens novos, central de avisos, seletor de
+  organização, Mover para, movimento reduzido do produto, tabela, caixa de conversas e o contraste dos componentes novos
+  nos dois temas, com teclado e em 1440 e 390 px.
+- `tests/pages.py` passa as telas novas e o painel também por 360, 390 e 768 px com toque: alvos de 40 px (48 px no botão
+  principal), campos de 16 px, nada cortado, tabela em cartões, conversa em tela inteira com o campo no rodapé, barra de
+  ação ao alcance do polegar, central de avisos como folha que sobe de baixo e `env(safe-area-inset-*)` no CSS.
+
 ## 1.0.2 (2026-11-27)
 
 ### Corrigido

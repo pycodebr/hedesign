@@ -2,18 +2,18 @@
 <h3>Quadro</h3>
 <p>Uma coluna por etapa, cada uma no tom dela: faixa de 3 px no topo, título na cor de texto do tom e fundo levemente tingido. Os cartões são arrastáveis; no celular cada coluna ocupa 84% da largura e a rolagem encaixa.</p>
 <!--demo both-->
-<div class="he-board" data-doc-board>
+<div class="he-board" data-doc-board data-he-move-menu>
   <section class="he-col" data-tone="blue"><div class="he-col__head"><h3 class="he-col__title">Ideia</h3><span class="he-col__n">2</span></div>
     <div class="he-col__top"><label class="he-quick">{i:plus}<input type="text" placeholder="Ideia rápida" aria-label="Ideia rápida"></label></div>
-    <div class="he-col__list" data-he-drop>
+    <div class="he-col__list" data-he-drop aria-label="Ideia">
       <article class="he-card he-card--board" data-tone="blue" data-he-drag><div class="he-card__thumb"><div class="he-card__poster"><span>Mostrar a mesa e o roteiro impresso</span></div><span class="he-card__kind">{i:story}Story</span></div><div class="he-card__body"><h3 class="he-card__title">Bastidores da aula 3</h3><div class="he-card__foot"><span class="he-who" data-who="you">com você</span></div></div></article>
     </div></section>
   <section class="he-col" data-tone="violet"><div class="he-col__head"><h3 class="he-col__title">Texto</h3><span class="he-col__n">1</span></div>
-    <div class="he-col__list" data-he-drop>
+    <div class="he-col__list" data-he-drop aria-label="Texto">
       <article class="he-card he-card--board he-glow" data-tone="violet" data-he-drag data-he-glow="IA trabalhando"><div class="he-card__thumb"><div class="he-card__poster"><span>O prompt que mudou meu fluxo</span></div><span class="he-card__kind">{i:carousel}Carrossel</span></div><div class="he-card__body"><h3 class="he-card__title">O prompt que mudou meu fluxo</h3><div class="he-card__meta"><span class="he-card__date">{i:clock}sáb 28/11 · 12h</span></div><div class="he-card__foot"><span class="he-who" data-who="ai">com a IA</span></div></div></article>
     </div></section>
   <section class="he-col" data-tone="orange"><div class="he-col__head"><h3 class="he-col__title">Aprovação</h3><span class="he-col__n">1</span></div>
-    <div class="he-col__list" data-he-drop>
+    <div class="he-col__list" data-he-drop aria-label="Aprovação">
       <article class="he-card he-card--board" data-tone="orange" data-he-drag><div class="he-card__thumb"><img src="examples/media/s1.svg" alt="" loading="lazy" draggable="false"><span class="he-card__kind">{i:carousel}Carrossel</span></div><div class="he-card__body"><h3 class="he-card__title">5 erros no seu primeiro agente</h3><div class="he-card__meta"><span class="he-card__date">{i:clock}qui 26/11 · 18h</span></div><div class="he-card__foot"><span class="he-who" data-who="you">com você</span></div></div></article>
     </div></section>
   <section class="he-col is-locked" data-tone="green"><div class="he-col__head"><h3 class="he-col__title">Publicado</h3><span class="he-col__n">0</span></div>
@@ -30,6 +30,17 @@ HE.dnd(document.querySelector(".he-board"), {
     HE.toast({ text: "Movido para Aprovação.", onUndo: () => ctx.revert() });
   }
 });
+<!--/code-->
+<h3>Mover para</h3>
+<p>Arrastar não pode ser o único jeito de mover (critério 2.5.7 das WCAG 2.2). Com <code>moveMenu: true</code> em <code>HE.dnd</code>, ou <code>data-he-move-menu</code> na raiz, cada item ganha o botão Mover para, com o menu das zonas de destino e, quando faz sentido, Subir e Descer. No celular o menu vira folha. A escolha chama o mesmo <code>onDrop</code>, com <code>pointer: "menu"</code>, e o mesmo Desfazer. O teclado (<code>Alt</code> + setas) continua igual. No quadro acima, use o botão no canto de cada cartão.</p>
+<!--code-->
+HE.dnd("#quadro", {
+  moveMenu: true,                                    // ou <div id="quadro" data-he-move-menu>
+  onDrop: function (ctx) {                           // ctx.pointer: "mouse" | "touch" | "pen" | "keyboard" | "menu"
+    return salvar(ctx).then(function () { HE.toast({ text: "Movido.", onUndo: ctx.revert }); });
+  }
+});
+<!-- o botão vai para [data-he-move-slot] dentro do item, se existir; sem ele, fica no canto do item -->
 <!--/code-->
 <h3>Calendário</h3>
 <p>Semana em sete colunas; abaixo de 900 px vira agenda, um dia por linha. O dia de hoje tem o número em tinta. Dia vazio mostra o convite tracejado na cor da IA.</p>

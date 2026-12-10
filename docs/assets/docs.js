@@ -115,9 +115,10 @@
   HE.dock.setSuggestions(SUGS);
   HE.presence.onOpen = function () {
     HE.drawer.open({ title: "Atividade da IA", body: HE.presence.renderActivity([
-      { id: 1, title: "Texto do carrossel", step: "Escrevendo a lâmina 4 de 7", status: "running", meta: "começou há 40 s" },
+      { id: 1, title: "Texto do carrossel", step: "Escrevendo a lâmina 4 de 7", status: "running", stage: 2, stages: 3, estimate: "Costuma levar de 2 a 4 minutos", percent: 55, canStop: true, meta: "começou há 40 s" },
       { id: 2, title: "Pesquisa de referências", step: "Na fila", status: "queued" },
-      { id: 3, title: "Legenda do vídeo", step: "A busca não respondeu a tempo", status: "failed" }
+      { id: 3, title: "Legenda do vídeo", status: "failed", error: "A busca não respondeu a tempo." },
+      { id: 4, title: "Resumo da semana", status: "done", summary: "Resumiu os 12 itens publicados.", changes: ["Três destaques novos"], href: "#ia" }
     ]) });
   };
   HE.newMenu.items = [
@@ -127,7 +128,36 @@
     { label: "Referência", sub: "Link, imagem ou nota", icon: "link", tone: "ai", onClick: function () { HE.toast("Referência guardada."); } }
   ];
 
+  HE.notices.set([
+    { id: "d1", kind: "action", title: "Aprovar o roteiro da aula 4", detail: "A IA terminou o texto.", time: Date.now() - 25 * 60000, href: "#central" },
+    { id: "d2", kind: "done", title: "Revisão das legendas pronta", detail: "Três legendas mudaram.", time: Date.now() - 2 * 3600000, href: "#central" },
+    { id: "d3", kind: "problem", title: "A conta de vídeo desconectou", time: Date.now() - 5 * 3600000, href: "#central" },
+    { id: "d4", kind: "info", title: "Versão nova da documentação", time: Date.now() - 26 * 3600000, href: "#visao", read: true }
+  ]);
+  function region(state) {
+    var r = $("[data-doc-region]");
+    if (!r) return;
+    HE.region.set(r, state, {
+      message: "O servidor não respondeu.", updated: Date.now() - 2 * 60000,
+      retry: function () { HE.region.set(r, "loading"); setTimeout(function () { HE.region.set(r, "ready"); }, 900); },
+      refresh: function () { HE.region.set(r, "ready"); HE.toast("Lista atualizada."); }
+    });
+  }
+
   var actions = {
+    "region-loading": function () { region("loading"); },
+    "region-ready": function () { region("ready"); },
+    "region-empty": function () { region("empty"); },
+    "region-error": function () { region("error"); },
+    "region-stale": function () { region("stale"); },
+    "new-items": function () {
+      var list = $("[data-doc-new-list]");
+      HE.newItems(list, { count: 2, label: "{n} novas", onShow: function () {
+        list.insertAdjacentHTML("afterbegin", '<li class="he-in-rise"><a class="he-list__row" href="#regiao"><span class="he-avatar">N</span><span class="he-list__main"><span class="he-list__title">Nina Costa</span><span class="he-list__sub">Dá para remarcar a gravação?</span></span></a></li>' +
+          '<li class="he-in-rise"><a class="he-list__row" href="#regiao"><span class="he-avatar">T</span><span class="he-list__main"><span class="he-list__title">Téo Ramos</span><span class="he-list__sub">Gostei do gancho do vídeo.</span></span></a></li>');
+      } });
+    },
+    "offline": function () { HE.net.set(false); setTimeout(function () { HE.net.set(true); }, 4000); },
     "ask": function () { HE.dock.focus(); },
     "theme-auto": function () { HE.theme.set("auto"); HE.toast("O tema agora segue o sistema."); },
     "toast-undo": function () { HE.toast({ text: "Item arquivado.", onUndo: function () { HE.toast({ kind: "ok", text: "Item restaurado." }); } }); },
@@ -147,6 +177,13 @@
     "stamp-denied": function () { stamp("Negado", "denied", "x"); }
   };
   function stamp(text, kind, icon) { var t = $("[data-doc-stamp-target]"); if (t) HE.stamp(t, { text: text, kind: kind, icon: icon }); }
+  /* Movimento: o interruptor da seção usa a preferência do produto */
+  $$("[data-doc-motion]").forEach(function (sw) { if (HE.motion.pref() === "reduce") sw.setAttribute("aria-checked", "true"); });
+  document.addEventListener("he:switch", function (e) {
+    if (!e.detail.el.hasAttribute("data-doc-motion")) return;
+    HE.motion.set(e.detail.checked ? "reduce" : "auto");
+    HE.toast(e.detail.checked ? "Movimento reduzido nesta página." : "Movimento de volta ao que o sistema pede.");
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-doc]");
     if (b && actions[b.getAttribute("data-doc")]) { e.preventDefault(); actions[b.getAttribute("data-doc")](b); }

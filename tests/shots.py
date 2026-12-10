@@ -13,8 +13,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "img"
-EXAMPLES = ["painel", "planejamento", "fila", "item", "referencias", "resultados", "ajustes", "conversa", "entrar", "pagina", "leitura"]
-MOBILE = ["painel", "planejamento", "fila", "item", "conversa", "resultados"]
+EXAMPLES = ["painel", "planejamento", "fila", "item", "referencias", "resultados", "ajustes", "conversa", "entrar", "pagina", "leitura",
+            "tabela", "conversas", "etapas"]
+MOBILE = ["painel", "planejamento", "fila", "item", "conversa", "resultados", "tabela", "conversas", "etapas"]
 SECTIONS = ["cores", "tons", "tipografia", "medidas", "movimento", "botoes", "campos", "cartoes", "quadro", "numeros", "vazio", "ia",
             "estudio", "decisao", "recortes"]
 
@@ -50,12 +51,13 @@ def main() -> None:
         browser = pw.chromium.launch(args=["--no-sandbox"])
 
         def open_page(path: Path, theme: str, width: int, height: int, scale: float = 1):
-            context = browser.new_context(viewport={"width": width, "height": height}, color_scheme=theme, device_scale_factor=scale)
+            context = browser.new_context(viewport={"width": width, "height": height}, color_scheme=theme, device_scale_factor=scale,
+                                          has_touch=width <= 768)
             context.add_init_script(f'try {{ localStorage.setItem("he.theme", "{theme}"); }} catch (e) {{}}')
             page = context.new_page()
             page.goto(path.as_uri(), wait_until="load")
             page.evaluate("document.fonts.ready.then(() => true)")
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(1000)
             return context, page
 
         shots = {}

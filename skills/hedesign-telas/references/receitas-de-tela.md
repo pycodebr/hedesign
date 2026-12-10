@@ -15,6 +15,19 @@ Tarefa: saber o que precisa de mim agora.
 
 Regras: seção vazia some; se todas somem, um `he-empty` de dia livre. Nada de gráfico aqui, a não ser que mude a decisão.
 
+### Início com primeiros passos
+
+Em conta nova, logo abaixo do `he-head`, uma seção que recolhe (`details.he-disclosure`, aberta na primeira visita e
+fechada se a pessoa recolher, com a escolha guardada):
+
+1. No `summary`, o título "Primeiros passos" e o contador `he-sec__n` ("3 de 6").
+2. O andamento: `he-progress__label` com uma frase ("Metade do caminho") e `he-progress` com `--p`.
+3. A lista `he-checks`: o que já foi feito vem marcado desde o começo (inclusive o que a pessoa fez ao configurar), e cada
+   passo que falta (`data-state="wait"`) tem uma ação na própria linha, com verbo ("Conectar", "Pedir à IA").
+
+Regras: no máximo seis passos; quando todos estiverem feitos, a seção some de vez; o que ficou para depois no fluxo
+guiado aparece aqui.
+
 ## Lista em quadro, calendário e grade (`planejamento.html`)
 
 Tarefa: organizar itens por etapa e por data.
@@ -57,6 +70,22 @@ Tarefa: produzir e acompanhar um item.
 Regras: abre em camada (`HE.layer`) a partir de qualquer lista e também tem endereço próprio; cada entrega da IA é uma
 versão com restaurar.
 
+## Lista em tabela (`tabela.html`)
+
+Tarefa: encontrar e comparar itens por atributo.
+
+1. `he-head` com a frase da situação e uma ação da IA (`he-btn--ai`) que vale para a lista inteira.
+2. `he-toolbar`: chips de filtro (`he-chips--scroll` no celular) à esquerda; busca e o botão Colunas
+   (`data-he-columns="#tabela"`) à direita.
+3. `he-region` com o vazio de filtro (com Limpar o filtro) e, no corpo, `he-tablewrap` com
+   `table.he-table.he-table--cards[data-he-table]`: a primeira coluna nomeia a linha, `th[data-col]` nas que podem sair,
+   números em `is-num`.
+4. Itens que chegam enquanto a pessoa lê entram pelo aviso `HE.newItems` na `he-tablewrap`.
+5. Pedido longo da IA sobre a lista: a linha de passagem para segundo plano (`he-handoff`) acima da tabela.
+
+Regras: esqueleto enquanto carrega, `stale` com a idade do dado quando a conexão cai, cartões no celular (nunca rolagem
+lateral de tabela larga no telefone), a escolha de colunas guardada por tabela.
+
 ## Mural de referências (`referencias.html`)
 
 Tarefa: guardar e reencontrar referências.
@@ -77,12 +106,45 @@ Tarefa: entender o que funcionou.
 
 Regras: todo número tem base de comparação; estado sem dados explica quando os números chegam.
 
+## Caixa de conversas (`conversas.html`)
+
+Tarefa: responder pessoas sem perder o contexto.
+
+`he-page--full` sem o campo fixo da IA (a resposta é o compositor da conversa). `he-inbox` com três painéis:
+
+1. Lista (`he-inbox__list-pane`): `h1.he-inbox__title` com o contador de não lidas e `he-convo` por conversa (nome, hora,
+   prévia, contador, `.is-unread`, `aria-current` na aberta). Novas mensagens entram por `HE.newItems`.
+2. Conversa (`he-inbox__thread`): cabeçalho com Voltar (só no celular), nome e apoio, e o botão dos dados do contato;
+   `he-feed` com `he-msg--other` e `he-msg--me`; `he-inbox__foot` com o compositor e a sugestão de resposta da IA
+   (`he-btn--ai`), que preenche o campo e nunca envia sozinha.
+3. Dados do contato (`he-inbox__info`): `he-list` com os dados e um `he-panel[data-tone="ai"]` com o resumo da IA.
+
+Regras: três colunas no computador; lista e conversa até 1180 px; no celular, uma coisa por vez em tela inteira, a
+conversa com o campo fixo no rodapé e a área segura respeitada.
+
+## Fluxo guiado em etapas (`etapas.html`)
+
+Tarefa: configurar algo pela primeira vez sem se perder.
+
+1. `he-page--narrow`, uma coluna. `he-head` diz quantas etapas são e que cada uma fica salva.
+2. `he-steps` com as etapas e, abaixo, "Etapa 2 de 5" em `aria-live`.
+3. Um `he-panel` por etapa, com um assunto só, um `h2` em forma de pergunta e poucos campos. O foco vai para o `h2` ao
+   trocar de etapa.
+4. Campo longo com a IA ao lado: `he-btn--ai` "Melhorar o texto com a IA", brilho no campo enquanto ela trabalha e a
+   sugestão num `he-panel[data-tone="ai"]` com Usar esta versão (com Desfazer) e Manter o meu.
+5. `he-actionbar` com a nota do que foi salvo, Voltar, Fazer depois (só nas etapas opcionais) e o botão principal
+   "Salvar e continuar". No celular ela fica presa embaixo, ao alcance do polegar.
+6. Fim: `he-empty` com o próximo passo; o que ficou para depois vai para Primeiros passos.
+
+Regras: salvar a cada etapa, nunca só no fim; erro no próprio campo; nada obrigatório além do essencial.
+
 ## Ajustes (`ajustes.html`)
 
 Tarefa: mudar uma configuração sem medo.
 
 `he-page--narrow` ou `he-settings` com `he-sidenav` e `he-formsec` por assunto. Interruptor vale na hora com Desfazer;
-campos salvam no rodapé da seção; `is-dirty` avisa mudança por salvar.
+campos salvam no rodapé da seção; `is-dirty` avisa mudança por salvar. Em Aparência, ofereça Reduzir o movimento
+(`HE.motion.set("reduce")`).
 
 ## Conversa com a IA (`conversa.html`)
 

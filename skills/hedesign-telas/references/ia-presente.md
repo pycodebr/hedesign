@@ -27,6 +27,40 @@ cor só dela e três sinais para mostrar o que está fazendo. A pessoa nunca pre
    pronto, e a versão nova fica registrada com a diferença marcada.
 7. **Falha:** a tarefa fica em "não concluíram" com o motivo em uma frase e o botão de tentar de novo.
 
+## Atividade completa
+
+Cada pedido na atividade (`HE.presence.renderActivity`) diz, com o que a aplicação souber:
+
+- o passo em palavras e a etapa (`stage` e `stages`: "Etapa 2 de 5");
+- a faixa de tempo em texto, quando houver estimativa honesta (`estimate`: "Costuma levar de 2 a 4 minutos");
+- o percentual (`percent`), só quando ele é real; a barra nunca anda para trás;
+- Parar (`canStop`), que mostra Parando até o servidor confirmar (`he:job-stop`);
+- no fim, o resumo da entrega (`summary`, `changes`) com Abrir; na falha, a causa em uma frase (`error`) com Tentar de
+  novo (`he:job-retry`).
+
+## Passagem para segundo plano
+
+Pedido que leva mais que alguns segundos não prende a pessoa na tela. Logo depois do envio, uma linha `he-handoff`
+confirma, em quatro partes:
+
+1. **O que será feito**, com o objeto: "A IA vai revisar as legendas dos 8 itens e marcar o que mudou."
+2. **A faixa de tempo**: "Costuma levar de 2 a 4 minutos." Nunca um número exato que pode falhar.
+3. **Onde acompanhar**: "Acompanhe na atividade", com o botão Ver a atividade.
+4. **Que haverá aviso**: "Você recebe um aviso quando terminar."
+
+```html
+<div class="he-handoff" role="status">
+  <span class="he-orb" data-state="working" aria-hidden="true"></span>
+  <div class="he-handoff__text"><b>A IA vai revisar as legendas dos 8 itens e marcar o que mudou.</b>
+    <small>Costuma levar de 2 a 4 minutos. Acompanhe na atividade; você recebe um aviso quando terminar.</small></div>
+  <div class="he-handoff__actions"><button type="button" class="he-btn he-btn--sm">Ver a atividade</button></div>
+</div>
+```
+
+Depois disso: o pedido entra na atividade com etapa, faixa de tempo, percentual e Parar; a linha sai quando ele termina;
+a entrega vira um aviso Ficou pronto na central (`HE.notices`) e um aviso `ai` com Ver. Se falhar, o aviso é da classe
+Problema, com a causa. O exemplo `tabela.html` faz o ciclo inteiro.
+
 ```js
 HE.dock.onAsk = async ({ prompt, context, action }) => {
   const tarefa = await api.criarPedido({ prompt, context, action });   // enquanto espera, o campo fica "enviando"
@@ -57,6 +91,7 @@ servidor.on("tarefa", (t) => {                                        // tempo r
 ## Texto da IA na interface
 
 - Presença: "IA livre", "Trabalhando em 2", "Esperando você".
+- Segundo plano: o que vai fazer, a faixa de tempo, onde acompanhar e o aviso ("Costuma levar de 2 a 4 minutos").
 - Passo: verbo no gerúndio e o objeto ("Lendo a referência", "Escrevendo a lâmina 4 de 7").
 - Pergunta: uma frase, com duas a quatro respostas prontas e curtas.
 - Entrega: o que ficou pronto e onde ("Texto pronto em 5 erros no seu primeiro agente").

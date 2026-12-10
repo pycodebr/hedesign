@@ -1,0 +1,161 @@
+<!-- example: Configurar o estúdio | active: etapas | shell: plain | page: he-page--narrow -->
+<style>
+/* Uma etapa por vez, em uma coluna. O resto vem dos componentes do sistema. */
+.ex-step h2 { margin: 0 0 4px; font: var(--he-text-h3); letter-spacing: -.3px; color: var(--he-ink); }
+.ex-step h2:focus { outline: none; }
+.ex-step > .he-stack { margin-top: 18px; }
+</style>
+<header class="he-head">
+  <div class="he-head__main"><h1>Configurar o estúdio</h1><p class="he-head__sub">Cinco etapas curtas. Cada uma fica salva quando você continua, e as duas últimas podem ficar para depois.</p></div>
+</header>
+
+<ol class="he-steps" id="ex-steps" data-he-steps="0" aria-label="Etapas da configuração">
+  <li class="he-steps__step" data-tone="blue"><span>Estúdio</span></li>
+  <li class="he-steps__step" data-tone="violet"><span>Público</span></li>
+  <li class="he-steps__step" data-tone="pink"><span>Tom de voz</span></li>
+  <li class="he-steps__step" data-tone="teal"><span>Contas</span></li>
+  <li class="he-steps__step" data-tone="green"><span>Equipe</span></li>
+</ol>
+<p class="he-small he-faint" id="ex-step-count" aria-live="polite" style="margin:10px 0 18px">Etapa 1 de 5</p>
+
+<form id="ex-etapas" novalidate>
+  <section class="he-panel ex-step" data-step="0" aria-labelledby="ex-s0">
+    <h2 id="ex-s0" tabindex="-1">Como se chama o estúdio?</h2>
+    <p class="he-help">O nome aparece no menu e nos avisos para a equipe.</p>
+    <div class="he-stack">
+      <div class="he-field"><label for="ex-nome">Nome do estúdio</label><input class="he-input" id="ex-nome" name="nome" autocomplete="organization" value="Estúdio Norte" required><p class="he-field__error" id="ex-nome-erro" hidden>Escreva um nome com pelo menos duas letras. Por exemplo, Estúdio Norte.</p></div>
+      <div class="he-field"><label for="ex-endereco">Endereço da página</label><div class="he-suffix"><input class="he-input" id="ex-endereco" name="endereco" value="estudio-norte" autocapitalize="off" spellcheck="false"><span>.exemplo.com</span></div><p class="he-help">Só letras sem acento, números e hífen.</p></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="1" aria-labelledby="ex-s1" hidden>
+    <h2 id="ex-s1" tabindex="-1">Para quem você produz?</h2>
+    <p class="he-help">A IA usa isso para escolher exemplos e o nível de detalhe.</p>
+    <div class="he-stack">
+      <div class="he-chips" data-he-chips="multi" data-name="publico" aria-label="Público">
+        <button type="button" class="he-chip" aria-pressed="true" data-value="iniciantes">Quem está começando</button>
+        <button type="button" class="he-chip" aria-pressed="false" data-value="profissionais">Profissionais da área</button>
+        <button type="button" class="he-chip" aria-pressed="false" data-value="empresas">Empresas</button>
+      </div>
+      <div class="he-field"><label for="ex-publico">Em uma frase, quem é essa pessoa</label><input class="he-input" id="ex-publico" value="Quem quer usar IA no trabalho e ainda não sabe por onde começar."></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="2" aria-labelledby="ex-s2" hidden>
+    <h2 id="ex-s2" tabindex="-1">Qual é o tom de voz?</h2>
+    <p class="he-help">Escreva como você fala com o público. A IA pode melhorar o texto, e você decide se fica.</p>
+    <div class="he-stack">
+      <div class="he-field" id="ex-tom-campo"><label for="ex-tom">Tom de voz</label><textarea class="he-textarea" id="ex-tom" rows="5">a gente fala simples, sem enrolar, com exemplo de verdade e um pouco de humor.</textarea></div>
+      <div><button type="button" class="he-btn he-btn--ai he-btn--sm" id="ex-tom-ia"><span class="he-orb he-orb--sm" aria-hidden="true"></span>Melhorar o texto com a IA</button></div>
+      <div class="he-panel" data-tone="ai" id="ex-tom-sugestao" role="region" aria-labelledby="ex-tom-sugestao-t" hidden>
+        <h3 class="he-panel__title" id="ex-tom-sugestao-t">Sugestão da IA</h3>
+        <p class="he-panel__text" id="ex-tom-texto">Falamos de um jeito simples e direto, sem enrolação. Cada ideia vem com um exemplo de verdade e, quando cabe, um pouco de humor.</p>
+        <div class="he-row" style="margin-top:12px"><button type="button" class="he-btn he-btn--sm" id="ex-tom-usar">Usar esta versão</button><button type="button" class="he-btn he-btn--ghost he-btn--sm" id="ex-tom-manter">Manter o meu</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="3" data-optional aria-labelledby="ex-s3" hidden>
+    <h2 id="ex-s3" tabindex="-1">Conectar as contas de publicação</h2>
+    <p class="he-help">Opcional. Sem elas, a IA prepara tudo e você publica à mão.</p>
+    <div class="he-stack" style="margin-top:12px">
+      <div class="he-toggle"><div class="he-toggle__text"><b>Rede de fotos e vídeos</b><small>Carrossel, vídeo curto e story.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Conectar a rede de fotos e vídeos"><span class="he-switch__knob"></span></button></div>
+      <div class="he-toggle"><div class="he-toggle__text"><b>Plataforma de vídeos longos</b><small>Aulas e entrevistas.</small></div><button type="button" class="he-switch" role="switch" aria-checked="false" aria-label="Conectar a plataforma de vídeos longos"><span class="he-switch__knob"></span></button></div>
+    </div>
+  </section>
+
+  <section class="he-panel ex-step" data-step="4" data-optional aria-labelledby="ex-s4" hidden>
+    <h2 id="ex-s4" tabindex="-1">Convidar a equipe</h2>
+    <p class="he-help">Opcional. Quem você convidar recebe um e-mail com o link de entrada.</p>
+    <div class="he-stack">
+      <div class="he-field"><label for="ex-convite">E-mail de quem vai entrar</label><input class="he-input" id="ex-convite" type="email" inputmode="email" autocomplete="off" placeholder="nome@exemplo.com"></div>
+    </div>
+  </section>
+
+  <div class="he-empty he-empty--boxed" id="ex-pronto" hidden>
+    <svg class="he-empty__art" viewBox="0 0 132 96" aria-hidden="true" focusable="false"><circle class="a" cx="66" cy="48" r="36"/><circle class="c6" cx="66" cy="48" r="26" opacity=".18"/><path class="l l6" stroke-width="5" d="m52 49 10 10 19-21"/></svg>
+    <div class="he-empty__title" tabindex="-1" id="ex-pronto-t">Estúdio pronto</div>
+    <div class="he-empty__text">O que ficou para depois aparece em Primeiros passos, no painel.</div>
+    <div class="he-empty__actions"><a class="he-btn he-btn--primary" href="painel.html">Ir para o painel</a></div>
+  </div>
+
+  <div class="he-actionbar" id="ex-barra">
+    <span class="he-actionbar__note" id="ex-salvo" role="status">Nada salvo ainda.</span>
+    <button type="button" class="he-btn he-btn--ghost" id="ex-voltar" hidden>{i:arrow_left}Voltar</button>
+    <button type="button" class="he-btn" id="ex-depois" hidden>Fazer depois</button>
+    <button type="submit" class="he-btn he-btn--primary" id="ex-continuar">Salvar e continuar</button>
+  </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = HE.util.$, $$ = HE.util.$$;
+  var form = $("#ex-etapas"), steps = HE.steps("#ex-steps"), etapas = $$(".ex-step", form), atual = 0;
+  var voltar = $("#ex-voltar"), depois = $("#ex-depois"), continuar = $("#ex-continuar"), salvo = $("#ex-salvo");
+
+  function mostrar(i, quieto) {
+    atual = i;
+    etapas.forEach(function (s, n) { s.hidden = n !== i; });
+    var fim = i >= etapas.length;
+    $("#ex-pronto").hidden = !fim;
+    $("#ex-barra").hidden = fim;
+    steps.set(i);
+    $("#ex-step-count").textContent = fim ? "Configuração concluída" : "Etapa " + (i + 1) + " de " + etapas.length;
+    if (fim) { $("#ex-pronto-t").focus(); return; }
+    voltar.hidden = i === 0;
+    depois.hidden = !etapas[i].hasAttribute("data-optional");
+    continuar.textContent = i === etapas.length - 1 ? "Salvar e concluir" : "Salvar e continuar";
+    if (quieto) return;
+    var h = $("h2", etapas[i]);
+    if (h) h.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: HE.util.reduced() ? "auto" : "smooth" });
+  }
+
+  /* Cada etapa é salva ao continuar; o nome é a única coisa obrigatória */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (atual === 0) {
+      var nome = $("#ex-nome"), ok = nome.value.trim().length >= 2;
+      nome.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) nome.setAttribute("aria-describedby", "ex-nome-erro"); else nome.removeAttribute("aria-describedby");
+      $("#ex-nome-erro").hidden = ok;
+      if (!ok) { nome.focus(); return; }
+    }
+    continuar.setAttribute("aria-busy", "true");
+    window.setTimeout(function () {
+      continuar.removeAttribute("aria-busy");
+      salvo.textContent = "Etapa " + (atual + 1) + " salva agora.";
+      mostrar(atual + 1);
+    }, 350);
+  });
+  depois.addEventListener("click", function () {
+    salvo.textContent = "A etapa " + (atual + 1) + " ficou para depois.";
+    mostrar(atual + 1);
+  });
+  voltar.addEventListener("click", function () { mostrar(Math.max(0, atual - 1)); });
+
+  /* A IA melhora o texto do campo longo; a pessoa decide se fica, e pode desfazer */
+  var tom = $("#ex-tom"), sugestao = $("#ex-tom-sugestao"), pedir = $("#ex-tom-ia");
+  pedir.addEventListener("click", function () {
+    pedir.setAttribute("aria-busy", "true");
+    HE.glow("#ex-tom-campo", true, "IA melhorando o texto");
+    window.setTimeout(function () {
+      HE.glow("#ex-tom-campo", false);
+      pedir.removeAttribute("aria-busy");
+      sugestao.hidden = false;
+      $("#ex-tom-usar").focus();
+    }, 1400);
+  });
+  $("#ex-tom-usar").addEventListener("click", function () {
+    var antes = tom.value;
+    tom.value = $("#ex-tom-texto").textContent;
+    sugestao.hidden = true;
+    tom.focus();
+    HE.toast({ kind: "ai", text: "Texto da IA no campo.", onUndo: function () { tom.value = antes; } });
+  });
+  $("#ex-tom-manter").addEventListener("click", function () { sugestao.hidden = true; pedir.focus(); });
+
+  HE.shortcuts.add("Configuração", ["Enter"], "Salvar e continuar, com o foco num campo");
+  mostrar(0, true);
+});
+</script>

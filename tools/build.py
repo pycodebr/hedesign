@@ -36,6 +36,57 @@ def system_dark_fallback(css: str) -> str:
             "@media (prefers-color-scheme: dark) {\n  " + AUTO + " {\n" + body + "\n  }\n}\n")
 
 
+MOTION = 'html[data-he-motion="reduce"]'
+
+
+def split_selectors(text: str) -> list:
+    """Separa uma lista de seletores pelas vírgulas de fora dos parênteses (:where, :is, :not, :has)."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur.strip())
+    return [s for s in out if s]
+
+
+def motion_selector(sel: str) -> str:
+    if sel.startswith("html"):
+        return MOTION + sel[4:]
+    if sel.startswith(":root"):
+        return ':root[data-he-motion="reduce"]' + sel[5:]
+    return MOTION + " " + sel
+
+
+def motion_pref(css: str) -> str:
+    """Movimento reduzido escolhido no produto: cada bloco @media (prefers-reduced-motion: reduce) ganha uma cópia que
+    vale também com html[data-he-motion="reduce"] (HE.motion e hedesign-theme.js), com o mesmo efeito."""
+    out, pos, count = [], 0, 0
+    for match in re.finditer(r"@media \(prefers-reduced-motion: reduce\) \{", css):
+        if match.start() < pos:
+            continue
+        depth, i = 1, match.end()
+        while depth:
+            depth += (css[i] == "{") - (css[i] == "}")
+            i += 1
+        body = re.sub(r"/\*.*?\*/", "", css[match.end():i - 1], flags=re.S)
+        assert "@" not in body, "bloco de movimento reduzido com regra aninhada: o build não sabe copiar"
+        rules = []
+        for rule in re.finditer(r"([^{}]+)\{([^{}]*)\}", body):
+            sels = ", ".join(motion_selector(s) for s in split_selectors(rule.group(1)))
+            rules.append(f"{sels} {{ {rule.group(2).strip()} }}")
+            count += 1
+        out.append(css[pos:i])
+        out.append("\n/* O mesmo com a preferência do produto: " + MOTION + " */\n" + "\n".join(rules))
+        pos = i
+    out.append(css[pos:])
+    assert count > 0, "nenhuma regra de movimento reduzido encontrada"
+    return "".join(out)
+
+
 def minify_css(css: str) -> str:
     css = re.sub(r"/\*(?!!).*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
@@ -148,7 +199,7 @@ module.exports = {{
 
 def outputs() -> dict:
     css = read_css()
-    full = BANNER + css + system_dark_fallback(css)
+    full = BANNER + motion_pref(css) + system_dark_fallback(css)
     tokens_css = BANNER + (SRC / "css" / "00-tokens.css").read_text()
     sprite = (SRC / "icons" / "sprite.svg").read_text().strip()
     out = {

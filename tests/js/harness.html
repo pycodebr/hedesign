@@ -20,7 +20,7 @@
   .t-box { position: relative; width: 240px; height: 140px; border-radius: 12px; background: var(--he-surface); box-shadow: var(--he-shadow-1); }
 </style>
 <script src="../../src/js/hedesign-theme.js"></script>
-<script>window.T_THEME_AT_HEAD = document.documentElement.getAttribute("data-he-theme"); window.T_NAV_AT_HEAD = document.documentElement.classList.contains("he-nav-collapsed");</script>
+<script>window.T_THEME_AT_HEAD = document.documentElement.getAttribute("data-he-theme"); window.T_NAV_AT_HEAD = document.documentElement.classList.contains("he-nav-collapsed"); window.T_MOTION_AT_HEAD = document.documentElement.getAttribute("data-he-motion");</script>
 </head>
 <body>
 <svg id="he-sprite" class="he-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="he-grad-ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3fa8"/><stop offset=".55" stop-color="#3d5fd9"/><stop offset="1" stop-color="#0075de"/></linearGradient></defs>
@@ -106,6 +106,11 @@
 <symbol id="he-i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="he-i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="he-i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/></symbol>
+<symbol id="he-i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="he-i-wifi_off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M8.6 16.2a5 5 0 0 1 6.1-.6M5.2 12.7a10 10 0 0 1 4-2.4M12.5 8a14 14 0 0 1 9 3.6M2.5 9.4A14 14 0 0 1 6.3 7M12 19.5h.01"/></symbol>
+<symbol id="he-i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
+<symbol id="he-i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="he-i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
 </svg>
 
 <aside class="he-sidebar" id="t-sidebar" aria-label="Menu lateral">
@@ -252,6 +257,30 @@
     </form>
   </section>
 
+  <section class="t-sec" id="s-flow">
+    <h2>Atividade, região, itens novos, avisos, tabela e conversas</h2>
+    <div class="t-bar">
+      <button type="button" class="he-iconbtn he-bell" id="t-bell" data-he-notices aria-haspopup="dialog" aria-expanded="false" aria-label="Avisos"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-bell"/></svg><span class="he-count" data-he-count="avisos" hidden></span></button>
+      <button type="button" class="he-btn he-btn--sm" id="t-cols" data-he-columns="#t-table" aria-haspopup="true" aria-expanded="false"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-columns"/></svg>Colunas</button>
+    </div>
+    <ul class="he-act__list" id="t-jobs"></ul>
+    <div class="he-handoff" id="t-handoff"><span class="he-orb" data-state="working" aria-hidden="true"></span><div class="he-handoff__text"><b>A IA vai revisar as 48 linhas.</b><small>Costuma levar de 3 a 5 minutos. Você recebe um aviso quando terminar.</small></div><div class="he-handoff__actions"><button type="button" class="he-btn he-btn--sm">Ver a atividade</button></div></div>
+    <div class="he-region" id="t-region" data-state="ready"><div class="he-region__body" id="t-region-body"><p class="he-panel__text">Conteúdo da região.</p></div></div>
+    <ul class="he-list" id="t-newlist"><li><a class="he-list__row" href="#n1" id="t-new-1">Primeiro</a></li><li><a class="he-list__row" href="#n2" id="t-new-2">Segundo</a></li></ul>
+    <div class="he-tablewrap" id="t-tablewrap"><table class="he-table he-table--cards" id="t-table" data-he-table="teste">
+      <thead><tr><th>Item</th><th data-col="etapa">Etapa</th><th data-col="alcance" class="is-num">Alcance</th></tr></thead>
+      <tbody><tr><th>Item alfa</th><td><span class="he-badge he-badge--sm" data-tone="green">Publicado</span></td><td class="is-num">12.480</td></tr>
+      <tr><th>Item beta</th><td><span class="he-badge he-badge--sm" data-tone="teal">Agendado</span></td><td class="is-num">0</td></tr></tbody>
+    </table></div>
+    <div class="he-inbox" id="t-inbox">
+      <section class="he-inbox__pane he-inbox__list-pane" aria-label="Conversas"><div class="he-inbox__head"><h2>Conversas</h2></div>
+        <ul class="he-inbox__list"><li><button type="button" class="he-convo is-unread" id="t-convo" data-he-pane="thread"><span class="he-avatar">L</span><span class="he-convo__name">Lia Prado</span><span class="he-convo__time">9h12</span><span class="he-convo__preview">Oi, tudo certo?</span></button></li></ul></section>
+      <section class="he-inbox__pane he-inbox__thread" aria-label="Conversa"><div class="he-inbox__head"><button type="button" class="he-iconbtn he-inbox__back" id="t-inbox-back" data-he-pane="list" aria-label="Voltar para as conversas"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-arrow_left"/></svg></button><h2>Lia Prado</h2><button type="button" class="he-iconbtn he-inbox__info-toggle" data-he-pane="info" aria-label="Dados do contato"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-info"/></svg></button></div>
+        <div class="he-inbox__body"><p>Mensagens.</p></div><div class="he-inbox__foot"><input class="he-input" id="t-inbox-input" aria-label="Responder"></div></section>
+      <aside class="he-inbox__pane he-inbox__info" aria-label="Dados do contato"><div class="he-inbox__head"><button type="button" class="he-iconbtn he-inbox__back" data-he-pane="thread" aria-label="Voltar para a conversa"><svg class="he-i" aria-hidden="true" focusable="false"><use href="#he-i-arrow_left"/></svg></button><h2>Dados do contato</h2></div><div class="he-inbox__body"><p>Lia Prado</p></div></aside>
+    </div>
+  </section>
+
   <div class="t-spacer" aria-hidden="true"></div>
 
   <section class="t-sec" id="s-layer">
@@ -289,7 +318,8 @@
   T.call = function (name, value) { (T.calls[name] = T.calls[name] || []).push(value === undefined ? true : value); };
   ["he:theme", "he:ask", "he:asked", "he:presence", "he:presence-open", "he:view", "he:tab", "he:chips", "he:slide", "he:decide", "he:drop",
     "he:switch", "he:sidebar", "he:new", "he:counts", "he:context", "he:layer-request", "he:layer-open", "he:layer-close", "he:drawer:close",
-    "he:undone", "he:palette-select", "he:pin:add"].forEach(function (name) {
+    "he:undone", "he:palette-select", "he:pin:add", "he:job-stop", "he:job-retry", "he:job-open", "he:region", "he:region-retry",
+    "he:region-refresh", "he:net", "he:new-items", "he:notices", "he:notice-open", "he:org", "he:columns", "he:motion", "he:pane"].forEach(function (name) {
     document.addEventListener(name, function (e) { T.events.push({ name: name, detail: e.detail }); });
   });
 

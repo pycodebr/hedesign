@@ -1,0 +1,64 @@
+<!-- nav: Componentes | Estados de região, itens novos e conexão | refresh -->
+<p>Uma lista ou um painel que busca dados no servidor passa por cinco estados. O contêiner <code>he-region</code> guarda o estado em <code>data-state</code> e mostra só a parte certa: carregando, pronto, vazio, erro ou dado antigo. O conteúdo de verdade fica em <code>he-region__body</code>.</p>
+<!--demo-->
+<div class="he-stack">
+  <div class="he-row" role="group" aria-label="Estado da região">
+    <button type="button" class="he-btn he-btn--sm" data-doc="region-loading">Carregando</button>
+    <button type="button" class="he-btn he-btn--sm" data-doc="region-ready">Pronto</button>
+    <button type="button" class="he-btn he-btn--sm" data-doc="region-empty">Vazio</button>
+    <button type="button" class="he-btn he-btn--sm" data-doc="region-error">Erro</button>
+    <button type="button" class="he-btn he-btn--sm" data-doc="region-stale">Dado antigo</button>
+  </div>
+  <div class="he-region" data-state="ready" data-doc-region>
+    <div class="he-region__empty he-empty he-empty--compact"><div class="he-empty__title">Nenhum item nesta etapa</div><div class="he-empty__text">Guarde uma ideia ou peça sugestões.</div></div>
+    <div class="he-region__body">
+      <ul class="he-list">
+        <li><a class="he-list__row" href="#regiao"><span class="he-list__ico" data-tone="orange">{i:carousel}</span><span class="he-list__main"><span class="he-list__title">5 erros no seu primeiro agente</span><span class="he-list__sub">Aprovação · qui 26/11</span></span></a></li>
+        <li><a class="he-list__row" href="#regiao"><span class="he-list__ico" data-tone="teal">{i:story}</span><span class="he-list__main"><span class="he-list__title">Enquete da próxima aula</span><span class="he-list__sub">Agendado · hoje, 20h</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!--/demo-->
+<!--code-->
+HE.region.set(lista, "loading");                       // esqueleto e aria-busy
+HE.region.set(lista, "ready");
+HE.region.set(lista, "empty", { title: "Nada por aqui ainda.", message: "Guarde a primeira ideia." });
+HE.region.set(lista, "error", { message: "O servidor não respondeu.", retry: carregar });   // erro com saída
+HE.region.set(lista, "stale", { updated: ultimaAtualizacao, refresh: carregar });          // "Atualizado há 2 min"
+lista.addEventListener("he:region", function (e) { /* {state, prev, el} */ });
+<!--/code-->
+<ul>
+<li><code>loading</code> põe <code>aria-busy="true"</code> e, sem marcação própria, três linhas de esqueleto com o texto Carregando para o leitor de tela. Para outra forma, ponha o seu <code>he-region__loading</code> dentro da região.</li>
+<li><code>error</code> usa o erro com saída (<code>he-error</code>, <code>role="alert"</code>) e o botão Tentar de novo, que chama <code>retry</code> e dispara <code>he:region-retry</code>.</li>
+<li><code>stale</code> mantém o conteúdo à vista e acrescenta a faixa com a idade do dado e o botão Atualizar. A idade se refaz a cada 30 segundos.</li>
+</ul>
+<h3>Itens novos no topo da lista</h3>
+<p>Quando chegam itens enquanto a pessoa lê, a lista não se mexe. Um botão em pílula aparece no topo dizendo quantos são, e só quando a pessoa aciona é que eles entram. O aviso é lido de forma educada pelo leitor de tela.</p>
+<!--demo-->
+<div class="he-stack" style="max-width:480px">
+  <button type="button" class="he-btn he-btn--sm" data-doc="new-items">Simular duas mensagens novas</button>
+  <ul class="he-list" data-doc-new-list>
+    <li><a class="he-list__row" href="#regiao"><span class="he-avatar">C</span><span class="he-list__main"><span class="he-list__title">Caio Mendes</span><span class="he-list__sub">Consegui seguir o checklist até o passo 4.</span></span></a></li>
+    <li><a class="he-list__row" href="#regiao"><span class="he-avatar">R</span><span class="he-list__main"><span class="he-list__title">Rita Alves</span><span class="he-list__sub">Obrigada pelo retorno rápido.</span></span></a></li>
+  </ul>
+</div>
+<!--/demo-->
+<!--code-->
+var novos = HE.newItems("#mensagens", {
+  count: 2,
+  label: "{n} novas",                    // ou uma função (n) => texto; sem label: "1 novo" e "{n} novos"
+  onShow: function (n) { inserirNoTopo(pendentes); }
+});
+novos.set({ count: 3 });                 // atualiza o número; novos.clear() esconde
+<!--/code-->
+<h3>Sem conexão</h3>
+<p>Quando o navegador perde a rede, uma faixa global avisa, com <code>role="status"</code> e <code>aria-live</code>. Ela some quando a conexão volta, e o leitor de tela ouve que a conexão voltou. Telas que mostram dados do servidor podem passar para <code>stale</code> enquanto isso.</p>
+<!--demo-->
+<button type="button" class="he-btn" data-doc="offline">{i:wifi_off}Simular quatro segundos sem conexão</button>
+<!--/demo-->
+<!--code-->
+HE.net.get();                // true quando há conexão
+HE.net.set(false);           // mostra a faixa (os eventos online e offline do navegador já chamam)
+document.addEventListener("he:net", function (e) { if (!e.detail.online) HE.region.set(lista, "stale", { updated: desde }); });
+<!--/code-->

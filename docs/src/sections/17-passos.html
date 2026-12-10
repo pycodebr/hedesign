@@ -44,6 +44,25 @@ HE.steps(document.querySelector(".he-steps"), 3);   // marca os três primeiros 
   <div class="he-hint"><span>Faltam 2 itens para fechar a semana</span><button type="button" class="he-btn he-btn--sm">Ver sugestões</button></div>
 </div>
 <!--/demo-->
+<h3>Andamento e primeiros passos</h3>
+<p>A barra de andamento (<code>he-progress</code>) mostra quanto de uma tarefa já foi feito, pela variável <code>--p</code> de 0 a 1, e só anda por <code>transform</code>. Na tela inicial, os primeiros passos ficam numa seção que recolhe, com o que já foi feito marcado desde o começo e uma ação em cada passo que falta.</p>
+<!--demo both-->
+<details class="he-disclosure" open>
+  <summary><span>Primeiros passos <span class="he-sec__n">3 de 5</span></span>{i:chevron_down}</summary>
+  <div>
+    <div class="he-progress__label"><span>Mais da metade</span><small>3 de 5 feitos</small></div>
+    <span class="he-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="Primeiros passos feitos"><i style="--p:.6"></i></span>
+    <ul class="he-checks" style="margin-top:10px">
+      <li class="he-check">Criar o estúdio</li>
+      <li class="he-check">Escolher o tom de voz</li>
+      <li class="he-check">Convidar a equipe</li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Conectar uma conta de publicação</span><a class="he-btn he-btn--sm" href="#passos">Conectar</a></li>
+      <li class="he-check" data-state="wait"><span class="he-grow">Fazer o primeiro pedido à IA</span><button type="button" class="he-btn he-btn--ai he-btn--sm" data-doc="ask"><span class="he-orb he-orb--sm" aria-hidden="true"></span>Pedir à IA</button></li>
+    </ul>
+  </div>
+</details>
+<!--/demo-->
+<p>Variações: <code>he-progress--ai</code> usa o gradiente da IA e <code>he-progress--sm</code> tem 4 px. Com número, use <code>role="progressbar"</code> e <code>aria-valuenow</code>.</p>
 <h3>Lista de linhas</h3>
 <!--demo both-->
 <ul class="he-list">

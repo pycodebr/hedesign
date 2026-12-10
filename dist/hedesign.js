@@ -1,4 +1,4 @@
-/*! hedesign 1.0.2 · MIT · https://github.com/pycodebr/hedesign */
+/*! hedesign 1.1.0 · MIT · https://github.com/pycodebr/hedesign */
 /* hedesign.js
    Comportamentos do design system hedesign. API pública em window.HE; referência em docs/api-js.md.
    Um arquivo só, sem dependências e sem build. Não faz chamadas de rede: o que depende do servidor
@@ -9,8 +9,8 @@
 
   var doc = document, html = doc.documentElement;
   /* O build troca as duas marcas abaixo: a versão do pacote e o conteúdo do sprite de ícones. */
-  var HE = window.HE = { version: "1.0.2" };
-  var SPRITE = "<svg id=\"he-sprite\" class=\"he-sprite\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"he-grad-ai\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6b3fa8\"/><stop offset=\".55\" stop-color=\"#3d5fd9\"/><stop offset=\"1\" stop-color=\"#0075de\"/></linearGradient></defs>\n<symbol id=\"he-i-check\" viewBox=\"0 0 24 24\"><path d=\"m5 12 4.5 4.5L19 7\"/></symbol>\n<symbol id=\"he-i-x\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\"/></symbol>\n<symbol id=\"he-i-search\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></symbol>\n<symbol id=\"he-i-upload\" viewBox=\"0 0 24 24\"><path d=\"M12 16V4M7 9l5-5 5 5\"/><path d=\"M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/></symbol>\n<symbol id=\"he-i-download\" viewBox=\"0 0 24 24\"><path d=\"M12 4v12M7 11l5 5 5-5\"/><path d=\"M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/></symbol>\n<symbol id=\"he-i-play\" viewBox=\"0 0 24 24\"><path d=\"M7 4v16l13-8Z\"/></symbol>\n<symbol id=\"he-i-pause\" viewBox=\"0 0 24 24\"><path d=\"M8 5v14M16 5v14\"/></symbol>\n<symbol id=\"he-i-copy\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></symbol>\n<symbol id=\"he-i-trash\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/></symbol>\n<symbol id=\"he-i-edit\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></symbol>\n<symbol id=\"he-i-arrow_left\" viewBox=\"0 0 24 24\"><path d=\"M19 12H5M11 18l-6-6 6-6\"/></symbol>\n<symbol id=\"he-i-chevron_right\" viewBox=\"0 0 24 24\"><path d=\"m9 6 6 6-6 6\"/></symbol>\n<symbol id=\"he-i-external\" viewBox=\"0 0 24 24\"><path d=\"M14 4h6v6M20 4l-9 9\"/><path d=\"M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5\"/></symbol>\n<symbol id=\"he-i-refresh\" viewBox=\"0 0 24 24\"><path d=\"M20 11a8 8 0 0 0-14.8-4.2L4 8M4 4v4h4M4 13a8 8 0 0 0 14.8 4.2L20 16M20 20v-4h-4\"/></symbol>\n<symbol id=\"he-i-calendar\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></symbol>\n<symbol id=\"he-i-info\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/></symbol>\n<symbol id=\"he-i-chart\" viewBox=\"0 0 24 24\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></symbol>\n<symbol id=\"he-i-star\" viewBox=\"0 0 24 24\"><path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z\"/></symbol>\n<symbol id=\"he-i-alert\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20Z\"/><path d=\"M12 10v4M12 17h.01\"/></symbol>\n<symbol id=\"he-i-trend\" viewBox=\"0 0 24 24\"><path d=\"m3 17 6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/></symbol>\n<symbol id=\"he-i-filter\" viewBox=\"0 0 24 24\"><path d=\"M3 5h18l-7 8v6l-4 2v-8Z\"/></symbol>\n<symbol id=\"he-i-sparkles\" viewBox=\"0 0 24 24\"><path d=\"M10 3.5 11.6 8a2 2 0 0 0 1.2 1.2l4.5 1.6-4.5 1.6a2 2 0 0 0-1.2 1.2L10 18.1l-1.6-4.5a2 2 0 0 0-1.2-1.2L2.7 10.8l4.5-1.6A2 2 0 0 0 8.4 8Z\"/><path d=\"M19 3v4M17 5h4M18 16v3M16.5 17.5h3\"/></symbol>\n<symbol id=\"he-i-eye\" viewBox=\"0 0 24 24\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></symbol>\n<symbol id=\"he-i-grip\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"6\" r=\"1\"/><circle cx=\"15\" cy=\"6\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"18\" r=\"1\"/><circle cx=\"15\" cy=\"18\" r=\"1\"/></symbol>\n<symbol id=\"he-i-arrow_up\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></symbol>\n<symbol id=\"he-i-arrow_down\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"/></symbol>\n<symbol id=\"he-i-undo\" viewBox=\"0 0 24 24\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></symbol>\n<symbol id=\"he-i-redo\" viewBox=\"0 0 24 24\"><path d=\"m15 14 5-5-5-5\"/><path d=\"M20 9H9.5a5.5 5.5 0 0 0 0 11H13\"/></symbol>\n<symbol id=\"he-i-smartphone\" viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/></symbol>\n<symbol id=\"he-i-type\" viewBox=\"0 0 24 24\"><path d=\"M4 7V5h16v2M9 19h6M12 5v14\"/></symbol>\n<symbol id=\"he-i-image\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-5-5L5 21\"/></symbol>\n<symbol id=\"he-i-link\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/></symbol>\n<symbol id=\"he-i-history\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></symbol>\n<symbol id=\"he-i-quote\" viewBox=\"0 0 24 24\"><path d=\"M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6\"/></symbol>\n<symbol id=\"he-i-gear\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z\"/></symbol>\n<symbol id=\"he-i-plus\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"/></symbol>\n<symbol id=\"he-i-clock\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></symbol>\n<symbol id=\"he-i-list\" viewBox=\"0 0 24 24\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"3.5\" cy=\"6\" r=\"1\"/><circle cx=\"3.5\" cy=\"12\" r=\"1\"/><circle cx=\"3.5\" cy=\"18\" r=\"1\"/></symbol>\n<symbol id=\"he-i-bolt\" viewBox=\"0 0 24 24\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7Z\"/></symbol>\n<symbol id=\"he-i-user\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4.2-6 8-6s7 2 8 6\"/></symbol>\n<symbol id=\"he-i-minus\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></symbol>\n<symbol id=\"he-i-file\" viewBox=\"0 0 24 24\"><path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/></symbol>\n<symbol id=\"he-i-paperclip\" viewBox=\"0 0 24 24\"><path d=\"m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7\"/></symbol>\n<symbol id=\"he-i-send\" viewBox=\"0 0 24 24\"><path d=\"M21 3 10 14\"/><path d=\"m21 3-7 18-4-7-7-4Z\"/></symbol>\n<symbol id=\"he-i-tag\" viewBox=\"0 0 24 24\"><path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z\"/><circle cx=\"8\" cy=\"8\" r=\"1.4\"/></symbol>\n<symbol id=\"he-i-sun\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/></symbol>\n<symbol id=\"he-i-moon\" viewBox=\"0 0 24 24\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z\"/></symbol>\n<symbol id=\"he-i-bulb\" viewBox=\"0 0 24 24\"><path d=\"M9.5 18h5M10.5 21h3\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1.1 2.2h5c.1-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z\"/></symbol>\n<symbol id=\"he-i-board\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"10\" rx=\"1.5\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"13\" rx=\"1.5\"/></symbol>\n<symbol id=\"he-i-grid\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/></symbol>\n<symbol id=\"he-i-library\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"8\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><path d=\"m14.2 6.6 3.6-1 3.8 13.8-3.6 1Z\"/></symbol>\n<symbol id=\"he-i-heart\" viewBox=\"0 0 24 24\"><path d=\"M12 20.5S4.6 16 2.9 11.3C1.7 8 3.6 4.5 7.1 4.5c1.9 0 3.5 1 4.9 2.8 1.4-1.8 3-2.8 4.9-2.8 3.5 0 5.4 3.5 4.2 6.8C19.4 16 12 20.5 12 20.5Z\"/></symbol>\n<symbol id=\"he-i-comment\" viewBox=\"0 0 24 24\"><path d=\"M20.5 12a8.5 8.5 0 0 1-12.7 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12Z\"/></symbol>\n<symbol id=\"he-i-share\" viewBox=\"0 0 24 24\"><path d=\"M21.5 3 2.5 10.5l7 3 3 7Z\"/><path d=\"M21.5 3 9.5 13.5\"/></symbol>\n<symbol id=\"he-i-bookmark\" viewBox=\"0 0 24 24\"><path d=\"M6 3.5h12v17l-6-4.5-6 4.5Z\"/></symbol>\n<symbol id=\"he-i-more\" viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"12\" r=\"1.1\"/><circle cx=\"12\" cy=\"12\" r=\"1.1\"/><circle cx=\"19\" cy=\"12\" r=\"1.1\"/></symbol>\n<symbol id=\"he-i-chevron_left\" viewBox=\"0 0 24 24\"><path d=\"m15 6-6 6 6 6\"/></symbol>\n<symbol id=\"he-i-chevron_down\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"/></symbol>\n<symbol id=\"he-i-chevron_up\" viewBox=\"0 0 24 24\"><path d=\"m6 15 6-6 6 6\"/></symbol>\n<symbol id=\"he-i-arrow_right\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></symbol>\n<symbol id=\"he-i-volume\" viewBox=\"0 0 24 24\"><path d=\"M4 9.5v5h3.5L12 18V6L7.5 9.5Z\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></symbol>\n<symbol id=\"he-i-mute\" viewBox=\"0 0 24 24\"><path d=\"M4 9.5v5h3.5L12 18V6L7.5 9.5Z\"/><path d=\"m16 9.5 5 5M21 9.5l-5 5\"/></symbol>\n<symbol id=\"he-i-note\" viewBox=\"0 0 24 24\"><path d=\"M5 4h14v10l-6 6H5Z\"/><path d=\"M19 14h-6v6M8.5 9h7M8.5 12.5h3.5\"/></symbol>\n<symbol id=\"he-i-video\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"m16 10.5 5-3v9l-5-3\"/></symbol>\n<symbol id=\"he-i-reel\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4.5\"/><path d=\"M3 8.5h18M8 3l2.5 5.5M14 3l2.5 5.5\"/><path d=\"M10.5 12v5l4.5-2.5Z\"/></symbol>\n<symbol id=\"he-i-carousel\" viewBox=\"0 0 24 24\"><rect x=\"6.5\" y=\"4\" width=\"11\" height=\"16\" rx=\"2\"/><path d=\"M3 7v10M21 7v10\"/></symbol>\n<symbol id=\"he-i-story\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3.6 3\"/><path d=\"M12 8.5v7M8.5 12h7\"/></symbol>\n<symbol id=\"he-i-pin\" viewBox=\"0 0 24 24\"><path d=\"M9 3h6l-1 6 3.5 3.5V14h-11v-1.5L10 9Z\"/><path d=\"M12 14v7\"/></symbol>\n<symbol id=\"he-i-lock\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></symbol>\n<symbol id=\"he-i-unlock\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 7.6-1.7\"/></symbol>\n<symbol id=\"he-i-keyboard\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9\"/></symbol>\n<symbol id=\"he-i-mic\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/></symbol>\n<symbol id=\"he-i-compass\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></symbol>\n<symbol id=\"he-i-inbox\" viewBox=\"0 0 24 24\"><path d=\"M3 13.5 5.5 5h13L21 13.5V19H3Z\"/><path d=\"M3 13.5h5.5a3.5 3.5 0 0 0 7 0H21\"/></symbol>\n<symbol id=\"he-i-archive\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1.5\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/></symbol>\n<symbol id=\"he-i-wand\" viewBox=\"0 0 24 24\"><path d=\"m4 20 10.5-10.5\"/><path d=\"M14.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9ZM19 12.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z\"/></symbol>\n<symbol id=\"he-i-swap\" viewBox=\"0 0 24 24\"><path d=\"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"/></symbol>\n<symbol id=\"he-i-music\" viewBox=\"0 0 24 24\"><path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/></symbol>\n<symbol id=\"he-i-help\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01\"/></symbol>\n<symbol id=\"he-i-camera\" viewBox=\"0 0 24 24\"><path d=\"M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></symbol>\n<symbol id=\"he-i-target\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></symbol>\n<symbol id=\"he-i-folder\" viewBox=\"0 0 24 24\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z\"/></symbol>\n</svg>";
+  var HE = window.HE = { version: "1.1.0" };
+  var SPRITE = "<svg id=\"he-sprite\" class=\"he-sprite\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"he-grad-ai\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6b3fa8\"/><stop offset=\".55\" stop-color=\"#3d5fd9\"/><stop offset=\"1\" stop-color=\"#0075de\"/></linearGradient></defs>\n<symbol id=\"he-i-check\" viewBox=\"0 0 24 24\"><path d=\"m5 12 4.5 4.5L19 7\"/></symbol>\n<symbol id=\"he-i-x\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\"/></symbol>\n<symbol id=\"he-i-search\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></symbol>\n<symbol id=\"he-i-upload\" viewBox=\"0 0 24 24\"><path d=\"M12 16V4M7 9l5-5 5 5\"/><path d=\"M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/></symbol>\n<symbol id=\"he-i-download\" viewBox=\"0 0 24 24\"><path d=\"M12 4v12M7 11l5 5 5-5\"/><path d=\"M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/></symbol>\n<symbol id=\"he-i-play\" viewBox=\"0 0 24 24\"><path d=\"M7 4v16l13-8Z\"/></symbol>\n<symbol id=\"he-i-pause\" viewBox=\"0 0 24 24\"><path d=\"M8 5v14M16 5v14\"/></symbol>\n<symbol id=\"he-i-copy\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></symbol>\n<symbol id=\"he-i-trash\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/></symbol>\n<symbol id=\"he-i-edit\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></symbol>\n<symbol id=\"he-i-arrow_left\" viewBox=\"0 0 24 24\"><path d=\"M19 12H5M11 18l-6-6 6-6\"/></symbol>\n<symbol id=\"he-i-chevron_right\" viewBox=\"0 0 24 24\"><path d=\"m9 6 6 6-6 6\"/></symbol>\n<symbol id=\"he-i-external\" viewBox=\"0 0 24 24\"><path d=\"M14 4h6v6M20 4l-9 9\"/><path d=\"M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5\"/></symbol>\n<symbol id=\"he-i-refresh\" viewBox=\"0 0 24 24\"><path d=\"M20 11a8 8 0 0 0-14.8-4.2L4 8M4 4v4h4M4 13a8 8 0 0 0 14.8 4.2L20 16M20 20v-4h-4\"/></symbol>\n<symbol id=\"he-i-calendar\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></symbol>\n<symbol id=\"he-i-info\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/></symbol>\n<symbol id=\"he-i-chart\" viewBox=\"0 0 24 24\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></symbol>\n<symbol id=\"he-i-star\" viewBox=\"0 0 24 24\"><path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z\"/></symbol>\n<symbol id=\"he-i-alert\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20Z\"/><path d=\"M12 10v4M12 17h.01\"/></symbol>\n<symbol id=\"he-i-trend\" viewBox=\"0 0 24 24\"><path d=\"m3 17 6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/></symbol>\n<symbol id=\"he-i-filter\" viewBox=\"0 0 24 24\"><path d=\"M3 5h18l-7 8v6l-4 2v-8Z\"/></symbol>\n<symbol id=\"he-i-sparkles\" viewBox=\"0 0 24 24\"><path d=\"M10 3.5 11.6 8a2 2 0 0 0 1.2 1.2l4.5 1.6-4.5 1.6a2 2 0 0 0-1.2 1.2L10 18.1l-1.6-4.5a2 2 0 0 0-1.2-1.2L2.7 10.8l4.5-1.6A2 2 0 0 0 8.4 8Z\"/><path d=\"M19 3v4M17 5h4M18 16v3M16.5 17.5h3\"/></symbol>\n<symbol id=\"he-i-eye\" viewBox=\"0 0 24 24\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></symbol>\n<symbol id=\"he-i-grip\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"6\" r=\"1\"/><circle cx=\"15\" cy=\"6\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"18\" r=\"1\"/><circle cx=\"15\" cy=\"18\" r=\"1\"/></symbol>\n<symbol id=\"he-i-arrow_up\" viewBox=\"0 0 24 24\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></symbol>\n<symbol id=\"he-i-arrow_down\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M19 12l-7 7-7-7\"/></symbol>\n<symbol id=\"he-i-undo\" viewBox=\"0 0 24 24\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></symbol>\n<symbol id=\"he-i-redo\" viewBox=\"0 0 24 24\"><path d=\"m15 14 5-5-5-5\"/><path d=\"M20 9H9.5a5.5 5.5 0 0 0 0 11H13\"/></symbol>\n<symbol id=\"he-i-smartphone\" viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/></symbol>\n<symbol id=\"he-i-type\" viewBox=\"0 0 24 24\"><path d=\"M4 7V5h16v2M9 19h6M12 5v14\"/></symbol>\n<symbol id=\"he-i-image\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-5-5L5 21\"/></symbol>\n<symbol id=\"he-i-link\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/></symbol>\n<symbol id=\"he-i-history\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></symbol>\n<symbol id=\"he-i-quote\" viewBox=\"0 0 24 24\"><path d=\"M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6\"/></symbol>\n<symbol id=\"he-i-gear\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z\"/></symbol>\n<symbol id=\"he-i-plus\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"/></symbol>\n<symbol id=\"he-i-clock\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></symbol>\n<symbol id=\"he-i-list\" viewBox=\"0 0 24 24\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"3.5\" cy=\"6\" r=\"1\"/><circle cx=\"3.5\" cy=\"12\" r=\"1\"/><circle cx=\"3.5\" cy=\"18\" r=\"1\"/></symbol>\n<symbol id=\"he-i-bolt\" viewBox=\"0 0 24 24\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7Z\"/></symbol>\n<symbol id=\"he-i-user\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4.2-6 8-6s7 2 8 6\"/></symbol>\n<symbol id=\"he-i-minus\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></symbol>\n<symbol id=\"he-i-file\" viewBox=\"0 0 24 24\"><path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/></symbol>\n<symbol id=\"he-i-paperclip\" viewBox=\"0 0 24 24\"><path d=\"m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7\"/></symbol>\n<symbol id=\"he-i-send\" viewBox=\"0 0 24 24\"><path d=\"M21 3 10 14\"/><path d=\"m21 3-7 18-4-7-7-4Z\"/></symbol>\n<symbol id=\"he-i-tag\" viewBox=\"0 0 24 24\"><path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z\"/><circle cx=\"8\" cy=\"8\" r=\"1.4\"/></symbol>\n<symbol id=\"he-i-sun\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/></symbol>\n<symbol id=\"he-i-moon\" viewBox=\"0 0 24 24\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z\"/></symbol>\n<symbol id=\"he-i-bulb\" viewBox=\"0 0 24 24\"><path d=\"M9.5 18h5M10.5 21h3\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1.1 2.2h5c.1-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3Z\"/></symbol>\n<symbol id=\"he-i-board\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"10\" rx=\"1.5\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"13\" rx=\"1.5\"/></symbol>\n<symbol id=\"he-i-grid\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/></symbol>\n<symbol id=\"he-i-library\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"8\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><path d=\"m14.2 6.6 3.6-1 3.8 13.8-3.6 1Z\"/></symbol>\n<symbol id=\"he-i-heart\" viewBox=\"0 0 24 24\"><path d=\"M12 20.5S4.6 16 2.9 11.3C1.7 8 3.6 4.5 7.1 4.5c1.9 0 3.5 1 4.9 2.8 1.4-1.8 3-2.8 4.9-2.8 3.5 0 5.4 3.5 4.2 6.8C19.4 16 12 20.5 12 20.5Z\"/></symbol>\n<symbol id=\"he-i-comment\" viewBox=\"0 0 24 24\"><path d=\"M20.5 12a8.5 8.5 0 0 1-12.7 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12Z\"/></symbol>\n<symbol id=\"he-i-share\" viewBox=\"0 0 24 24\"><path d=\"M21.5 3 2.5 10.5l7 3 3 7Z\"/><path d=\"M21.5 3 9.5 13.5\"/></symbol>\n<symbol id=\"he-i-bookmark\" viewBox=\"0 0 24 24\"><path d=\"M6 3.5h12v17l-6-4.5-6 4.5Z\"/></symbol>\n<symbol id=\"he-i-more\" viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"12\" r=\"1.1\"/><circle cx=\"12\" cy=\"12\" r=\"1.1\"/><circle cx=\"19\" cy=\"12\" r=\"1.1\"/></symbol>\n<symbol id=\"he-i-chevron_left\" viewBox=\"0 0 24 24\"><path d=\"m15 6-6 6 6 6\"/></symbol>\n<symbol id=\"he-i-chevron_down\" viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"/></symbol>\n<symbol id=\"he-i-chevron_up\" viewBox=\"0 0 24 24\"><path d=\"m6 15 6-6 6 6\"/></symbol>\n<symbol id=\"he-i-arrow_right\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></symbol>\n<symbol id=\"he-i-volume\" viewBox=\"0 0 24 24\"><path d=\"M4 9.5v5h3.5L12 18V6L7.5 9.5Z\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></symbol>\n<symbol id=\"he-i-mute\" viewBox=\"0 0 24 24\"><path d=\"M4 9.5v5h3.5L12 18V6L7.5 9.5Z\"/><path d=\"m16 9.5 5 5M21 9.5l-5 5\"/></symbol>\n<symbol id=\"he-i-note\" viewBox=\"0 0 24 24\"><path d=\"M5 4h14v10l-6 6H5Z\"/><path d=\"M19 14h-6v6M8.5 9h7M8.5 12.5h3.5\"/></symbol>\n<symbol id=\"he-i-video\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"m16 10.5 5-3v9l-5-3\"/></symbol>\n<symbol id=\"he-i-reel\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4.5\"/><path d=\"M3 8.5h18M8 3l2.5 5.5M14 3l2.5 5.5\"/><path d=\"M10.5 12v5l4.5-2.5Z\"/></symbol>\n<symbol id=\"he-i-carousel\" viewBox=\"0 0 24 24\"><rect x=\"6.5\" y=\"4\" width=\"11\" height=\"16\" rx=\"2\"/><path d=\"M3 7v10M21 7v10\"/></symbol>\n<symbol id=\"he-i-story\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3.6 3\"/><path d=\"M12 8.5v7M8.5 12h7\"/></symbol>\n<symbol id=\"he-i-pin\" viewBox=\"0 0 24 24\"><path d=\"M9 3h6l-1 6 3.5 3.5V14h-11v-1.5L10 9Z\"/><path d=\"M12 14v7\"/></symbol>\n<symbol id=\"he-i-lock\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></symbol>\n<symbol id=\"he-i-unlock\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 7.6-1.7\"/></symbol>\n<symbol id=\"he-i-keyboard\" viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9\"/></symbol>\n<symbol id=\"he-i-mic\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/></symbol>\n<symbol id=\"he-i-compass\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></symbol>\n<symbol id=\"he-i-inbox\" viewBox=\"0 0 24 24\"><path d=\"M3 13.5 5.5 5h13L21 13.5V19H3Z\"/><path d=\"M3 13.5h5.5a3.5 3.5 0 0 0 7 0H21\"/></symbol>\n<symbol id=\"he-i-archive\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1.5\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/></symbol>\n<symbol id=\"he-i-wand\" viewBox=\"0 0 24 24\"><path d=\"m4 20 10.5-10.5\"/><path d=\"M14.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9ZM19 12.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z\"/></symbol>\n<symbol id=\"he-i-swap\" viewBox=\"0 0 24 24\"><path d=\"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"/></symbol>\n<symbol id=\"he-i-music\" viewBox=\"0 0 24 24\"><path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/></symbol>\n<symbol id=\"he-i-help\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01\"/></symbol>\n<symbol id=\"he-i-camera\" viewBox=\"0 0 24 24\"><path d=\"M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></symbol>\n<symbol id=\"he-i-target\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></symbol>\n<symbol id=\"he-i-folder\" viewBox=\"0 0 24 24\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z\"/></symbol>\n<symbol id=\"he-i-bell\" viewBox=\"0 0 24 24\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15Z\"/><path d=\"M10 20.5a2.2 2.2 0 0 0 4 0\"/></symbol>\n<symbol id=\"he-i-wifi_off\" viewBox=\"0 0 24 24\"><path d=\"m3 3 18 18\"/><path d=\"M8.6 16.2a5 5 0 0 1 6.1-.6M5.2 12.7a10 10 0 0 1 4-2.4M12.5 8a14 14 0 0 1 9 3.6M2.5 9.4A14 14 0 0 1 6.3 7M12 19.5h.01\"/></symbol>\n<symbol id=\"he-i-columns\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16M15 4v16\"/></symbol>\n<symbol id=\"he-i-move\" viewBox=\"0 0 24 24\"><path d=\"M12 3v18M3 12h18\"/><path d=\"m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3\"/></symbol>\n<symbol id=\"he-i-stop\" viewBox=\"0 0 24 24\"><rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2\"/></symbol>\n</svg>";
 
   /* Local usado nas datas por extenso (padrão pt-BR). */
   HE.locale = "";
@@ -64,6 +64,45 @@
     jobFailed: "Não concluiu",
     jobCanceled: "Cancelado",
     jobDone: "Pronto",
+    jobStage: "Etapa {i} de {n}",
+    jobEstimate: "Costuma levar de {min} a {max} minutos",
+    jobProgress: "{n}% concluído",
+    jobStop: "Parar",
+    jobStopping: "Parando",
+    jobStopNamed: "Parar: {title}",
+    jobOpen: "Abrir",
+    jobOpenNamed: "Abrir: {title}",
+    jobRetryNamed: "Tentar de novo: {title}",
+    jobChanged: "O que mudou",
+
+    regionLoading: "Carregando",
+    regionErrorTitle: "Não deu para carregar.",
+    regionUpdated: "Atualizado {when}",
+    regionRefresh: "Atualizar",
+    netOffline: "Você está sem conexão. O que mudar agora pode não ser salvo.",
+    netOnline: "A conexão voltou.",
+    newItemsOne: "1 novo",
+    newItemsMany: "{n} novos",
+    newItemsSay: "{label} no topo da lista.",
+
+    noticesTitle: "Avisos",
+    noticesAction: "Precisa de você",
+    noticesDone: "Ficou pronto",
+    noticesProblem: "Problema",
+    noticesInfo: "Informativo",
+    noticesEmptyTitle: "Nenhum aviso por enquanto",
+    noticesEmptyText: "O que precisar de você ou ficar pronto aparece aqui.",
+    noticesReadAll: "Marcar todos como lidos",
+    noticesMarkRead: "Marcar como lido",
+    noticesUnread: "Não lido",
+    noticesBell: "Avisos",
+    noticesBellOne: "Avisos, 1 não lido",
+    noticesBellMany: "Avisos, {n} não lidos",
+    noticesNew: "Aviso novo: {title}",
+    orgEmpty: "Nenhuma organização com esse nome.",
+    colsTitle: "Colunas",
+    colsLabel: "Mostrar e esconder colunas",
+    colsReset: "Mostrar todas as colunas",
 
     newTitle: "Criar",
 
@@ -151,6 +190,12 @@
     dndFailed: "Não deu para mover.",
     dndMoved: "Movido, posição {n}.",
     dndMovedTo: "Movido para {zone}, posição {n}.",
+    dndMoveTo: "Mover para",
+    dndMoveItem: "Mover {name} para",
+    dndUp: "Subir",
+    dndDown: "Descer",
+    dndBefore: "Mover para antes",
+    dndAfter: "Mover para depois",
 
     dateNow: "agora",
     dateMinutesAgo: "há {n} min",
@@ -210,7 +255,8 @@
     return ev;
   }
   function media(query) { return !!(window.matchMedia && window.matchMedia(query).matches); }
-  function reduced() { return media("(prefers-reduced-motion: reduce)"); }
+  /* Movimento reduzido pelo sistema ou pela preferência do produto (html[data-he-motion="reduce"], HE.motion). */
+  function reduced() { return html.getAttribute("data-he-motion") === "reduce" || media("(prefers-reduced-motion: reduce)"); }
   function isMobile() { return media("(max-width: 760px)"); }
   function isTyping(target) {
     var node = target || doc.activeElement;
@@ -407,6 +453,34 @@
     else if (darkQuery.addListener) darkQuery.addListener(onSystemTheme);
   }
 
+  /* ===== Movimento: preferência do produto, somada à do sistema =====
+     html[data-he-motion="reduce"] tem o mesmo efeito de prefers-reduced-motion no CSS e no JS. */
+  var MOTION_KEY = "he.motion";
+  function motionPref() {
+    var v = null;
+    try { v = localStorage.getItem(MOTION_KEY); } catch (e) {}
+    if (v === "reduce" || v === "auto") return v;
+    return html.getAttribute("data-he-motion") === "reduce" ? "reduce" : "auto";
+  }
+  function emitMotion() { emit(doc, "he:motion", { motion: HE.motion.get(), pref: motionPref() }); }
+  HE.motion = {
+    /* Movimento em uso: "reduce" (pelo produto ou pelo sistema) ou "full". */
+    get: function () { return reduced() ? "reduce" : "full"; },
+    /* Preferência do produto: "reduce" ou "auto" (segue o sistema). */
+    pref: motionPref,
+    set: function (value) {
+      var pref = value === "reduce" ? "reduce" : "auto";
+      try { localStorage.setItem(MOTION_KEY, pref); } catch (e) {}
+      if (pref === "reduce") html.setAttribute("data-he-motion", "reduce"); else html.removeAttribute("data-he-motion");
+      emitMotion();
+    }
+  };
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (motionQuery) {
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", emitMotion);
+    else if (motionQuery.addListener) motionQuery.addListener(emitMotion);
+  }
+
   /* ===== Pilha de camadas: Esc, foco preso, rolagem travada ===== */
   var stack = [];
   function lockScroll(on) {
@@ -431,6 +505,13 @@
   function topOverlay() { return stack[stack.length - 1] || null; }
   HE.overlayOpen = function () { return stack.length > 0; };
   doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !e.defaultPrevented && orgOpen) {
+      e.preventDefault();
+      var openOrg = orgOpen;
+      openOrg.close();
+      focusQuiet($(".he-org__btn", openOrg.el));
+      return;
+    }
     if (e.key === "Escape" && !e.defaultPrevented && menu.el) {
       e.preventDefault();
       closeMenu(true);
@@ -909,12 +990,24 @@
     });
   }
   var JOB_STEP = { queued: "jobQueued", running: "jobRunning", waiting: "jobWaiting", approval: "jobApproval", failed: "jobFailed", canceled: "jobCanceled", done: "jobDone" };
+  /* Memória por pedido (id): o percentual mais alto já mostrado, para a barra nunca andar para trás, e quem está parando. */
+  var jobPeaks = {}, jobStops = {};
+  function jobEstimate(e) {
+    if (!e) return "";
+    if (typeof e === "string") return e;
+    if (e.min != null && e.max != null) return t("jobEstimate", { min: e.min, max: e.max });
+    return "";
+  }
   function jobHtml(j) {
     j = j || {};
     var status = JOB_STEP[j.status] ? j.status : "running";
     var ended = status === "failed" || status === "canceled" || status === "done";
+    var key = j.id != null ? String(j.id) : null;
+    if (key && ended) { delete jobPeaks[key]; delete jobStops[key]; }
+    var stopping = !ended && (j.stopping === true || !!(key && jobStops[key]));
     var orbState = status === "waiting" || status === "approval" ? "waiting" : ended ? "idle" : "working";
-    var title = esc(j.title || t("jobUntitled"));
+    var name = j.title || t("jobUntitled");
+    var title = esc(name);
     if (j.href) title = '<a href="' + esc(j.href) + '">' + title + "</a>";
     var stepIcon;
     if (status === "failed") stepIcon = icon("alert", "he-i--sm");
@@ -922,13 +1015,77 @@
     else if (status === "done") stepIcon = icon("check", "he-i--sm");
     else if (status === "approval") stepIcon = icon("lock", "he-i--sm");
     else stepIcon = '<span class="he-dots3" aria-hidden="true"><i></i><i></i><i></i></span>';
-    return '<li class="he-job" data-status="' + status + '"' + (j.id != null ? ' data-job="' + esc(j.id) + '"' : "") +
-      (j.tone ? ' data-tone="' + esc(j.tone) + '"' : "") + ">" +
+    var stage = !ended && +j.stage > 0 && +j.stages > 0 ? '<span class="he-job__stage">' + esc(t("jobStage", { i: +j.stage, n: +j.stages })) + "</span>" : "";
+    var step = stopping ? t("jobStopping") : (j.step || t(JOB_STEP[status]));
+    var out = '<li class="he-job" data-status="' + status + '"' + (key != null ? ' data-job="' + esc(key) + '"' : "") +
+      (j.tone ? ' data-tone="' + esc(j.tone) + '"' : "") + (stopping ? ' data-stopping aria-busy="true"' : "") + ">" +
       '<span class="he-orb he-orb--sm" data-state="' + orbState + '" aria-hidden="true"></span>' +
       '<div class="he-job__title">' + title + "</div>" +
-      '<div class="he-job__step">' + stepIcon + "<span>" + esc(j.step || t(JOB_STEP[status])) + "</span></div>" +
-      (j.meta ? '<div class="he-job__meta">' + esc(j.meta) + "</div>" : "") + "</li>";
+      '<div class="he-job__step">' + stepIcon + stage + "<span>" + esc(step) + "</span></div>";
+    var eta = ended ? "" : jobEstimate(j.estimate);
+    if (eta) out += '<div class="he-job__eta">' + icon("clock") + "<span>" + esc(eta) + "</span></div>";
+    if (!ended && j.percent != null && j.percent !== "" && isFinite(+j.percent)) {
+      var p = clamp(+j.percent, 0, 100);
+      if (key) { p = Math.max(p, jobPeaks[key] || 0); jobPeaks[key] = p; }
+      p = Math.round(p);
+      out += '<div class="he-job__bar he-progress he-progress--ai" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p +
+        '" aria-label="' + esc(t("jobProgress", { n: p })) + '"><i style="--p:' + (p / 100) + '"></i></div>';
+    }
+    if (j.meta) out += '<div class="he-job__meta">' + esc(j.meta) + "</div>";
+    var changes = Array.isArray(j.changes) ? j.changes.filter(Boolean) : (j.changes ? [j.changes] : []);
+    var delivered = status === "done" && (j.summary || changes.length);
+    if (delivered) {
+      out += '<div class="he-job__result">' + (j.summary ? "<p>" + esc(j.summary) + "</p>" : "") +
+        (changes.length ? '<ul class="he-job__changes" aria-label="' + esc(t("jobChanged")) + '">' + changes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    }
+    if (status === "failed" && j.error) out += '<p class="he-job__why">' + esc(j.error) + "</p>";
+    var acts = "", named = { title: name };
+    if (j.canStop && !ended) {
+      acts += '<button type="button" class="he-btn he-btn--sm" data-he-job-stop' + (stopping ? ' disabled aria-disabled="true"' : "") +
+        ' aria-label="' + esc(stopping ? t("jobStopping") : t("jobStopNamed", named)) + '">' + icon("stop") + "<span>" + esc(t(stopping ? "jobStopping" : "jobStop")) + "</span></button>";
+    }
+    if (status === "failed" && (j.error || j.canRetry) && j.canRetry !== false) {
+      acts += '<button type="button" class="he-btn he-btn--sm" data-he-job-retry aria-label="' + esc(t("jobRetryNamed", named)) + '">' + icon("refresh") + "<span>" + esc(t("retry")) + "</span></button>";
+    }
+    if (delivered && (j.href || j.open)) {
+      acts += j.href
+        ? '<a class="he-btn he-btn--sm" data-he-job-open href="' + esc(j.href) + '" aria-label="' + esc(t("jobOpenNamed", named)) + '">' + icon("arrow_right") + "<span>" + esc(t("jobOpen")) + "</span></a>"
+        : '<button type="button" class="he-btn he-btn--sm" data-he-job-open aria-label="' + esc(t("jobOpenNamed", named)) + '">' + icon("arrow_right") + "<span>" + esc(t("jobOpen")) + "</span></button>";
+    }
+    if (acts) out += '<div class="he-job__actions">' + acts + "</div>";
+    return out + "</li>";
   }
+  /* Botões do item de atividade: Parar, Tentar de novo e Abrir. Eventos canceláveis no document, com {id, el}. */
+  function jobStoppingPaint(li, btn) {
+    li.setAttribute("data-stopping", "");
+    li.setAttribute("aria-busy", "true");
+    btn.disabled = true;
+    btn.setAttribute("aria-disabled", "true");
+    btn.setAttribute("aria-label", t("jobStopping"));
+    var label = $("span", btn);
+    if (label) label.textContent = t("jobStopping");
+    var step = $(".he-job__step > span:last-child", li);
+    if (step) step.textContent = t("jobStopping");
+    say(t("jobStopping"));
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-he-job-stop], [data-he-job-retry], [data-he-job-open]");
+    if (!b) return;
+    var li = b.closest(".he-job");
+    if (!li) return;
+    var detail = { id: li.getAttribute("data-job"), el: li };
+    if (b.hasAttribute("data-he-job-stop")) {
+      e.preventDefault();
+      if (b.disabled) return;
+      if (emit(doc, "he:job-stop", detail, true).defaultPrevented) return;
+      if (detail.id != null) jobStops[detail.id] = true;
+      jobStoppingPaint(li, b);
+    } else if (b.hasAttribute("data-he-job-retry")) {
+      e.preventDefault();
+      if (emit(doc, "he:job-retry", detail, true).defaultPrevented) return;
+      b.disabled = true;
+    } else if (emit(doc, "he:job-open", detail, true).defaultPrevented) e.preventDefault();
+  });
   /* HTML da lista de atividade a partir dos pedidos. Não busca nada: quem chama entrega a lista. */
   function renderActivity(jobs) {
     jobs = Array.isArray(jobs) ? jobs : [];
@@ -963,7 +1120,9 @@
       paintPresence();
       if (changed) emit(doc, "he:presence", HE.presence.get());
     },
-    renderActivity: renderActivity
+    renderActivity: renderActivity,
+    /* HTML de um item só (.he-job), para trocar um item da lista sem refazer o resto. */
+    renderJob: jobHtml
   };
 
   /* ===== Gaveta lateral e folha ===== */
@@ -2369,7 +2528,7 @@
   }
   function navTip(e) {
     if (!navState().collapsed || !e.target.closest) return;
-    var item = e.target.closest(".he-sidebar .he-side__item[data-he-tip]");
+    var item = e.target.closest(".he-sidebar .he-side__item[data-he-tip], .he-sidebar .he-org__btn[data-he-tip]");
     if (item) navTipPlace(item);
   }
   doc.addEventListener("pointerover", navTip);
@@ -2415,8 +2574,10 @@
   HE.dnd = function (root, opts) {
     root = resolveNode(root);
     if (!root) return null;
-    opts = Object.assign({ item: "[data-he-drag]", zone: "[data-he-drop]", handle: null, axis: null, delay: 240, threshold: 6, keyboard: true }, opts || {});
+    opts = Object.assign({ item: "[data-he-drag]", zone: "[data-he-drop]", handle: null, axis: null, delay: 240, threshold: 6, keyboard: true, moveMenu: false }, opts || {});
     var s = null, suppressClick = false;
+    /* Mover para: um botão em cada item abre o menu das zonas (e Subir e Descer). Alternativa de ponteiro ao arrasto. */
+    var useMenu = !!opts.moveMenu || root.hasAttribute("data-he-move-menu"), moveObserver = null;
     function itemsOf(zone) {
       return Array.prototype.filter.call(zone.querySelectorAll(opts.item), function (n) {
         return n.closest(opts.zone) === zone && !n.classList.contains("he-drag-ghost");
@@ -2667,10 +2828,80 @@
       say(name ? t("dndMovedTo", { zone: name, n: ctx.index + 1 }) : t("dndMoved", { n: ctx.index + 1 }));
       afterDrop(ctx, revert);
     }
+    function itemName(item) {
+      var n = item.getAttribute("data-he-drag-label") || item.getAttribute("aria-label");
+      if (!n) { var h = $("h1, h2, h3, h4, .he-card__title", item); n = (h || item).textContent; }
+      return String(n || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    }
+    function addMoveButtons() {
+      if (!useMenu) return;
+      $$(opts.zone, root).forEach(function (zone) {
+        itemsOf(zone).forEach(function (item) {
+          if (item.hasAttribute("data-he-nodrag") || (item._heMove && item.contains(item._heMove))) return;
+          var slot = $("[data-he-move-slot]", item);
+          var b = el("button", {
+            type: "button", class: "he-move" + (slot ? "" : " he-move--corner"), "data-he-move": true, "data-he-nodrag": true,
+            "aria-haspopup": "menu", "aria-expanded": "false", "aria-label": t("dndMoveItem", { name: itemName(item) })
+          }, icon("move"));
+          if (slot) slot.appendChild(b);
+          else {
+            if (getComputedStyle(item).position === "static") item.style.position = "relative";
+            item.appendChild(b);
+          }
+          item._heMove = b;
+        });
+      });
+    }
+    function moveTo(item, to, index) {
+      var from = item.closest(opts.zone), fromIndex = itemsOf(from).indexOf(item);
+      var home = { parent: item.parentNode, next: item.nextSibling };
+      var list = itemsOf(to).filter(function (n) { return n !== item; }), ref = list[index] || null;
+      if (ref) ref.parentNode.insertBefore(item, ref);
+      else if (list.length) list[list.length - 1].parentNode.insertBefore(item, list[list.length - 1].nextSibling);
+      else to.appendChild(item);
+      if (item._heMove) focusQuiet(item._heMove);
+      function revert() { putBack(home, item); if (item._heMove) focusQuiet(item._heMove); }
+      var ctx = {
+        item: item, from: from, to: to, index: itemsOf(to).indexOf(item), fromIndex: fromIndex,
+        before: item.nextElementSibling, after: item.previousElementSibling, revert: revert, pointer: "menu"
+      };
+      if (to === from && ctx.index === fromIndex) return;
+      var name = to.getAttribute("aria-label") || "";
+      say(to !== from && name ? t("dndMovedTo", { zone: name, n: ctx.index + 1 }) : t("dndMoved", { n: ctx.index + 1 }));
+      afterDrop(ctx, revert);
+    }
+    function onMoveClick(e) {
+      var b = e.target.closest && e.target.closest("[data-he-move]");
+      if (!b || !root.contains(b)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var item = b.closest(opts.item), zone = item && item.closest(opts.zone);
+      if (!zone) return;
+      var list = itemsOf(zone), i = list.indexOf(item), vertical = axisOf(zone) === "y", entries = [];
+      if (i > 0) entries.push({ label: t(vertical ? "dndUp" : "dndBefore"), icon: vertical ? "arrow_up" : "arrow_left", onClick: function () { moveTo(item, zone, i - 1); } });
+      if (i < list.length - 1) entries.push({ label: t(vertical ? "dndDown" : "dndAfter"), icon: vertical ? "arrow_down" : "arrow_right", onClick: function () { moveTo(item, zone, i + 1); } });
+      $$(opts.zone, root).forEach(function (z) {
+        if (z === zone || !allowed(item, zone, z)) return;
+        entries.push({ label: z.getAttribute("aria-label") || z.getAttribute("data-he-zone-label") || t("dndMoveTo"), icon: "arrow_right", tone: z.getAttribute("data-tone") || null, onClick: function () { moveTo(item, z, 0); } });
+      });
+      if (entries.length) openMenu(b, entries, { label: t("dndMoveItem", { name: itemName(item) }), title: t("dndMoveTo"), sheet: true });
+    }
     function onTouchMove(e) { if (s && s.started && e.cancelable) e.preventDefault(); }
     function onClick(e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; } }
     function onNative(e) { if (e.target.closest && e.target.closest(opts.item)) e.preventDefault(); }
     function onContext(e) { if (s) e.preventDefault(); }
+    if (useMenu) {
+      root.addEventListener("click", onMoveClick);
+      addMoveButtons();
+      if (window.MutationObserver) {
+        var moveRaf = 0;
+        moveObserver = new MutationObserver(function () {
+          if (moveRaf) return;
+          moveRaf = requestAnimationFrame(function () { moveRaf = 0; if (!s) addMoveButtons(); });
+        });
+        moveObserver.observe(root, { childList: true, subtree: true });
+      }
+    }
     root.addEventListener("pointerdown", onDown);
     root.addEventListener("dragstart", onNative);
     root.addEventListener("click", onClick, true);
@@ -2681,8 +2912,13 @@
       el: root,
       get dragging() { return !!(s && s.started); },
       cancel: function () { finish(false); },
+      /* Liga o botão Mover para nos itens que entraram depois. */
+      refresh: addMoveButtons,
       destroy: function () {
         cleanup();
+        if (moveObserver) moveObserver.disconnect();
+        root.removeEventListener("click", onMoveClick);
+        $$("[data-he-move]", root).forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
         root.removeEventListener("pointerdown", onDown);
         root.removeEventListener("dragstart", onNative);
         root.removeEventListener("click", onClick, true);
@@ -2692,6 +2928,581 @@
       }
     };
   };
+
+  /* ===== Estados de uma região: loading | ready | empty | error | stale ===== */
+  var REGION_STATES = { loading: 1, ready: 1, empty: 1, error: 1, stale: 1 };
+  var regionTimer = null;
+  function regionPart(node, cls) {
+    for (var c = node.firstElementChild; c; c = c.nextElementSibling) if (c.classList.contains(cls)) return c;
+    return null;
+  }
+  function regionAge(node) {
+    var st = regionPart(node, "he-region__stale"), iso = node.getAttribute("data-updated");
+    var age = st && $(".he-region__age", st);
+    if (age && iso) age.textContent = t("regionUpdated", { when: fmtDate(iso, "rel") });
+  }
+  function regionTick() {
+    var list = $$('.he-region[data-state="stale"]');
+    list.forEach(regionAge);
+    if (!list.length) { clearInterval(regionTimer); regionTimer = null; }
+  }
+  function regionPaint(node, opts) {
+    opts = opts || node._heRegionOpts || {};
+    var state = node.getAttribute("data-state");
+    if (!REGION_STATES[state]) { state = "ready"; node.setAttribute("data-state", state); }
+    if (state === "loading") node.setAttribute("aria-busy", "true"); else node.removeAttribute("aria-busy");
+    if (state === "loading" && !regionPart(node, "he-region__loading")) {
+      var rows = Math.max(1, parseInt(opts.rows || node.getAttribute("data-rows"), 10) || 3);
+      node.insertBefore(el("div", { class: "he-region__loading" }, '<span class="he-sr" role="status">' + esc(t("regionLoading")) + "</span>" +
+        new Array(rows + 1).join('<span class="he-skel he-skel--row" aria-hidden="true"></span>')), node.firstChild);
+    }
+    if (state === "error") {
+      var err = regionPart(node, "he-region__error");
+      if (!err) {
+        err = el("div", { class: "he-region__error he-error", role: "alert" });
+        err._heAuto = true;
+        node.insertBefore(err, node.firstChild);
+      }
+      if (err._heAuto) {
+        err.innerHTML = icon("alert") + '<div class="he-error__main"><div class="he-error__title">' + esc(opts.title || t("regionErrorTitle")) + "</div>" +
+          (opts.message ? '<div class="he-error__text">' + esc(opts.message) + "</div>" : "") +
+          '<div class="he-error__actions"><button type="button" class="he-btn he-btn--sm" data-he-region-retry>' + icon("refresh") + esc(t("retry")) + "</button></div></div>";
+      } else if (opts.message) {
+        var text = $(".he-error__text", err);
+        if (text) text.textContent = opts.message;
+      }
+    }
+    if (state === "empty" && !regionPart(node, "he-region__empty") && (opts.title || opts.message)) {
+      node.insertBefore(el("div", { class: "he-region__empty he-empty he-empty--compact" },
+        (opts.title ? '<div class="he-empty__title">' + esc(opts.title) + "</div>" : "") + (opts.message ? '<div class="he-empty__text">' + esc(opts.message) + "</div>" : "")), node.firstChild);
+    }
+    if (state === "stale") {
+      if (!regionPart(node, "he-region__stale")) {
+        var bar = el("div", { class: "he-region__stale" }, icon("clock") + '<span class="he-region__age"></span>' +
+          '<button type="button" class="he-btn he-btn--sm" data-he-region-refresh>' + icon("refresh") + esc(t("regionRefresh")) + "</button>");
+        var body = regionPart(node, "he-region__body");
+        node.insertBefore(bar, body || node.firstChild);
+      }
+      regionAge(node);
+      if (!regionTimer) regionTimer = setInterval(regionTick, 30000);
+    }
+  }
+  function isoOf(v) {
+    if (v instanceof Date) return v.toISOString();
+    if (typeof v === "number") return new Date(v).toISOString();
+    return String(v);
+  }
+  HE.region = {
+    /* HE.region.set(el, "loading"|"ready"|"empty"|"error"|"stale", {title, message, rows, updated, retry, refresh}) */
+    set: function (target, state, opts) {
+      var node = resolveNode(target);
+      if (!node) return null;
+      opts = opts || {};
+      node._heRegionOpts = opts;
+      if (opts.updated != null) node.setAttribute("data-updated", isoOf(opts.updated));
+      var prev = node.getAttribute("data-state");
+      state = REGION_STATES[state] ? state : "ready";
+      node.setAttribute("data-state", state);
+      regionPaint(node, opts);
+      if (prev !== state) emit(node, "he:region", { state: state, prev: prev, el: node });
+      return node;
+    },
+    get: function (target) { var node = resolveNode(target); return node ? node.getAttribute("data-state") || "ready" : null; }
+  };
+
+  /* ===== Conexão: faixa global de sem conexão ===== */
+  var net = { online: true, el: null, tpl: null };
+  function netBanner() {
+    if (net.el && doc.contains(net.el)) return net.el;
+    net.el = $(".he-offline");
+    if (net.el) { if (net.el.innerHTML.trim()) net.tpl = net.el.innerHTML; }
+    else { net.el = el("div", { class: "he-offline", role: "status", "aria-live": "polite" }); doc.body.appendChild(net.el); }
+    net.el.setAttribute("role", "status");
+    net.el.setAttribute("aria-live", "polite");
+    return net.el;
+  }
+  function paintNet(announce) {
+    html.classList.toggle("he-is-offline", !net.online);
+    if (!net.online) {
+      var b = netBanner();
+      b.hidden = false;
+      b.innerHTML = "";
+      setTimeout(function () { if (!net.online) b.innerHTML = net.tpl || (icon("wifi_off") + "<span>" + esc(t("netOffline")) + "</span>"); }, 30);
+    } else {
+      if (net.el) { net.el.hidden = true; net.el.innerHTML = ""; }
+      if (announce) say(t("netOnline"));
+    }
+  }
+  HE.net = {
+    get: function () { return net.online; },
+    /* HE.net.set(false) mostra a faixa; true a tira e avisa que a conexão voltou. */
+    set: function (on) {
+      on = !!on;
+      if (on === net.online) return;
+      net.online = on;
+      paintNet(true);
+      emit(doc, "he:net", { online: on });
+    }
+  };
+  window.addEventListener("online", function () { HE.net.set(true); });
+  window.addEventListener("offline", function () { HE.net.set(false); });
+
+  /* ===== Itens novos: aviso no topo da lista; a lista nunca se reordena sozinha ===== */
+  HE.newItems = function (target, opts) {
+    var list = resolveNode(target);
+    if (!list) return null;
+    if (/^(TBODY|THEAD|TR|TABLE)$/.test(list.tagName)) list = list.closest(".he-tablewrap") || list.closest("table") || list;
+    var api = list._heNew;
+    if (!api) {
+      var state = { count: 0, label: null, onShow: null };
+      var wrap = el("div", { class: "he-newitems", hidden: true });
+      var btn = el("button", { type: "button", class: "he-newitems__btn" });
+      wrap.appendChild(btn);
+      list.parentNode.insertBefore(wrap, list);
+      var label = function (n) {
+        if (typeof state.label === "function") return String(state.label(n));
+        if (state.label) return String(state.label).replace(/\{n\}/g, n);
+        return tn("newItems", n);
+      };
+      var paint = function (announce) {
+        var n = state.count;
+        wrap.hidden = n <= 0;
+        if (n <= 0) return;
+        var text = label(n);
+        btn.innerHTML = icon("arrow_up") + "<span>" + esc(text) + "</span>";
+        if (announce) say(t("newItemsSay", { label: text }));
+      };
+      btn.addEventListener("click", function () {
+        var n = state.count;
+        state.count = 0;
+        paint(false);
+        var cs = getComputedStyle(html);
+        var offset = (parseFloat(cs.getPropertyValue("--he-topbar-h")) || 0) + (parseFloat(cs.getPropertyValue("--he-top-h")) || 0) + 16;
+        var top = list.getBoundingClientRect().top;
+        if (top < offset) {
+          try { window.scrollTo({ top: Math.max(0, top + window.pageYOffset - offset), behavior: reduced() ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, top + window.pageYOffset - offset); }
+        }
+        if (!list.hasAttribute("tabindex")) list.setAttribute("tabindex", "-1");
+        focusQuiet(list);
+        if (typeof state.onShow === "function") state.onShow(n);
+        emit(list, "he:new-items", { count: n, el: list });
+      });
+      api = list._heNew = {
+        el: wrap, button: btn, list: list,
+        set: function (o) {
+          if (typeof o === "number") o = { count: o };
+          o = o || {};
+          if (o.label !== undefined) state.label = o.label;
+          if (o.onShow !== undefined) state.onShow = o.onShow;
+          var prev = state.count;
+          if (o.count != null) state.count = Math.max(0, parseInt(o.count, 10) || 0);
+          paint(state.count > prev);
+          return api;
+        },
+        get: function () { return state.count; },
+        clear: function () { state.count = 0; paint(false); return api; }
+      };
+    }
+    if (opts != null) api.set(opts);
+    return api;
+  };
+
+  /* ===== Central de avisos: sino na barra do topo e gaveta agrupada por classe ===== */
+  var NOTICE_KINDS = [
+    { kind: "action", label: "noticesAction", tone: "orange", icon: "bolt" },
+    { kind: "done", label: "noticesDone", tone: "green", icon: "check" },
+    { kind: "problem", label: "noticesProblem", tone: "danger", icon: "alert" },
+    { kind: "info", label: "noticesInfo", tone: "neutral", icon: "info" }
+  ];
+  var notices = { list: [], drawer: null, primed: false };
+  function noticeKind(k) { for (var i = 0; i < NOTICE_KINDS.length; i++) if (NOTICE_KINDS[i].kind === k) return NOTICE_KINDS[i]; return NOTICE_KINDS[3]; }
+  function noticesUnread() { return notices.list.filter(function (n) { return !n.read; }).length; }
+  function noticeHtml(n) {
+    var k = noticeKind(n.kind), iso = n.time ? isoOf(n.time) : "";
+    var title = esc(n.title);
+    title = n.href ? '<a href="' + esc(n.href) + '" data-he-notice-open>' + title + "</a>" : "<span>" + title + "</span>";
+    return '<li class="he-notice" data-notice="' + esc(n.id) + '" data-kind="' + k.kind + '" data-tone="' + k.tone + '"' + (n.read ? "" : " data-unread") + ">" +
+      '<span class="he-notice__ico" aria-hidden="true">' + icon(k.icon) + "</span>" +
+      '<div class="he-notice__title">' + (n.read ? "" : '<span class="he-notice__dot" aria-hidden="true"></span><span class="he-sr">' + esc(t("noticesUnread")) + ": </span>") + title + "</div>" +
+      (n.detail ? '<div class="he-notice__detail">' + esc(n.detail) + "</div>" : "") +
+      '<div class="he-notice__meta">' + (iso ? '<time datetime="' + esc(iso) + '">' + esc(fmtDate(iso, "rel")) + "</time>" : "") +
+      (n.read ? "" : '<button type="button" class="he-btn he-btn--ghost he-btn--sm he-notice__read" data-he-notice-read>' + esc(t("noticesMarkRead")) + "</button>") + "</div></li>";
+  }
+  function noticesHtml() {
+    var out = "";
+    NOTICE_KINDS.forEach(function (k) {
+      var list = notices.list.filter(function (n) { return n.kind === k.kind; });
+      if (!list.length) return;
+      out += '<section class="he-notices__group"><h3>' + esc(t(k.label)) + ' <span class="he-sec__n">' + list.length + "</span></h3>" +
+        '<ul class="he-notices__list">' + list.map(noticeHtml).join("") + "</ul></section>";
+    });
+    if (!out) out = '<div class="he-empty he-empty--compact"><div class="he-empty__title">' + esc(t("noticesEmptyTitle")) + '</div><div class="he-empty__text">' + esc(t("noticesEmptyText")) + "</div></div>";
+    return '<div class="he-notices">' + out + "</div>";
+  }
+  function paintNotices() {
+    var unread = noticesUnread(), c = {};
+    c[HE.notices.countKey] = unread;
+    HE.counts.set(c);
+    $$("[data-he-notices]").forEach(function (b) { b.setAttribute("aria-label", unread ? tn("noticesBell", unread) : t("noticesBell")); });
+    if (notices.drawer && notices.drawer.body) {
+      notices.drawer.body.innerHTML = noticesHtml();
+      if (notices.drawer.foot) notices.drawer.foot.hidden = unread === 0;
+    }
+    emit(doc, "he:notices", { unread: unread, list: HE.notices.get() });
+  }
+  function noticeFind(id) { for (var i = 0; i < notices.list.length; i++) if (notices.list[i].id === String(id)) return notices.list[i]; return null; }
+  HE.notices = {
+    /* Chave do contador (HE.counts) que o sino mostra. */
+    countKey: "avisos",
+    /* Lista: [{id, kind: "action"|"done"|"problem"|"info", title, detail, time, href, read}] */
+    set: function (list) {
+      var before = {};
+      notices.list.forEach(function (n) { before[n.id] = true; });
+      notices.list = (Array.isArray(list) ? list : []).filter(function (n) { return n && n.title; }).map(function (n, i) {
+        return { id: String(n.id != null ? n.id : i), kind: noticeKind(n.kind).kind, title: String(n.title), detail: n.detail || "", time: n.time || null, href: n.href || null, read: !!n.read };
+      });
+      var fresh = notices.list.filter(function (n) { return !n.read && !before[n.id]; });
+      if (notices.primed && fresh.length) say(t("noticesNew", { title: fresh[0].title }));
+      notices.primed = true;
+      paintNotices();
+    },
+    get: function () { return notices.list.map(function (n) { return Object.assign({}, n); }); },
+    unread: noticesUnread,
+    open: function (opener) {
+      if (notices.drawer) return notices.drawer;
+      opener = resolveNode(opener) || $("[data-he-notices]");
+      var d = HE.drawer.open({
+        title: t("noticesTitle"), body: noticesHtml(), returnFocus: opener || undefined,
+        foot: '<button type="button" class="he-btn he-btn--sm" data-he-notices-readall>' + icon("check") + esc(t("noticesReadAll")) + "</button>",
+        onClose: function () {
+          notices.drawer = null;
+          $$("[data-he-notices]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+        }
+      });
+      notices.drawer = d;
+      if (d.foot) d.foot.hidden = noticesUnread() === 0;
+      $$("[data-he-notices]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      return d;
+    },
+    close: function () { if (notices.drawer) notices.drawer.close("api"); },
+    /* markRead(id) marca um; sem id, marca todos. */
+    markRead: function (id) {
+      var changed = false;
+      notices.list.forEach(function (n) { if ((id == null || n.id === String(id)) && !n.read) { n.read = true; changed = true; } });
+      if (changed) paintNotices();
+    }
+  };
+  doc.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var bell = e.target.closest("[data-he-notices]");
+    if (bell) { e.preventDefault(); if (notices.drawer) HE.notices.close(); else HE.notices.open(bell); return; }
+    if (e.target.closest("[data-he-notices-readall]")) {
+      HE.notices.markRead();
+      var first = notices.drawer && focusables(notices.drawer.body)[0];
+      if (first) focusQuiet(first); else if (notices.drawer) focusQuiet(notices.drawer.el);
+      return;
+    }
+    var item = e.target.closest(".he-notice[data-notice]");
+    if (!item) return;
+    var id = item.getAttribute("data-notice");
+    if (e.target.closest("[data-he-notice-read]")) {
+      HE.notices.markRead(id);
+      var again = notices.drawer && $('.he-notice[data-notice="' + id.replace(/["\\]/g, "\\$&") + '"]', notices.drawer.body);
+      var link = again && $("a", again);
+      focusQuiet(link || again || (notices.drawer && notices.drawer.el));
+      return;
+    }
+    var open = e.target.closest("[data-he-notice-open]");
+    if (!open) return;
+    var notice = noticeFind(id);
+    HE.notices.markRead(id);
+    var ev = emit(doc, "he:notice-open", { id: id, notice: notice ? Object.assign({}, notice) : null, el: item }, true);
+    if (ev.defaultPrevented) { e.preventDefault(); HE.notices.close(); }
+  });
+
+  /* ===== Seletor de organização no topo do menu lateral ===== */
+  var orgOpen = null;
+  HE.org = function (target) {
+    var root = resolveNode(target);
+    if (!root) return null;
+    if (root._heOrg) return root._heOrg;
+    var btn = $(".he-org__btn", root), pop = $(".he-org__pop", root);
+    if (!btn || !pop) return null;
+    var search = $(".he-org__search", pop), listEl = $(".he-org__list", pop), empty = $(".he-org__empty", pop);
+    var limit = parseInt(root.getAttribute("data-he-org-search"), 10);
+    if (isNaN(limit)) limit = 6;
+    function items() { return $$(".he-org__item", pop); }
+    function visible() { return items().filter(function (n) { return !(n.closest("li") || n).hidden; }); }
+    if (!pop.id) pop.id = "he-org-" + (++drawerSeq);
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", pop.id);
+    if (!btn.hasAttribute("aria-haspopup")) btn.setAttribute("aria-haspopup", "true");
+    pop.hidden = true;
+    if (search) search.hidden = items().length <= limit;
+    if (!empty) {
+      empty = el("div", { class: "he-org__empty", role: "status", text: root.getAttribute("data-empty") || t("orgEmpty") });
+      empty.hidden = true;
+      if (listEl && listEl.parentNode) listEl.parentNode.insertBefore(empty, listEl.nextSibling); else pop.appendChild(empty);
+    }
+    function place() {
+      var r = btn.getBoundingClientRect(), w = pop.offsetWidth || 300, x, y;
+      var side = btn.closest(".he-sidebar");
+      if (side && navWide() && navState().collapsed) { x = side.getBoundingClientRect().right + 8; y = r.top; } else { x = r.left; y = r.bottom + 6; }
+      pop.style.setProperty("--x", Math.round(clamp(x, 8, Math.max(8, window.innerWidth - w - 8))) + "px");
+      pop.style.setProperty("--y", Math.round(clamp(y, 8, Math.max(8, window.innerHeight - 160))) + "px");
+    }
+    function filter(q) {
+      var f = fold(q).trim(), shown = 0;
+      items().forEach(function (n) {
+        var hit = !f || fold(n.textContent).indexOf(f) >= 0;
+        (n.closest("li") || n).hidden = !hit;
+        if (hit) shown += 1;
+      });
+      empty.hidden = shown > 0;
+    }
+    function outside(e) { if (!root.contains(e.target)) close(false); }
+    function open() {
+      if (!pop.hidden) return;
+      if (orgOpen && orgOpen !== api) orgOpen.close();
+      pop.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      place();
+      orgOpen = api;
+      var cur = $('.he-org__item[aria-current="true"]', pop);
+      var first = search && !search.hidden ? search : (cur || visible()[0]);
+      setTimeout(function () { if (!pop.hidden && first) focusQuiet(first); }, 20);
+      doc.addEventListener("pointerdown", outside, true);
+    }
+    function close(back) {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (orgOpen === api) orgOpen = null;
+      if (search && search.value) { search.value = ""; filter(""); }
+      doc.removeEventListener("pointerdown", outside, true);
+      if (back) focusQuiet(btn);
+    }
+    function select(it) {
+      items().forEach(function (n) { n.removeAttribute("aria-current"); });
+      it.setAttribute("aria-current", "true");
+      [".he-brand__mark", ".he-brand__name", ".he-brand__sub"].forEach(function (sel) {
+        var from = $(sel, it), to = $(sel, btn);
+        if (from && to) to.innerHTML = from.innerHTML;
+      });
+      var name = $(".he-brand__name", it);
+      if (name && btn.hasAttribute("data-he-tip")) btn.setAttribute("data-he-tip", name.textContent.trim());
+    }
+    btn.addEventListener("click", function (e) { e.preventDefault(); if (pop.hidden) open(); else close(true); });
+    btn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+    if (search) search.addEventListener("input", function () { filter(search.value); });
+    root.addEventListener("focusout", function (e) { if (!pop.hidden && e.relatedTarget && !root.contains(e.relatedTarget)) close(false); });
+    pop.addEventListener("keydown", function (e) {
+      var list = visible(), i = list.indexOf(doc.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); if (list.length) list[(i + 1) % list.length].focus(); }
+      else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (i <= 0 && search && !search.hidden) search.focus();
+        else if (list.length) list[(i - 1 + list.length) % list.length].focus();
+      }
+      else if (e.key === "Home" && i >= 0) { e.preventDefault(); list[0].focus(); }
+      else if (e.key === "End" && i >= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (e.key === "Enter" && doc.activeElement === search) { e.preventDefault(); if (list[0]) list[0].click(); }
+      else if (i >= 0 && search && !search.hidden && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== " ") search.focus();
+    });
+    pop.addEventListener("click", function (e) {
+      var it = e.target.closest(".he-org__item");
+      if (!it) return;
+      var name = $(".he-brand__name", it);
+      var detail = { value: it.getAttribute("data-value") || it.getAttribute("href") || "", label: (name || it).textContent.trim(), el: it };
+      if (emit(root, "he:org", detail, true).defaultPrevented) { e.preventDefault(); close(true); return; }
+      if (it.tagName === "A") { close(false); return; }
+      select(it);
+      close(true);
+    });
+    window.addEventListener("resize", function () { if (!pop.hidden) place(); });
+    doc.addEventListener("he:sidebar", function () { close(false); });
+    var api = root._heOrg = { el: root, open: open, close: function () { close(false); }, filter: filter, select: select, get isOpen() { return !pop.hidden; } };
+    return api;
+  };
+
+  /* ===== Tabela: seletor de colunas (lembrado por tabela) e rótulos para os cartões do celular ===== */
+  function openPop(anchor, node) {
+    if (menu.el) {
+      var same = menu.anchor === anchor;
+      closeMenu(same);
+      if (same) return null;
+    }
+    layers().appendChild(node);
+    var r = anchor ? anchor.getBoundingClientRect() : { left: 8, right: 8, top: 8, bottom: 8 };
+    var w = node.offsetWidth || 260, h = node.offsetHeight || 0, x = r.right - w, y = r.bottom + 6;
+    if (y + h > window.innerHeight - 8 && r.top - h - 6 >= 8) y = r.top - h - 6;
+    node.style.setProperty("--x", Math.round(clamp(x, 8, Math.max(8, window.innerWidth - w - 8))) + "px");
+    node.style.setProperty("--y", Math.round(Math.max(8, y)) + "px");
+    menu.el = node;
+    menu.anchor = anchor;
+    menu.onClose = null;
+    if (anchor) anchor.setAttribute("aria-expanded", "true");
+    node.addEventListener("keydown", function (e) { if (e.key === "Tab") closeMenu(false); });
+    return node;
+  }
+  function tableOf(target) {
+    var n = resolveNode(target);
+    if (!n) return null;
+    return n.tagName === "TABLE" ? n : ($("table", n) || (n.closest ? n.closest("table") : null));
+  }
+  function headCells(table) {
+    var row = table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
+    return row ? Array.prototype.slice.call(row.cells) : [];
+  }
+  function cellLabel(th) { return String(th.getAttribute("data-label") || th.textContent || "").replace(/\s+/g, " ").trim(); }
+  function tableLabels(table) {
+    var heads = headCells(table);
+    Array.prototype.forEach.call(table.tBodies, function (tb) {
+      Array.prototype.forEach.call(tb.rows, function (tr) {
+        Array.prototype.forEach.call(tr.cells, function (c, i) {
+          if (!c.hasAttribute("data-label") && heads[i] && cellLabel(heads[i])) c.setAttribute("data-label", cellLabel(heads[i]));
+        });
+      });
+    });
+  }
+  HE.table = function (target, opts) {
+    var table = tableOf(target);
+    if (!table) return null;
+    if (table._heTable) return table._heTable;
+    opts = opts || {};
+    var key = opts.key || table.getAttribute("data-he-table") || table.id || "";
+    var storeKey = key ? "he.table." + key : null;
+    function columns() {
+      return headCells(table).map(function (th, i) {
+        return { index: i, key: th.getAttribute("data-col") || String(i), label: cellLabel(th), hidden: th.hidden, locked: i === 0 || th.hasAttribute("data-he-col-lock") };
+      });
+    }
+    function hiddenNow() { return columns().filter(function (c) { return c.hidden; }).map(function (c) { return c.key; }); }
+    function apply(keys, save) {
+      keys = keys.map(String);
+      columns().forEach(function (c) {
+        var hide = !c.locked && keys.indexOf(c.key) >= 0;
+        Array.prototype.forEach.call(table.rows, function (tr) { var cell = tr.cells[c.index]; if (cell) cell.hidden = hide; });
+      });
+      var now = hiddenNow();
+      if (save && storeKey) { try { localStorage.setItem(storeKey, JSON.stringify(now)); } catch (e) {} }
+      if (save) emit(table, "he:columns", { hidden: now, el: table });
+      return now;
+    }
+    function pickHtml() {
+      return columns().map(function (c) {
+        return '<label class="he-colpick__item"><input type="checkbox" data-col="' + esc(c.key) + '"' + (c.hidden ? "" : " checked") + (c.locked ? " disabled" : "") + "><span>" + esc(c.label) + "</span></label>";
+      }).join("") + '<div class="he-colpick__foot"><button type="button" class="he-btn he-btn--ghost he-btn--sm" data-he-cols-reset>' + esc(t("colsReset")) + "</button></div>";
+    }
+    function wire(node) {
+      node.addEventListener("change", function (e) {
+        var cb = e.target;
+        if (cb.matches && cb.matches("input[data-col]")) api.hide(cb.getAttribute("data-col"), !cb.checked);
+      });
+      node.addEventListener("click", function (e) {
+        if (!e.target.closest("[data-he-cols-reset]")) return;
+        api.reset();
+        $$("input[data-col]", node).forEach(function (cb) { cb.checked = true; });
+      });
+      node.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        var list = $$("input:not([disabled]), button", node), i = list.indexOf(doc.activeElement);
+        if (!list.length) return;
+        e.preventDefault();
+        list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+      });
+    }
+    var api = table._heTable = {
+      el: table,
+      columns: columns,
+      /* hide(chave, true|false): chave é o data-col do cabeçalho ou o índice da coluna. */
+      hide: function (k, on) {
+        var list = hiddenNow().filter(function (x) { return x !== String(k); });
+        if (on !== false) list.push(String(k));
+        apply(list, true);
+        return api;
+      },
+      show: function (k) { return api.hide(k, false); },
+      reset: function () { apply([], true); return api; },
+      /* Chame depois de acrescentar linhas: rótulos dos cartões e colunas escondidas valem para elas também. */
+      refresh: function () { tableLabels(table); apply(hiddenNow(), false); return api; },
+      openColumns: function (anchor) {
+        anchor = resolveNode(anchor);
+        var body = el("div", { role: "group", "aria-label": t("colsLabel") }, pickHtml());
+        wire(body);
+        var first = function (root) { return $("input:not([disabled])", root); };
+        if (isMobile()) {
+          var sheet = HE.sheet({ title: t("colsTitle"), label: t("colsLabel"), body: body, returnFocus: anchor || undefined });
+          var f = first(sheet.el);
+          if (f) setTimeout(function () { focusQuiet(f); }, 40);
+          return sheet;
+        }
+        var node = el("div", { class: "he-menu he-colpick" });
+        node.appendChild(el("div", { class: "he-colpick__title", "aria-hidden": "true", text: t("colsTitle") }));
+        node.appendChild(body);
+        if (!openPop(anchor, node)) return null;
+        setTimeout(function () { var f2 = first(node); if (menu.el === node && f2) f2.focus(); }, 20);
+        return { el: node, close: function () { if (menu.el === node) closeMenu(false); } };
+      }
+    };
+    tableLabels(table);
+    if (storeKey) {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) {}
+      if (Array.isArray(saved)) apply(saved, false);
+    }
+    return api;
+  };
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-he-columns]");
+    if (!b) return;
+    e.preventDefault();
+    var tb = HE.table(b.getAttribute("data-he-columns"));
+    if (tb) tb.openColumns(b);
+  });
+
+  /* ===== Caixa de conversas: lista, conversa e dados do contato; no celular, uma por vez ===== */
+  HE.inbox = function (target) {
+    var root = resolveNode(target);
+    if (!root) return null;
+    if (root._heInbox) return root._heInbox;
+    var api = root._heInbox = {
+      el: root,
+      get: function () { return root.getAttribute("data-pane") || "list"; },
+      show: function (pane, focus) {
+        if (!/^(list|thread|info)$/.test(pane)) return api;
+        root.setAttribute("data-pane", pane);
+        var part = $(pane === "list" ? ".he-inbox__list-pane" : ".he-inbox__" + pane, root);
+        if (isMobile()) window.scrollTo(0, 0);
+        if (focus !== false && part) {
+          var head = $(".he-inbox__head h2, .he-inbox__title", part);
+          if (head) { if (!head.hasAttribute("tabindex")) head.setAttribute("tabindex", "-1"); focusQuiet(head); }
+        }
+        emit(root, "he:pane", { pane: pane });
+        return api;
+      }
+    };
+    return api;
+  };
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-he-pane]");
+    if (!b) return;
+    var root = b.closest(".he-inbox");
+    if (!root) return;
+    if (b.tagName === "A") e.preventDefault();
+    HE.inbox(root).show(b.getAttribute("data-he-pane"));
+  });
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-he-region-retry], [data-he-region-refresh]");
+    if (!b) return;
+    var node = b.closest(".he-region");
+    if (!node) return;
+    var retry = b.hasAttribute("data-he-region-retry"), opts = node._heRegionOpts || {};
+    if (emit(node, retry ? "he:region-retry" : "he:region-refresh", { el: node }, true).defaultPrevented) return;
+    var fn = retry ? opts.retry : opts.refresh;
+    if (typeof fn === "function") fn(node);
+  });
 
   /* ===== Inicialização dos componentes declarativos ===== */
   /* Chame HE.init(raiz) depois de inserir HTML novo. */
@@ -2716,6 +3527,9 @@
       var k = n.getAttribute("data-he-count");
       if (counts[k] != null && n.textContent.trim() === "") n.textContent = counts[k];
     });
+    all(".he-region").forEach(function (n) { regionPaint(n); });
+    all("[data-he-table], table.he-table--cards").forEach(function (n) { HE.table(n); });
+    all("[data-he-org]").forEach(function (n) { HE.org(n); });
     composerEnhance(root);
     syncDecideClass();
     return HE;
@@ -2782,6 +3596,7 @@
       if (!isNaN(v) && counts[k] == null) counts[k] = v;
     });
     paintCounts();
+    if (navigator.onLine === false) HE.net.set(false);
     HE.init(doc);
     if (wantObserve) observe(true);
   }

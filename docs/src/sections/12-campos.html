@@ -41,6 +41,16 @@
   <p class="he-composer__hint"><kbd>Enter</kbd> envia · <kbd>Shift</kbd> + <kbd>Enter</kbd> quebra a linha</p>
 </form>
 <!--/demo-->
+<h3>Barra de ação ao alcance do polegar</h3>
+<p>Em fluxo guiado ou formulário longo, o botão principal fica numa barra presa embaixo (<code>he-actionbar</code>). No computador ela gruda no fim da área visível; no celular fica fixa no rodapé, acima da barra inferior, com a área segura da tela, e os botões ganham 48 px. A nota à esquerda diz o que já foi salvo. Dentro de uma folha ou de uma prévia, <code>he-actionbar--static</code> tira a barra do rodapé.</p>
+<!--demo-->
+<div class="he-actionbar he-actionbar--static">
+  <span class="he-actionbar__note" role="status">Etapa 2 salva agora.</span>
+  <button type="button" class="he-btn he-btn--ghost">{i:arrow_left}Voltar</button>
+  <button type="button" class="he-btn">Fazer depois</button>
+  <button type="button" class="he-btn he-btn--primary">Salvar e continuar</button>
+</div>
+<!--/demo-->
 <h3>Regras de formulário</h3>
 <ul>
   <li>Uma coluna. Dois campos lado a lado só quando são curtos e relacionados, como data e hora.</li>
