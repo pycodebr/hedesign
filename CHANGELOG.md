@@ -52,12 +52,6 @@ Versão menor: só acrescenta. Classes, atributos e APIs da 1.0 continuam com o 
   segundo plano em `ia-presente.md`.
 - O arquivo único `docs/hedesign.html` passou a levar o CSS compacto, para caber no limite de tamanho do repositório.
 
-### Corrigido
-
-- Menu recolhido: a dica do item sob o ponteiro acompanha a rolagem da lista mesmo quando o navegador suspende o
-  `:hover` durante a rolagem. O item guardado é o último que recebeu o ponteiro. Era a falha do teste `menu_recolhido`
-  no CI desde a 1.0.2.
-
 ### Testes
 
 - `tests/js/test_js.py` confere atividade, estados de região e conexão, itens novos, central de avisos, seletor de
@@ -66,6 +60,8 @@ Versão menor: só acrescenta. Classes, atributos e APIs da 1.0 continuam com o 
 - `tests/pages.py` passa as telas novas e o painel também por 360, 390 e 768 px com toque: alvos de 40 px (48 px no botão
   principal), campos de 16 px, nada cortado, tabela em cartões, conversa em tela inteira com o campo no rodapé, barra de
   ação ao alcance do polegar, central de avisos como folha que sobe de baixo e `env(safe-area-inset-*)` no CSS.
+- O teste `menu_recolhido` mede a rolagem a partir da posição em que a lista ficou depois de o ponteiro chegar ao item.
+  No CI, o item começava fora da vista, a lista já rolava antes da medida e o teste falhava desde a 1.0.2.
 
 ## 1.0.2 (2026-11-27)
 

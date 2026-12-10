@@ -945,9 +945,14 @@ def t_sidebar_collapsed(page, mobile):
     page.hover("#t-side-gear")
     cy = ev(page, SIDE_BOX, "#t-side-gear")["cy"]
     eq(ev(page, SIDE_TIP, "#t-side-gear"), ['"Ajustes"', "fixed", "%dpx" % cy, "68px"], "dica do item")
-    ev(page, "void (document.querySelector('#t-side').scrollTop = 10)")   # pouco, para o ponteiro continuar sobre o item
-    wait(page, "document.querySelector('#t-side-gear').style.getPropertyValue('--he-tip-y') === '%dpx'" % (cy - 10))
-    eq(ev(page, SIDE_TIP, "#t-side-gear")[2], "%dpx" % (cy - 10), "a dica acompanha a rolagem")
+    # rola pouco a partir de onde a lista está (o hover pode já ter rolado o item para a vista), para o ponteiro
+    # continuar sobre o item
+    start, room = ev(page, "(function (l) { return [l.scrollTop, l.scrollHeight - l.clientHeight]; })(document.querySelector('#t-side'))")
+    step = 10 if start + 10 <= room else -10
+    ev(page, "void (document.querySelector('#t-side').scrollTop = %d)" % (start + step))
+    moved = cy - step
+    wait(page, "document.querySelector('#t-side-gear').style.getPropertyValue('--he-tip-y') === '%dpx'" % moved)
+    eq(ev(page, SIDE_TIP, "#t-side-gear")[2], "%dpx" % moved, "a dica acompanha a rolagem")
     # pelo teclado: o foco no último item leva a lista até ele e a dica acompanha
     page.mouse.move(700, 80)
     page.evaluate("() => document.querySelector('#t-side-30').focus({ focusVisible: true })")
